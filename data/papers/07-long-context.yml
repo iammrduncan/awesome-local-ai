@@ -1,0 +1,134 @@
+id: long-context
+title: "Long Context & Position Encoding"
+description: >-
+  How models encode position, how a trained context window is stretched, and how to check whether a
+  long window is actually used. Locally, long context costs KV-cache memory, so these trade-offs
+  show up directly in VRAM.
+sections:
+  - title: "Position Encoding"
+    items:
+      - title: "RoFormer: Enhanced Transformer with Rotary Position Embedding"
+        arxiv: "2104.09864"
+        note: "Introduces rotary position embedding, which rotates queries and keys so attention depends on relative position; nearly every open LLM uses it, and most extension methods rescale it."
+        code: ZhuiyiTechnology/roformer
+      - title: "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation"
+        arxiv: "2108.12409"
+        note: "Replaces position embeddings with a distance-proportional penalty on attention scores, letting models trained on short sequences extrapolate to longer ones at inference."
+        code: ofirpress/attention_with_linear_biases
+      - title: "The Impact of Positional Encoding on Length Generalization in Transformers"
+        arxiv: "2305.19466"
+        note: "Finds decoder-only transformers with no positional encoding generalise to longer inputs better than RoPE or ALiBi on reasoning tasks, which later informed hybrid RoPE and NoPE layer designs."
+        code: McGill-NLP/length-generalization
+      - title: "Round and Round We Go! What makes Rotary Positional Encodings useful?"
+        arxiv: "2410.06205"
+        note: "Analyses Gemma 7B and finds RoPE's highest frequencies build positional attention patterns while low frequencies carry semantics, motivating a partial RoPE that drops the lowest ones."
+      - title: "Scaling Laws of RoPE-based Extrapolation"
+        arxiv: "2310.05209"
+        note: "Explains how RoPE's base value controls extrapolation through a critical dimension, giving a principled basis for the base-scaling (NTK-style) tricks used to stretch context."
+        code: OpenLMLab/scaling-rope
+      - title: "Rope to Nope and Back Again: A New Hybrid Attention Strategy"
+        arxiv: "2501.18795"
+        note: "Compares RoPE, NoPE and QK-norm for long context and proposes interleaving local RoPE layers with global NoPE layers, improving long and short tasks while cutting cost."
+      - title: "Scalable-Softmax Is Superior for Attention"
+        arxiv: "2501.19399"
+        note: "Scales attention logits by the log of context length so attention does not flatten as inputs grow, improving long-context retrieval even when swapped in after pretraining."
+  - title: "Context Extension"
+    description: "Stretching a trained window, usually by rescaling RoPE and continuing training on long data."
+    items:
+      - title: "Extending Context Window of Large Language Models via Positional Interpolation"
+        arxiv: "2306.15595"
+        note: "Extends RoPE models such as LLaMA to 32K context by linearly compressing position indices into the trained range, needing only about 1,000 fine-tuning steps."
+      - title: "YaRN: Efficient Context Window Extension of Large Language Models"
+        arxiv: "2309.00071"
+        note: "Rescales RoPE frequencies unevenly and adds an attention temperature, extending context with about 10x fewer tokens than earlier methods; Qwen and DeepSeek models use it."
+        code: jquesnelle/yarn
+      - title: "LongRoPE: Extending LLM Context Window Beyond 2 Million Tokens"
+        arxiv: "2402.13753"
+        note: "Searches non-uniform per-dimension RoPE rescaling factors and extends in stages, reaching 2M tokens with at most 1,000 fine-tuning steps at 256K while keeping short-context quality."
+        code: microsoft/LongRoPE
+      - title: "LongRoPE2: Near-Lossless LLM Context Window Scaling"
+        arxiv: "2502.20082"
+        note: "Attributes extension loss to under-trained higher RoPE dimensions and extends Llama 3 8B to 128K with 10B tokens, 80x fewer than Meta's recipe, keeping over 98.5% of short-context scores."
+        code: microsoft/LongRoPE
+      - title: "PoSE: Efficient Context Window Extension of LLMs via Positional Skip-wise Training"
+        arxiv: "2309.10400"
+        note: "Simulates long position indices inside a short training window by skipping position chunks, extending a model to 128K context while fine-tuning only on 2K-token sequences."
+        code: dwzhu-pku/PoSE
+      - title: "LLM Maybe LongLM: Self-Extend LLM Context Window Without Tuning"
+        arxiv: "2401.01325"
+        note: "Extends context without fine-tuning by mapping distant tokens to grouped positions while keeping exact positions for neighbours; llama.cpp exposes it as group attention."
+        code: datamllab/LongLM
+      - title: "LongLoRA: Efficient Fine-tuning of Long-Context Large Language Models"
+        arxiv: "2309.12307"
+        note: "Fine-tunes for long context cheaply with shifted sparse attention in training plus LoRA on embeddings and norms, extending Llama 2 7B to 100K on one 8-GPU machine."
+        code: JIA-Lab-research/LongLoRA
+      - title: "Effective Long-Context Scaling of Foundation Models"
+        arxiv: "2309.16039"
+        note: "Meta's 32K-context Llama 2 recipe, showing continual pretraining from a short-context model with a larger RoPE base works as well as long-context pretraining from scratch."
+      - title: "How to Train Long-Context Language Models (Effectively)"
+        arxiv: "2410.02660"
+        note: "Studies data mix, sequence length and SFT for continued long-context training, finding code and books plus high-quality short data matter, and releases an 8B model with a 512K window."
+        code: princeton-nlp/ProLong
+      - title: "Qwen2.5-1M Technical Report"
+        arxiv: "2501.15383"
+        note: "Extends Qwen2.5 to 1M tokens with staged long pretraining and an inference stack of length extrapolation, sparse attention and chunked prefill that speeds 1M-token prefill 3x to 7x."
+      - title: "From 128K to 4M: Efficient Training of Ultra-Long Context Large Language Models"
+        arxiv: "2504.06214"
+        note: "Extends an instruction-tuned Llama 3.1 8B to 1M, 2M and 4M tokens with efficient continued pretraining and instruction tuning while keeping short-context benchmark scores."
+  - title: "Long-Context Architectures and Methods"
+    items:
+      - title: "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context"
+        arxiv: "1901.02860"
+        note: "Caches hidden states from the previous segment and uses relative positions so a transformer can use context beyond its training segment; an early form of KV reuse across chunks."
+        code: kimiyoung/transformer-xl
+      - title: "Longformer: The Long-Document Transformer"
+        arxiv: "2004.05150"
+        note: "Combines sliding-window attention with a few global tokens so cost grows linearly with length; an early form of the sliding-window layers in Mistral, Gemma and gpt-oss."
+        code: allenai/longformer
+      - title: "Recurrent Memory Transformer"
+        arxiv: "2207.06881"
+        note: "Adds memory tokens passed from segment to segment so a transformer reads long inputs recurrently with fixed memory, later shown to carry facts across a million tokens."
+      - title: "Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention"
+        arxiv: "2404.07143"
+        note: "Adds a compressive memory to each attention layer that accumulates past keys and values with linear-attention updates, giving bounded memory for unbounded input."
+      - title: "Ring Attention with Blockwise Transformers for Near-Infinite Context"
+        arxiv: "2310.01889"
+        note: "Splits long sequences across devices and passes key-value blocks around a ring during blockwise attention, so trainable context grows with the number of devices."
+        code: haoliuhl/ringattention
+      - title: "InfiniteHiP: Extending Language Model Context Up to 3 Million Tokens on a Single GPU"
+        arxiv: "2502.08910"
+        note: "Prunes irrelevant context tokens hierarchically, adjusts RoPE on the fly and offloads the KV cache to host memory, handling up to 3M tokens on one 48 GB GPU without retraining."
+        code: DeepAuto-AI/hip-attention
+      - title: "End-to-End Test-Time Training for Long Context"
+        arxiv: "2512.23675"
+        note: "Treats long context as continual learning: a sliding-window transformer keeps training on the context at test time, matching full-attention scaling with constant per-token latency."
+        code: test-time-training/e2e
+      - title: "Recursive Language Models"
+        arxiv: "2512.24601"
+        note: "Lets a model treat a long prompt as data in a code environment and recursively call itself on pieces, handling inputs about 100x beyond its context window at inference time."
+        code: alexzhang13/rlm
+  - title: "Evaluation"
+    description: "Checks on whether a long window is used, not only accepted."
+    items:
+      - title: "Lost in the Middle: How Language Models Use Long Contexts"
+        arxiv: "2307.03172"
+        note: "Shows models use information at the start and end of a long context far better than in the middle, a practical warning for RAG prompts and long chat histories."
+        code: nelson-liu/lost-in-the-middle
+      - title: "RULER: What's the Real Context Size of Your Long-Context Language Models?"
+        arxiv: "2404.06654"
+        note: "Extends needle-in-a-haystack with multi-hop tracing, aggregation and QA tasks, and finds most models' usable context is far shorter than the length they claim."
+        code: NVIDIA/RULER
+      - title: "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding"
+        arxiv: "2308.14508"
+        note: "A bilingual benchmark of 21 datasets covering long-document QA, summarisation, few-shot learning and code, used to compare long-context models on realistic tasks."
+        code: THUDM/LongBench
+      - title: "NoLiMa: Long-Context Evaluation Beyond Literal Matching"
+        arxiv: "2502.05167"
+        note: "Removes literal word overlap between needle and question and finds 11 of 13 long-context models fall below half their short-context score by 32K tokens."
+        code: adobe-research/NoLiMa
+      - title: "LongBench v2: Towards Deeper Understanding and Reasoning on Realistic Long-context Multitasks"
+        arxiv: "2412.15204"
+        note: "503 hard multiple-choice questions over contexts of 8k to 2M words, across document QA, long dialogue, code repositories and structured data."
+      - title: "BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack"
+        arxiv: "2406.10149"
+        note: "Hides reasoning facts in very long distractor text and finds most models use only a small fraction of their advertised context."

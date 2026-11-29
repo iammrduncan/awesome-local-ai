@@ -1,0 +1,166 @@
+id: runners
+title: Local Runners & Desktop Apps
+layout: table
+description: >-
+  One-command runners and desktop apps that bundle an inference engine with model download and
+  management, and usually expose an OpenAI-compatible API that other tools can call.
+intro: |
+  | If you want | Start with |
+  | --- | --- |
+  | A CLI and API that nearly every tool supports | Ollama |
+  | A desktop app with a model browser | LM Studio (closed) or Jan (open source) |
+  | One file, no install | llamafile or KoboldCpp |
+  | Models in containers | RamaLama or Docker Model Runner |
+  | MLX on Apple Silicon | oMLX or LM Studio |
+  | An AMD Ryzen AI or Snapdragon NPU | Lemonade, FastFlowLM or GenieX |
+sections:
+  - title: CLI Runners & Servers
+    items:
+      - name: Ollama
+        repo: ollama/ollama
+        url: https://ollama.com
+        description: Pulls and runs open models from its own library or Hugging Face behind a CLI and a local OpenAI- and Anthropic-compatible API.
+        strengths: Largest integration ecosystem; automatic GPU/CPU split, tagged model library, Modelfiles, and `ollama launch` to wire up coding agents.
+        hardware: [nvidia, amd, apple, cpu, vulkan]
+      - name: llamafile
+        repo: mozilla-ai/llamafile
+        description: Packs llama.cpp and model weights into one executable that runs on most operating systems and CPU architectures without installation.
+        strengths: One portable file per model via Cosmopolitan Libc; includes whisperfile for speech-to-text; strong CPU-only performance.
+        hardware: [nvidia, amd, apple, cpu]
+      - name: KoboldCpp
+        repo: LostRuins/koboldcpp
+        description: Single-file llama.cpp build with the KoboldAI web UI and KoboldAI-, OpenAI- and Ollama-compatible APIs.
+        strengths: No install; bundles image generation, Whisper speech-to-text and TTS; context shifting for long chats; popular for fiction and roleplay.
+        hardware: [nvidia, amd, apple, cpu, vulkan]
+        note: Began as a llama.cpp fork, which is why GitHub labels it one; it is maintained as its own project.
+      - name: LocalAI
+        repo: mudler/LocalAI
+        url: https://localai.io
+        description: Self-hosted OpenAI- and Anthropic-compatible server that runs text, image, speech and video models through pluggable backends such as llama.cpp, vLLM and MLX.
+        strengths: Widest modality coverage behind one API; model gallery, per-vendor GPU container images, built-in MCP client and server.
+        hardware: [nvidia, amd, intel, apple, cpu, vulkan]
+      - name: RamaLama
+        repo: containers/ramalama
+        url: https://ramalama.ai
+        description: Runs and serves models inside OCI containers matched to the detected GPU, pulling from Hugging Face, Ollama or OCI registries.
+        strengths: Container isolation by default; llama.cpp, vLLM and MLX runtimes; Podman or Docker; images for CUDA, ROCm, Intel and Asahi.
+        hardware: [nvidia, amd, intel, apple, cpu, vulkan]
+      - name: Docker Model Runner
+        repo: docker/model-runner
+        url: https://docs.docker.com/ai/model-runner/
+        description: Docker's built-in runner that pulls models as OCI artifacts and serves them through an OpenAI-compatible API from Docker Desktop or Engine.
+        strengths: Fits existing Docker and Compose workflows; llama.cpp, vLLM and SGLang backends; models published under Docker Hub's ai namespace.
+        hardware: [nvidia, amd, apple, cpu, vulkan]
+      - name: Podman AI Lab
+        repo: containers/podman-desktop-extension-ai-lab
+        description: Podman Desktop extension with a model catalog, playground and sample recipe apps, running inference servers as local containers.
+        strengths: GUI over containerized llama.cpp servers; ready-made sample applications to start from; no host Python setup.
+        hardware: [nvidia, apple, cpu]
+      - name: LlamaEdge
+        repo: LlamaEdge/LlamaEdge
+        description: Runs GGUF models as portable WebAssembly apps on the WasmEdge runtime, including an OpenAI-compatible API server.
+        strengths: One cross-platform Wasm binary for every OS and GPU backend; small footprint suited to edge devices.
+        hardware: [nvidia, apple, cpu]
+      - name: TabbyAPI
+        repo: theroyallab/tabbyAPI
+        description: OpenAI-compatible API server for the ExLlamaV2 and ExLlamaV3 engines, with model loading, switching and downloading over the API.
+        strengths: The standard way to serve EXL2 and EXL3 quants; speculative decoding, tool calling and LoRA loading on NVIDIA GPUs.
+        hardware: [nvidia, amd]
+  - title: Desktop Apps
+    items:
+      - name: LM Studio
+        url: https://lmstudio.ai
+        closed: true
+        description: Free desktop app for finding, downloading and running GGUF and MLX models, with a chat UI, the `lms` CLI and an OpenAI-compatible server.
+        strengths: Model browser with hardware-fit hints; llama.cpp and MLX engines; headless llmster daemon for servers; parallel requests.
+        hardware: [nvidia, amd, apple, cpu, vulkan]
+      - name: Jan
+        repo: janhq/jan
+        url: https://jan.ai
+        description: Open-source desktop assistant that downloads and runs GGUF models through a bundled llama.cpp engine and serves them on a local OpenAI-compatible API.
+        strengths: Open-source alternative to LM Studio; MCP tools, optional cloud providers, CUDA, ROCm, Vulkan and Metal builds.
+        hardware: [nvidia, amd, apple, cpu, vulkan]
+      - name: GPT4All
+        repo: nomic-ai/gpt4all
+        url: https://www.nomic.ai/gpt4all
+        description: Desktop chat app and Python SDK from Nomic for running GGUF models on everyday PCs, with LocalDocs chat over local files.
+        strengths: Simple installer; Vulkan backend works on any GPU vendor; built-in document chat.
+        hardware: [nvidia, amd, apple, cpu, vulkan]
+        note: No release since February 2025 and no commits since May 2025.
+      - name: Msty Studio
+        url: https://msty.ai
+        closed: true
+        description: Freemium desktop AI workspace that installs and manages Ollama, llama.cpp or MLX services and mixes local and hosted models.
+        strengths: Side-by-side split chats across models; knowledge stacks for RAG; manages the local engine for you.
+        hardware: [nvidia, amd, apple, cpu]
+      - name: Atomic Chat
+        repo: AtomicBot-ai/Atomic-Chat
+        url: https://atomic.chat
+        description: Desktop app that runs GGUF and MLX models through bundled llama.cpp and MLX engines and exposes them on a local OpenAI-compatible server.
+        strengths: Ships recent decoding features early, such as MTP, EAGLE-3 and TurboQuant KV cache; can use Foundry Local or GenieX on Snapdragon.
+        hardware: [nvidia, apple, cpu, vulkan]
+      - name: Pinokio
+        repo: pinokiocomputer/pinokio
+        url: https://pinokio.co
+        description: Desktop launcher that installs and runs open-source AI apps, such as ComfyUI and LLM servers, from one-click community scripts.
+        strengths: Sets up Python, CUDA and dependencies per app in isolated environments; large script catalog for image, audio and LLM tools.
+        hardware: [nvidia, amd, apple, cpu]
+  - title: Apple Silicon
+    items:
+      - name: oMLX
+        repo: jundot/omlx
+        url: https://omlx.ai
+        description: MLX inference server for Apple Silicon run from a menu bar app, with continuous batching and a RAM-plus-SSD KV cache.
+        strengths: KV cache persisted to SSD makes long coding-agent sessions cheap to resume; pins or auto-swaps models; OpenAI and Anthropic APIs.
+        hardware: [apple]
+      - name: Rapid-MLX
+        repo: raullenchai/Rapid-MLX
+        url: https://rapidmlx.com
+        description: OpenAI- and Anthropic-compatible MLX server for Apple Silicon focused on reliable tool calling, with one-command launchers for coding agents.
+        strengths: Tool-call parsing tuned for agent harnesses; `rapid-mlx launch` points Claude Code, Codex or OpenCode at a local model.
+        hardware: [apple]
+      - name: Osaurus
+        repo: osaurus-ai/osaurus
+        url: https://osaurus.ai
+        description: Native Swift macOS app that runs MLX models locally behind OpenAI-, Anthropic- and Ollama-compatible endpoints, with agents, memory and MCP.
+        strengths: No Electron; reuses models from the Hugging Face and LM Studio caches; works as both an MCP server and client.
+        hardware: [apple]
+      - name: Llama for macOS
+        repo: ggml-org/Llama-macOS
+        url: https://llama.app
+        description: The ggml-org team's small menu bar app that runs llama.cpp models on a local OpenAI-compatible server, loading on request and unloading when idle.
+        strengths: Built alongside llama.cpp; recommends models that fit your Mac; shares the Hugging Face cache with llama.cpp.
+        hardware: [apple]
+        note: Formerly LlamaBarn.
+  - title: Vendor & NPU Runtimes
+    items:
+      - name: Lemonade
+        repo: lemonade-sdk/lemonade
+        url: https://lemonade-server.ai
+        description: Local server with OpenAI-, Anthropic- and Ollama-compatible APIs for chat, speech and image models, optimized by AMD engineers for Ryzen AI and Radeon.
+        strengths: Uses Ryzen AI NPUs via FastFlowLM and ONNX, plus llama.cpp ROCm, Vulkan, CUDA and Metal builds; embeddable binary for apps.
+        hardware: [amd, npu, nvidia, apple, cpu, vulkan]
+      - name: Foundry Local
+        url: https://www.foundrylocal.ai
+        description: Microsoft's on-device runtime built on ONNX Runtime that downloads hardware-matched model variants and serves them through SDKs and an OpenAI-compatible API.
+        strengths: Picks CUDA, Windows ML NPU, GPU or CPU builds per device automatically; SDKs for Python, JavaScript, C#, Rust and C++.
+        hardware: [nvidia, amd, intel, apple, npu, cpu]
+      - name: Qualcomm AI Hub GenieX
+        repo: qualcomm/GenieX
+        url: https://geniex.aihub.qualcomm.com
+        description: Qualcomm's runtime for GGUF and AI Hub models on Snapdragon NPUs, GPUs and CPUs, with a CLI, SDKs and an OpenAI-compatible server.
+        strengths: Hexagon NPU acceleration on Snapdragon X laptops, Android phones and Linux IoT boards; llama.cpp or Qualcomm AI Engine Direct backends.
+        hardware: [npu, mobile, cpu]
+        note: Formerly Nexa SDK; developer preview, Snapdragon only.
+      - name: FastFlowLM
+        repo: ROCm/FastFlowLM
+        url: https://fastflowlm.com
+        description: Ollama-style CLI and OpenAI-compatible server that runs LLMs entirely on AMD Ryzen AI XDNA2 NPUs on Windows and Linux.
+        strengths: Leaves the GPU free and draws little power; contexts up to 256k tokens on supported models; Lemonade's NPU backend.
+        hardware: [amd, npu]
+        note: NPU kernels ship as free, closed binaries; the rest is MIT.
+      - name: AI Playground
+        repo: intel/AI-Playground
+        description: Intel's Windows app for chat, image and video generation on Core Ultra and Arc GPUs, using llama.cpp, OpenVINO and ComfyUI backends.
+        strengths: One installer that sets up Intel GPU backends and a model manager; experimental NVIDIA CUDA mode.
+        hardware: [intel, nvidia]

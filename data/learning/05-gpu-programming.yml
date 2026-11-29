@@ -1,0 +1,42 @@
+id: gpu-programming
+title: GPU Programming
+description: >-
+  Material for writing and reading the kernels that inference engines run.
+items:
+  - name: How to Optimize a CUDA Matmul Kernel for cuBLAS-like Performance
+    repo: siboehm/SGEMM_CUDA
+    url: https://siboehm.com/articles/22/CUDA-MMM
+    kind: blog
+    author: Simon Boehm
+    description: Step-by-step worklog taking a naive CUDA matrix multiply close to cuBLAS speed through coalescing, tiling and vectorized loads.
+  - name: "Inside NVIDIA GPUs: Anatomy of high performance matmul kernels"
+    url: https://www.aleksagordic.com/blog/matmul
+    kind: blog
+    author: Aleksa Gordić
+    description: Long explainer on GPU memory hierarchy, tensor cores, TMA and warp specialization, building up to fast Hopper matmul kernels.
+  - name: GPU Glossary
+    url: https://modal.com/gpu-glossary
+    kind: docs
+    author: Modal
+    description: Linked glossary of GPU hardware and CUDA software terms, from streaming multiprocessors and warps to PTX and memory bandwidth.
+  - name: GPU Puzzles
+    repo: srush/GPU-Puzzles
+    kind: repo
+    author: Sasha Rush
+    description: Notebook puzzles that teach CUDA-style GPU programming through Numba, from maps and zips to reductions and matrix multiply.
+    note: Finished puzzle set; the repository changes rarely.
+  - name: Triton Puzzles
+    repo: gpu-mode/Triton-Puzzles
+    kind: repo
+    author: Sasha Rush and GPU MODE
+    description: Interactive puzzles that build up Triton kernel writing from simple examples to Flash Attention and quantized matrix multiply.
+  - name: Triton Tutorials
+    url: https://triton-lang.org/main/getting-started/tutorials/index.html
+    kind: docs
+    author: Triton project
+    description: Official tutorials for writing GPU kernels in Python with Triton, including fused softmax, matmul and fused attention.
+  - name: CUDA Programming Guide
+    url: https://docs.nvidia.com/cuda/cuda-programming-guide/
+    kind: docs
+    author: NVIDIA
+    description: NVIDIA's reference for the CUDA programming model, memory hierarchy, thread organization and performance guidance.

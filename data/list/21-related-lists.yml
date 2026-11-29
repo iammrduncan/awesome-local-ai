@@ -1,0 +1,78 @@
+id: related-lists
+title: Related Awesome Lists
+description: >-
+  Other maintained curated lists that overlap with this one or go deeper on a single topic.
+sections:
+  - title: Local AI
+    items:
+      - name: Awesome Local LLM (rafska)
+        repo: rafska/awesome-local-llm
+        description: Platforms, engines, interfaces, models and practices for running LLMs locally, grouped by task.
+      - name: Awesome Local LLMs (vince-lam)
+        repo: vince-lam/awesome-local-llms
+        description: Daily-refreshed index of open-source LLM, agent and local inference repos, ranked by recent star growth on llmrepos.com.
+      - name: Awesome Local AI (msb-msb)
+        repo: msb-msb/awesome-local-ai
+        description: Guides, tools, hardware advice and communities for running LLMs, image generation and agents on consumer hardware.
+      - name: Awesome Ollama
+        repo: EndoTheDev/Awesome-Ollama
+        description: Web and desktop UIs, coding agents, libraries and tools that work with Ollama.
+      - name: awesome-selfhosted GenAI
+        repo: awesome-selfhosted/awesome-selfhosted
+        url: https://awesome-selfhosted.net/tags/generative-artificial-intelligence-genai.html
+        description: The generative AI section of the main self-hosting list, covering free software you can run on your own server.
+      - name: Awesome Whisper
+        repo: sindresorhus/awesome-whisper
+        description: Apps, ports, wrappers and tools built around OpenAI's Whisper speech recognition models.
+  - title: Research & Efficiency
+    items:
+      - name: Awesome-LLM-Inference
+        repo: xlite-dev/Awesome-LLM-Inference
+        description: Papers with code on LLM and VLM inference, from FlashAttention and PagedAttention to quantization and parallel decoding.
+      - name: Awesome LLM Compression
+        repo: HuangOwen/Awesome-LLM-Compression
+        description: Papers and tools for quantization, pruning, distillation and efficient architectures for LLMs.
+      - name: Awesome-Efficient-LLM
+        repo: horseee/Awesome-Efficient-LLM
+        description: Papers on efficient LLMs grouped by pruning, quantization, distillation, KV cache and efficient training.
+      - name: Awesome LLM Quantization
+        repo: pprp/Awesome-LLM-Quantization
+        description: Curated quantization papers for LLMs, covering weight-only, weight-activation and KV-cache methods.
+      - name: Awesome-LLM-KV-Cache
+        repo: Zefan-Cai/Awesome-LLM-KV-Cache
+        description: Papers with code on KV-cache compression, eviction, quantization and offloading.
+      - name: Speculative Decoding Papers
+        repo: hemingkx/SpeculativeDecodingPapers
+        description: Must-read papers and blog posts on speculative and parallel decoding, maintained by survey authors.
+      - name: Awesome-Multimodal-Large-Language-Models
+        repo: BradyFU/Awesome-Multimodal-Large-Language-Models
+        description: Papers, datasets and benchmarks for multimodal LLMs, kept current with new vision-language releases.
+      - name: TinyML Papers and Projects
+        repo: gigwegbe/tinyml-papers-and-projects
+        description: Papers and projects on running machine learning on microcontrollers and other tiny edge devices.
+  - title: General
+    items:
+      - name: Awesome
+        repo: sindresorhus/awesome
+        description: The original index of awesome lists across every topic, maintained by Sindre Sorhus.
+      - name: Awesome-LLM
+        repo: Hannibal046/Awesome-LLM
+        description: Broad list of LLM milestone papers, open models, training and inference frameworks, and courses.
+      - name: Awesome LLM Apps
+        repo: Shubhamsaboo/awesome-llm-apps
+        description: Runnable example apps for RAG, agents and multi-agent teams, many of them with local model options.
+      - name: Awesome AI Agents
+        repo: e2b-dev/awesome-ai-agents
+        description: Catalog of open-source and commercial autonomous agents and agent frameworks, sorted by use case.
+      - name: Awesome MCP Servers
+        repo: punkpeye/awesome-mcp-servers
+        description: Large directory of Model Context Protocol servers for giving local or hosted models access to tools and data.
+      - name: Awesome LLMOps
+        repo: tensorchord/Awesome-LLMOps
+        description: Tools for serving, monitoring, evaluating and deploying LLMs in production.
+      - name: Awesome Generative AI
+        repo: steven2358/awesome-generative-ai
+        description: Wide-ranging list of generative AI projects and services for text, code, images, video and audio.
+      - name: LLM Datasets
+        repo: mlabonne/llm-datasets
+        description: Curated list of datasets and tools for post-training language models, grouped by task.

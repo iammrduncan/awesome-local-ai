@@ -1,0 +1,67 @@
+id: surveys
+title: Surveys
+description: >-
+  Survey papers that map efficient inference, serving, compression, KV-cache management, speculative decoding, small models and mixture of experts. Start here before reading the sections below.
+items:
+  - title: "A Survey on Efficient Inference for Large Language Models"
+    arxiv: "2404.14294"
+    note: "Organizes LLM inference optimizations into data-, model- and system-level methods and benchmarks several of them, a good map of where local speedups come from."
+  - title: "Towards Efficient Generative Large Language Model Serving: A Survey from Algorithms to Systems"
+    arxiv: "2312.15234"
+    note: "Surveys LLM serving from decoding algorithms down to batching, memory management and kernels, a compact introduction to the ideas inside vLLM-style engines."
+  - title: "Efficient Large Language Models: A Survey"
+    arxiv: "2312.03863"
+    note: "Covers model-centric, data-centric and framework-level efficiency techniques for LLMs, with a maintained paper list that tracks new work."
+    code: AIoT-MLSys-Lab/Efficient-LLMs-Survey
+  - title: "A Survey on Model Compression for Large Language Models"
+    arxiv: "2308.07633"
+    note: "Reviews quantization, pruning, distillation and low-rank factorization for LLMs, the methods that make large checkpoints fit on consumer hardware."
+  - title: "Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding"
+    arxiv: "2401.07851"
+    note: "Classifies draft-then-verify methods by how drafts are produced and checked, and introduces Spec-Bench for comparing them on the same hardware."
+    code: hemingkx/SpeculativeDecodingPapers
+  - title: "A Survey on Mixture of Experts in Large Language Models"
+    arxiv: "2407.06204"
+    note: "Catalogs mixture-of-experts designs, routing, training and serving systems, useful background now that many open-weight models are MoE."
+    code: withinmiaov/A-Survey-on-Mixture-of-Experts-in-LLMs
+  - title: "Small Language Models: Survey, Measurements, and Insights"
+    arxiv: "2409.15790"
+    note: "Surveys open small language models and measures their accuracy, inference latency and memory on edge devices, showing what fits on phones and small boards."
+    code: UbiquitousLearning/SLM_Survey
+  - title: "A Survey on Large Language Model Acceleration based on KV Cache Management"
+    arxiv: "2412.19442"
+    note: "Groups KV-cache work into token-level (eviction, quantization), model-level (attention design) and system-level (memory management, offloading) methods, the main levers for long contexts on limited memory."
+    code: TreeAI-Lab/Awesome-KV-Cache-Management
+  - title: "A Survey of Low-bit Large Language Models: Basics, Systems, and Algorithms"
+    arxiv: "2409.16694"
+    note: "Covers low-bit number formats, quantization granularity, the kernels and frameworks that run them, and training- and inference-time quantization algorithms."
+  - title: "On-Device Language Models: A Comprehensive Review"
+    arxiv: "2409.00088"
+    note: "Reviews model architectures, compression, hardware acceleration and deployment for running language models on phones, laptops and other edge hardware."
+  - title: "Parameter-Efficient Fine-Tuning for Large Models: A Comprehensive Survey"
+    arxiv: "2403.14608"
+    note: "Surveys additive, selective, reparameterized and hybrid parameter-efficient fine-tuning methods and the systems that make them cheap to train and serve."
+  - title: "A Survey on Inference Engines for Large Language Models: Perspectives on Optimization and Efficiency"
+    arxiv: "2505.01658"
+    note: "Compares 25 open-source and commercial inference engines, including llama.cpp, vLLM and TensorRT-LLM, by optimization techniques, hardware support and ecosystem maturity."
+    code: sihyeong/Awesome-LLM-Inference-Engine
+  - title: "Taming the Titans: A Survey of Efficient LLM Inference Serving"
+    arxiv: "2504.19720"
+    note: "Surveys serving work up to 2025, from instance-level scheduling and KV-cache management to cluster-level disaggregation and newer scenarios such as reasoning and RAG."
+    code: zenrran4nlp/Awesome-LLM-Inference-Serving
+  - title: "Speed Always Wins: A Survey on Efficient Architectures for Large Language Models"
+    arxiv: "2508.09834"
+    note: "Surveys linear attention, state-space, sparse attention, mixture-of-experts and hybrid designs that cut the quadratic compute and memory costs of standard Transformers."
+    code: weigao266/Awesome-Efficient-Arch
+  - title: "Stop Overthinking: A Survey on Efficient Reasoning for Large Language Models"
+    arxiv: "2503.16419"
+    note: "Surveys ways to cut the length of reasoning traces (shorter chains, adaptive budgets, smaller reasoners), which is most of the cost of reasoning models on local hardware."
+  - title: "A Survey on Latent Reasoning"
+    arxiv: "2507.06203"
+    note: "Maps reasoning in hidden states rather than tokens, including looped and recurrent-depth models, a companion to the looped and recursive papers below."
+  - title: "A Survey of Small Language Models"
+    arxiv: "2410.20011"
+    note: "Taxonomy of architectures, training methods and compression techniques for small language models aimed at on-device and edge use."
+  - title: "A Comprehensive Survey on Long Context Language Modeling"
+    arxiv: "2503.17407"
+    note: "Surveys how long-context models are built, trained, served and evaluated, including the KV-cache and attention costs that limit context on local hardware."

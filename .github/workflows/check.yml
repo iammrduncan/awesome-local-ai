@@ -1,0 +1,29 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: Fetch numbers for entries added in this change
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/awesome.py refresh --missing-only
+      - name: Validate data
+        run: python3 scripts/awesome.py check
+      - name: Generated pages are up to date
+        run: |
+          git checkout -- data/stats.json
+          python3 scripts/awesome.py build --check

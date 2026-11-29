@@ -1,0 +1,263 @@
+id: speech
+title: Speech & Audio
+description: >-
+  Speech recognition, speech synthesis, realtime voice agents, and music and audio generation
+  that run on your own hardware.
+sections:
+  - title: Speech-to-Text
+    items:
+      - name: Whisper
+        repo: openai/whisper
+        description: OpenAI's multilingual speech recognition and translation models, from tiny to large-v3-turbo, with reference PyTorch code that most local STT tools build on.
+        hardware: [nvidia, cpu]
+      - name: whisper.cpp
+        repo: ggml-org/whisper.cpp
+        description: C/C++ Whisper inference with quantized ggml models, a streaming example and an HTTP server, from Raspberry Pi to GPU.
+        strengths: No Python, small quantized models, and CPU, Metal, CUDA, Vulkan and Core ML backends; the usual choice for embedding STT.
+        hardware: [nvidia, amd, intel, apple, cpu, vulkan, mobile]
+      - name: faster-whisper
+        repo: SYSTRAN/faster-whisper
+        description: Whisper reimplementation on CTranslate2 that runs up to four times faster than openai/whisper with less memory, including INT8 on CPU.
+        hardware: [nvidia, cpu]
+      - name: WhisperX
+        repo: m-bain/whisperX
+        description: Batched faster-whisper transcription with wav2vec2 word-level timestamps and pyannote speaker diarization.
+        hardware: [nvidia, cpu]
+      - name: NVIDIA NeMo Speech
+        repo: NVIDIA-NeMo/Speech
+        description: NVIDIA's speech toolkit and home of the Parakeet, Canary and Nemotron Transcribe ASR models and Magpie TTS, for training and inference.
+        hardware: [nvidia]
+        note: Formerly NVIDIA/NeMo; split into a speech-only repository in 2026.
+      - name: Moonshine
+        repo: moonshine-ai/moonshine
+        description: Small streaming speech recognition models with MIT-licensed weights for real-time voice apps on CPUs, phones, Raspberry Pi and the web.
+        hardware: [cpu, mobile, browser]
+      - name: sherpa-onnx
+        repo: k2-fsa/sherpa-onnx
+        description: Offline ASR, TTS, diarization, VAD and keyword spotting on ONNX Runtime, with a dozen language bindings and builds for Android, iOS, embedded boards and WebAssembly.
+        hardware: [cpu, nvidia, mobile, browser, npu]
+      - name: Vosk
+        repo: alphacep/vosk-api
+        description: Offline speech recognition with small Kaldi-based models for 20+ languages, running on Raspberry Pi, Android, iOS and servers.
+        hardware: [cpu, mobile]
+      - name: Qwen3-ASR
+        repo: QwenLM/Qwen3-ASR
+        description: Alibaba's 0.6B and 1.7B speech recognition models for 52 languages and dialects with language ID, plus a forced aligner for timestamps.
+        hardware: [nvidia]
+      - name: Voxtral Realtime
+        url: https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602
+        hf: mistralai/Voxtral-Mini-4B-Realtime-2602
+        description: Mistral's Apache-2.0 4B streaming transcription model for low-latency speech-to-text, with community C, Rust and MLX ports.
+        hardware: [nvidia, apple]
+      - name: FunASR
+        repo: modelscope/FunASR
+        description: Alibaba's ASR toolkit with Paraformer and SenseVoice models, streaming, VAD, punctuation and diarization, strongest on Chinese, with an OpenAI-compatible server.
+        hardware: [nvidia, cpu]
+      - name: pyannote.audio
+        repo: pyannote/pyannote-audio
+        description: PyTorch toolkit for speaker diarization, voice activity and overlapped-speech detection; the diarization stage behind WhisperX and many transcription apps.
+        hardware: [nvidia, cpu]
+      - name: WhisperLive
+        repo: collabora/WhisperLive
+        description: Near-real-time transcription server and clients over WebSockets, with faster-whisper, TensorRT and OpenVINO backends.
+        hardware: [nvidia, intel, cpu]
+      - name: RealtimeSTT
+        repo: KoljaB/RealtimeSTT
+        description: Python library for low-latency microphone transcription with voice activity detection, wake words and faster-whisper, for building voice interfaces.
+        hardware: [nvidia, cpu]
+      - name: Speaches
+        repo: speaches-ai/speaches
+        description: OpenAI-compatible server for transcription, speech synthesis and the Realtime API, backed by faster-whisper, Kokoro and Piper.
+        hardware: [nvidia, cpu]
+      - name: Handy
+        repo: cjpais/Handy
+        description: Cross-platform desktop dictation app that types what you say into any text field, using local Whisper or Parakeet models.
+        hardware: [nvidia, amd, apple, cpu]
+      - name: Meetily
+        repo: Zackriya-Solutions/meetily
+        description: Desktop meeting note taker that transcribes on device with Whisper or Parakeet and summarizes with Ollama or another OpenAI-compatible endpoint.
+      - name: audio.cpp
+        repo: 0xShug0/audio.cpp
+        description: C++ inference engine on ggml for audio models, covering speech-to-text, TTS, voice activity detection, voice conversion and music generation.
+
+  - title: Text-to-Speech
+    items:
+      - name: Piper
+        repo: OHF-Voice/piper1-gpl
+        description: Fast local neural TTS with many small voices in dozens of languages, light enough for a Raspberry Pi; the local TTS used by Home Assistant.
+        hardware: [cpu]
+        note: Moved from the archived rhasspy/piper and relicensed under GPL-3.0.
+      - name: Kokoro
+        repo: hexgrad/kokoro
+        hf: hexgrad/Kokoro-82M
+        description: 82M-parameter Apache-2.0 TTS model with dozens of voices in several languages, fast enough for CPU use; ONNX and server ports exist.
+        hardware: [cpu, nvidia, apple]
+      - name: F5-TTS
+        repo: SWivid/F5-TTS
+        description: Flow-matching TTS with zero-shot voice cloning from a short reference clip, with a Gradio app, CLI and fine-tuning scripts.
+        hardware: [nvidia, apple]
+        note: Code is MIT; the pre-trained weights are CC-BY-NC.
+      - name: Chatterbox
+        repo: resemble-ai/chatterbox
+        description: MIT-licensed TTS family with zero-shot cloning, including a 0.5B multilingual model and a 350M English Turbo model with paralinguistic tags.
+        hardware: [nvidia, apple, cpu]
+        note: Resemble AI stopped development in November 2026; the repository stays up as an archive.
+      - name: Orpheus TTS
+        repo: canopyai/Orpheus-TTS
+        description: Speech LLM on a Llama 3B backbone with emotion tags and zero-shot voice cloning, streamed through vLLM.
+        hardware: [nvidia]
+      - name: Dia
+        repo: nari-labs/dia
+        description: Nari Labs' 1.6B English dialogue TTS that generates multi-speaker conversations with nonverbal sounds in one pass; needs a CUDA GPU.
+        hardware: [nvidia]
+        note: The streaming successor lives in nari-labs/dia2.
+      - name: CSM
+        repo: SesameAILabs/csm
+        description: Sesame's 1B conversational speech model that generates speech from text and prior audio context, built on Llama 3.2 1B; mostly English.
+        hardware: [nvidia]
+        note: No updates since May 2025.
+      - name: Fish Speech
+        repo: fishaudio/fish-speech
+        description: Fish Audio's multilingual TTS and voice cloning models, from the 4B S2-Pro to the 35B-A3B Drama 3, with SGLang-Omni serving.
+        hardware: [nvidia]
+        note: Weights are under community and research licenses that limit commercial use.
+      - name: GPT-SoVITS
+        repo: bilibili/GPT-SoVITS
+        description: Few-shot voice cloning TTS with a WebUI that fine-tunes on about a minute of audio, for Chinese, English, Japanese, Korean and Cantonese.
+        hardware: [nvidia, cpu, apple]
+      - name: IndexTTS
+        repo: index-tts/index-tts
+        description: Bilibili's zero-shot TTS with emotion control and speaking-duration control, aimed at dubbing in Chinese, English and other languages.
+        hardware: [nvidia]
+        note: Released under the bilibili Model Use License.
+      - name: Higgs Audio
+        repo: boson-ai/higgs-audio
+        description: Boson AI's audio foundation models for expressive conversational TTS and zero-shot cloning in 100+ languages, including a 4B v3 TTS model.
+        hardware: [nvidia]
+        note: The v3 weights are research and non-commercial only.
+      - name: VibeVoice
+        repo: microsoft/VibeVoice
+        description: Microsoft's voice models, including a 0.5B streaming TTS, long-form ASR with speaker labels in 50+ languages, and a CPU BitNet ASR build.
+        hardware: [nvidia, cpu]
+        note: The long-form TTS code was withdrawn in September 2025 after misuse.
+      - name: Pocket TTS
+        repo: kyutai-labs/pocket-tts
+        description: Kyutai's 100M-parameter TTS with voice cloning that runs faster than real time on two CPU cores.
+        hardware: [cpu]
+      - name: Coqui TTS (Idiap fork)
+        repo: idiap/coqui-ai-TTS
+        description: Maintained continuation of Coqui TTS, the toolkit behind XTTS-v2 multilingual voice cloning and dozens of older TTS architectures.
+        hardware: [nvidia, cpu]
+        note: The original coqui-ai/TTS has been unmaintained since 2024.
+      - name: CosyVoice
+        repo: QwenAudio/CosyVoice
+        description: Alibaba's multilingual zero-shot TTS with streaming and instruction control; Fun-CosyVoice 3 is 0.5B and covers 9 languages and many Chinese dialects.
+        hardware: [nvidia]
+      - name: VoxCPM
+        repo: OpenBMB/VoxCPM
+        description: OpenBMB's tokenizer-free TTS; VoxCPM2 is a 2B Apache-2.0 model with 30 languages, voice design and cloning at 48 kHz.
+        hardware: [nvidia, apple, cpu]
+      - name: Kitten TTS
+        repo: KittenML/KittenTTS
+        description: Tiny TTS models from a 4 MB Pico to a 1.7B ternary model with cloning, built for CPUs, phones and edge devices.
+        hardware: [cpu, mobile]
+      - name: OmniVoice
+        repo: k2-fsa/OmniVoice
+        description: Zero-shot voice-cloning TTS covering 600+ languages from the k2-fsa (Kaldi) team, small enough for 4 GB GPUs.
+        hardware: [nvidia, intel, apple, cpu]
+      - name: Qwen3-TTS
+        repo: QwenLM/Qwen3-TTS
+        description: Alibaba's 0.6B and 1.7B TTS models for 10 languages with 3-second voice cloning, voice design from text descriptions and streaming output.
+        hardware: [nvidia]
+      - name: MLX-Audio
+        repo: Neywa-Labs/mlx-audio
+        description: TTS, STT and speech-to-speech library on Apple MLX that runs Kokoro, Qwen3-TTS, Dia, Whisper, Parakeet, Voxtral and others.
+        hardware: [apple]
+      - name: Voicebox
+        repo: jamiepine/voicebox
+        description: Local desktop voice studio for cloning and TTS with Qwen3-TTS, Chatterbox and Kokoro, plus dictation and an MCP server for agents.
+        hardware: [nvidia, apple, cpu]
+      - name: ebook2audiobook
+        repo: DrewThomasson/ebook2audiobook
+        description: Converts e-books to audiobooks with a choice of local TTS engines such as XTTSv2, Piper and Chatterbox, including voice cloning.
+
+  - title: Voice Assistants & Realtime Voice
+    items:
+      - name: Moshi
+        repo: kyutai-labs/moshi
+        description: Kyutai's full-duplex speech-text model that listens and talks at the same time, with PyTorch, MLX and Rust implementations.
+        hardware: [nvidia, apple]
+      - name: Unmute
+        repo: kyutai-labs/unmute
+        description: Wraps any text LLM with Kyutai's streaming STT and TTS for low-latency voice chat; the default local setup needs a 16 GB CUDA GPU.
+        hardware: [nvidia]
+      - name: PersonaPlex
+        repo: NVIDIA/personaplex
+        hf: nvidia/personaplex-7b-v1
+        description: NVIDIA's 7B full-duplex speech-to-speech model on the Moshi stack, with persona control through text role prompts and voice conditioning.
+        hardware: [nvidia]
+      - name: Pipecat
+        repo: pipecat-ai/pipecat
+        description: Python framework for realtime voice and multimodal agents that chains STT, LLM and TTS services, including local Whisper, Ollama, Piper and Kokoro.
+      - name: LiveKit Agents
+        repo: livekit/agents
+        description: Framework for realtime voice agents over WebRTC with turn detection and STT, LLM and TTS plugins, including OpenAI-compatible local servers.
+      - name: TEN Framework
+        repo: TEN-framework/ten-framework
+        description: Framework for realtime conversational voice agents built from graph-connected extensions, with its own VAD and turn-detection models.
+      - name: speech-to-speech
+        repo: huggingface/speech-to-speech
+        description: Hugging Face's modular voice agent pipeline (VAD, STT, LLM, TTS) with an OpenAI Realtime-compatible server and MLX support on Macs.
+        hardware: [nvidia, apple]
+      - name: Home Assistant Voice (Wyoming)
+        repo: OHF-Voice/wyoming
+        url: https://www.home-assistant.io/voice_control/
+        description: Protocol Home Assistant uses to plug local wake word, STT and TTS services such as faster-whisper, Piper and openWakeWord into its voice assistant.
+        hardware: [cpu, nvidia]
+      - name: openWakeWord
+        repo: dscripka/openWakeWord
+        description: Wake word detection with pre-trained models and a recipe for training custom wake words entirely from synthetic speech.
+        hardware: [cpu]
+      - name: Silero VAD
+        repo: snakers4/silero-vad
+        description: Voice activity detector of about 2 MB that handles a 30 ms chunk in under 1 ms on one CPU thread; common in STT pipelines.
+        hardware: [cpu]
+
+  - title: Music & Audio Generation
+    items:
+      - name: YuE
+        repo: multimodal-art-projection/YuE
+        description: Lyrics-to-song models; YuE2 generates full songs with vocals at 48 kHz stereo and needs a 24 GB NVIDIA GPU.
+        hardware: [nvidia]
+        note: YuE2 weights need a commercial license for company use; the original YuE is on the YuE-v1 branch.
+      - name: ACE-Step 1.5
+        repo: ace-step/ACE-Step-1.5
+        hf: ACE-Step/Ace-Step1.5
+        description: Music generation with lyrics in 50+ languages, covers, repainting and LoRA training; the 2B turbo model runs on GPUs with 6 GB or less.
+        hardware: [nvidia, amd, intel, apple, cpu]
+        note: Supersedes the original ace-step/ACE-Step.
+      - name: HeartMuLa
+        repo: HeartMuLa/heartlib
+        description: Apache-2.0 3B music language model that generates songs from lyrics and style tags in many languages.
+        hardware: [nvidia]
+      - name: Stable Audio Tools
+        repo: Stability-AI/stable-audio-tools
+        hf: stabilityai/stable-audio-open-1.0
+        description: Training and inference code for Stability AI's Stable Audio Open models, which generate sound effects and music clips up to 47 seconds.
+        hardware: [nvidia]
+      - name: AudioCraft
+        repo: facebookresearch/audiocraft
+        description: Meta's library for MusicGen, AudioGen and EnCodec, covering text-to-music, melody-conditioned music and sound effects.
+        hardware: [nvidia]
+      - name: Magenta RealTime
+        repo: magenta/magenta-realtime
+        description: Google's open-weights live music model (230M and 2.4B) that streams audio as you steer it with prompts; real-time playback needs Apple silicon.
+        hardware: [apple, nvidia]
+      - name: SAM Audio
+        repo: facebookresearch/sam-audio
+        description: Meta's promptable audio separation model that isolates any sound in a mix from a text description, a visual cue or a time span.
+        hardware: [nvidia]
+      - name: Ultimate Vocal Remover
+        repo: Anjok07/ultimatevocalremovergui
+        description: Desktop GUI for separating vocals and instruments with MDX-Net, Demucs and VR Architecture models on CPU or GPU.
+        hardware: [nvidia, apple, cpu]

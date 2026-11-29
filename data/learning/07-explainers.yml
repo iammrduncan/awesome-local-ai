@@ -1,0 +1,50 @@
+id: explainers
+title: Explainers & Blogs
+description: >-
+  Illustrated guides to the model designs, quantization formats and evaluation habits that local
+  users run into, plus blogs that keep up with them.
+sections:
+  - title: Architectures
+    items:
+      - name: The Big LLM Architecture Comparison
+        url: https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison
+        kind: blog
+        author: Sebastian Raschka
+        description: Side-by-side diagrams of recent open-weight model architectures, covering attention variants, normalization placement and MoE layouts.
+      - name: A Visual Guide to Mixture of Experts (MoE)
+        url: https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts
+        kind: blog
+        author: Maarten Grootendorst
+        description: Illustrated explanation of experts, routers, load balancing and why MoE models need total-parameter memory but only active-parameter compute.
+      - name: A Visual Guide to Mamba and State Space Models
+        url: https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mamba-and-state
+        kind: blog
+        author: Maarten Grootendorst
+        description: Illustrated path from RNNs to state space models and Mamba's selective scan, explaining why their memory does not grow with context.
+  - title: Quantization
+    items:
+      - name: A Visual Guide to Quantization
+        url: https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization
+        kind: blog
+        author: Maarten Grootendorst
+        description: Illustrated guide to number formats, symmetric and asymmetric quantization, GPTQ, GGUF and BitNet, with the memory math behind each.
+  - title: Evaluation
+    items:
+      - name: The LLM Evaluation Guidebook
+        url: https://huggingface.co/spaces/OpenEvals/evaluation-guidebook
+        hf: spaces/OpenEvals/evaluation-guidebook
+        kind: docs
+        author: Clémentine Fourrier, Hugging Face
+        description: Practical advice from the Open LLM Leaderboard team on choosing benchmarks, prompt formats, metrics, LLM judges and avoiding contamination.
+      - name: Your AI Product Needs Evals
+        url: https://hamel.dev/blog/posts/evals/
+        kind: blog
+        author: Hamel Husain
+        description: Case study on building task-specific evals with unit tests, human review and LLM judges, instead of relying on public benchmark scores.
+  - title: Blogs to Follow
+    items:
+      - name: Simon Willison on LLMs
+        url: https://simonwillison.net/tags/llms/
+        kind: blog
+        author: Simon Willison
+        description: Frequent hands-on notes on new models and tools, many of them about running open models locally on a laptop.

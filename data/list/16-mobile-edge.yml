@@ -1,0 +1,204 @@
+id: mobile-edge
+title: Mobile, Browser & Edge
+description: >-
+  Runtimes, platform APIs and apps for running models on phones, in the browser, on single-board
+  computers and NPUs, and on microcontrollers.
+sections:
+  - title: On-Device Runtimes & SDKs
+    items:
+      - name: ExecuTorch
+        repo: pytorch/executorch
+        url: https://executorch.ai
+        description: PyTorch's on-device runtime that exports models ahead of time and runs them on phones, laptops, embedded boards and microcontrollers.
+        strengths: Backends for XNNPACK, Core ML, Vulkan, Qualcomm, MediaTek, Samsung and Arm Ethos-U NPUs; no Python at runtime.
+        hardware: [mobile, cpu, apple, npu, vulkan]
+      - name: LiteRT-LM
+        repo: google-ai-edge/LiteRT-LM
+        url: https://ai.google.dev/edge/litert-lm
+        description: Google's LLM runtime on LiteRT that runs .litertlm models such as Gemma on CPU, GPU and NPU across Android, iOS, web, desktop and Linux boards.
+        strengths: Google's supported path for Gemma on phones, replacing the MediaPipe LLM Inference API; Kotlin, Swift, C++ and web bindings.
+        hardware: [mobile, npu, cpu, browser]
+      - name: LiteRT
+        repo: google-ai-edge/LiteRT
+        url: https://ai.google.dev/edge/litert
+        description: Successor to TensorFlow Lite for on-device inference, with GPU and NPU acceleration and conversion from PyTorch, JAX and TensorFlow.
+        strengths: Mature accelerator support on Android GPUs and Qualcomm, MediaTek and Google Tensor NPUs.
+        hardware: [mobile, npu, cpu]
+      - name: MNN
+        repo: alibaba/MNN
+        description: Alibaba's lightweight inference engine for phones and embedded devices, with MNN-LLM for on-device language, vision and diffusion models and the MNN Chat app.
+        strengths: Fast ARM CPU paths plus OpenCL, Vulkan and Metal backends on Android and iOS; used across Alibaba's apps.
+        hardware: [mobile, cpu, vulkan, apple]
+      - name: ncnn
+        repo: Tencent/ncnn
+        description: Tencent's dependency-free neural network inference framework for mobile and embedded CPUs and Vulkan GPUs, with pnnx for converting PyTorch and ONNX models.
+        strengths: Tiny footprint; builds for Android, iOS, HarmonyOS, Raspberry Pi and WebAssembly; widely used for on-device vision models.
+        hardware: [mobile, cpu, vulkan]
+      - name: mllm
+        repo: UbiquitousLearning/mllm
+        url: https://ubiquitouslearning.github.io/mllm/
+        description: Multimodal LLM inference engine for phones and edge devices, with ARM CPU kernels, a Qualcomm QNN NPU backend and Jetson serving.
+        strengths: Research-grade NPU offload on Snapdragon phones; also Ascend NPU and Jetson Orin paths.
+        hardware: [mobile, npu, cpu, nvidia]
+      - name: Cactus
+        repo: cactus-compute/engine
+        url: https://cactuscompute.com
+        description: Small inference engine for text, speech and vision models on phones and wearables, with Python, React Native, Kotlin and Flutter bindings.
+        strengths: Custom low-bit quants and kernels tuned for Apple, Pixel and Samsung chips; OpenAI-compatible APIs; optional cloud handoff.
+        hardware: [mobile, apple, cpu]
+        note: Source-available; companies above a revenue or funding threshold need a commercial license.
+      - name: RunAnywhere
+        repo: RunanywhereAI/runanywhere-sdks
+        url: https://www.runanywhere.ai
+        description: On-device SDKs for Swift, Kotlin, React Native, Flutter, web and desktop that route LLM, speech, vision and RAG calls to a local engine.
+        strengths: One API over llama.cpp, MLX, Core ML, ONNX and Qualcomm NPU runtimes, picked per device.
+        hardware: [mobile, apple, npu, cpu, browser]
+        note: Source-available; companies above a revenue or funding threshold need a commercial license.
+      - name: llama.rn
+        repo: mybigday/llama.rn
+        description: React Native binding for llama.cpp that runs GGUF models in iOS and Android apps, with Metal and experimental Hexagon NPU acceleration.
+        strengths: The llama.cpp binding behind several mobile chat apps, including PocketPal AI.
+        hardware: [mobile, apple, npu, cpu]
+      - name: React Native ExecuTorch
+        repo: software-mansion/react-native-executorch
+        url: https://executorch.swmansion.com
+        description: Software Mansion's React Native library for running LLMs, speech and vision models on device through ExecuTorch.
+        strengths: Hooks-based API with ready-made exported models for iOS and Android.
+        hardware: [mobile, apple, cpu]
+      - name: MLX Swift LM
+        repo: ml-explore/mlx-swift-lm
+        description: Apple's Swift package for running LLMs and VLMs with MLX on iPhone, iPad and Mac.
+        strengths: Native MLX speed on Apple GPUs; loads MLX models straight from Hugging Face.
+        hardware: [apple, mobile]
+      - name: swift-transformers
+        repo: huggingface/swift-transformers
+        description: Hugging Face's Swift package with tokenizers, Hub downloads and Core ML text generation for running models inside Apple apps.
+        strengths: Fills the tokenizer and Hub gap for Core ML and MLX apps on iOS and macOS.
+        hardware: [apple, mobile]
+      - name: Core ML Tools
+        repo: apple/coremltools
+        url: https://coremltools.readme.io
+        description: Apple's converter and optimizer that turns PyTorch models into Core ML packages, with palettization and quantization for the Neural Engine.
+        strengths: The required path to run custom models on the Apple Neural Engine.
+        hardware: [apple, npu, mobile]
+      - name: WhisperKit (Argmax OSS)
+        repo: argmaxinc/argmax-oss-swift
+        description: Swift packages for on-device speech on Apple hardware, with WhisperKit for transcription, SpeakerKit for diarization and TTSKit for speech synthesis.
+        hardware: [apple, mobile, npu]
+  - title: Platform Model APIs
+    description: Models that ship with the operating system or browser and are exposed to apps through an API.
+    items:
+      - name: Apple Foundation Models framework
+        url: https://developer.apple.com/documentation/foundationmodels
+        closed: true
+        description: Swift framework that gives apps on-device access to the roughly 3B-parameter model behind Apple Intelligence, with guided generation and tool calling.
+        hardware: [apple, mobile, npu]
+      - name: Gemini Nano on Android
+        url: https://developer.android.com/ai/gemini-nano
+        closed: true
+        description: Google's on-device model on recent Android phones, exposed to apps through the ML Kit GenAI APIs and AICore.
+        hardware: [mobile, npu]
+      - name: Chrome built-in AI
+        url: https://developer.chrome.com/docs/ai/built-in
+        closed: true
+        description: Chrome's Prompt, Summarizer, Translator, Writer and related web APIs, backed by Gemini Nano and other models running on the user's device.
+        hardware: [browser]
+  - title: Edge Boards, NPUs & Microcontrollers
+    items:
+      - name: jetson-containers
+        repo: dusty-nv/jetson-containers
+        url: https://www.jetson-ai-lab.com
+        description: Container builds of llama.cpp, vLLM, Ollama, PyTorch and hundreds of other AI packages for NVIDIA Jetson and JetPack.
+        hardware: [nvidia]
+      - name: TensorRT Edge-LLM
+        repo: NVIDIA/TensorRT-Edge-LLM
+        description: NVIDIA's C++ runtime for LLMs, VLMs and speech models on Jetson, DRIVE and DGX Spark, built from ONNX exports and TensorRT engines.
+        strengths: NVFP4 quants, MTP and speculative decoding, and multimodal models, tuned for Jetson Thor.
+        hardware: [nvidia]
+      - name: RKLLM
+        repo: airockchip/rknn-llm
+        description: Rockchip's toolkit and C runtime for converting, quantizing and running LLMs on the NPU of RK3588, RK3576 and related chips.
+        hardware: [npu]
+      - name: Hailo Apps
+        repo: hailo-ai/hailo-apps
+        description: Hailo's ready-to-run applications for Raspberry Pi and other hosts, including LLM, VLM and speech apps for the Hailo-10H accelerator.
+        hardware: [npu]
+      - name: Qualcomm AI Hub Models
+        repo: qualcomm/ai-hub-models
+        url: https://aihub.qualcomm.com
+        description: Qualcomm's catalog of models optimized for Snapdragon NPUs, with export scripts, on-device profiling and precompiled LLM bundles.
+        hardware: [npu, mobile]
+      - name: Ryzen AI Software
+        repo: amd/RyzenAI-SW
+        url: https://ryzenai.docs.amd.com
+        description: AMD's tools, runtime libraries and examples for running ONNX models and LLMs on Ryzen AI NPUs and integrated GPUs.
+        hardware: [amd, npu]
+      - name: TensorFlow Lite Micro
+        repo: tensorflow/tflite-micro
+        description: Runs small LiteRT models on microcontrollers and DSPs with kilobytes of memory, without an operating system or dynamic memory allocation.
+        hardware: [cpu]
+      - name: Coral NPU
+        repo: google-coral/coralnpu
+        description: Google's open-source RISC-V NPU core for always-on, low-power edge AI, published as RTL with a simulator for running compiled programs.
+        hardware: [npu]
+  - title: Browser
+    items:
+      - name: WebLLM
+        repo: mlc-ai/web-llm
+        url: https://webllm.mlc.ai
+        description: Runs LLMs in the browser on WebGPU with an OpenAI-compatible JavaScript API, streaming, JSON mode and web worker support.
+        hardware: [browser]
+      - name: Transformers.js
+        repo: huggingface/transformers.js
+        url: https://huggingface.co/docs/transformers.js
+        description: Hugging Face's JavaScript library that runs Transformers models in the browser and Node.js on ONNX Runtime with WebGPU or WebAssembly.
+        hardware: [browser, cpu]
+      - name: wllama
+        repo: ngxson/wllama
+        description: WebAssembly build of llama.cpp that runs GGUF models in the browser, with multithreading and WebGPU offload.
+        hardware: [browser]
+  - title: Apps
+    items:
+      - name: Google AI Edge Gallery
+        repo: google-ai-edge/gallery
+        description: Google's Android, iOS and macOS app for trying on-device models such as Gemma through LiteRT-LM, with chat, image and audio prompts and benchmarks.
+        hardware: [mobile, apple]
+      - name: PocketPal AI
+        repo: a-ghorbani/pocketpal-ai
+        description: Android and iOS app that downloads GGUF models from Hugging Face and runs them on the phone with llama.cpp, with custom assistants and tools.
+        hardware: [mobile]
+      - name: ChatterUI
+        repo: Vali-98/ChatterUI
+        description: Mobile app that runs GGUF models on the phone with llama.cpp or connects to remote APIs, with character cards and fine control over prompts.
+        hardware: [mobile]
+      - name: Maid
+        repo: Mobile-Artificial-Intelligence/maid
+        description: Flutter app for Android and desktop that runs GGUF models with llama.cpp or connects to Ollama and hosted APIs.
+        hardware: [mobile, cpu]
+      - name: LLMFarm
+        repo: guinmoon/LLMFarm
+        description: iOS and macOS app for running GGUF models offline with llama.cpp, with per-model sampling settings and Shortcuts support.
+        hardware: [apple, mobile]
+      - name: SmolChat
+        repo: shubham0204/SmolChat-Android
+        description: Android app that runs GGUF small language models on the device with llama.cpp, with per-chat system prompts and settings.
+        hardware: [mobile]
+      - name: Off Grid AI
+        repo: off-grid-ai/OGAM
+        description: Android and iOS app for offline chat, vision, Whisper voice input and Stable Diffusion image generation, using phone GPUs and NPUs where available.
+        hardware: [mobile, npu]
+        note: Core app is MIT; voice output and personas are in a paid Pro tier.
+      - name: OlliteRT
+        repo: NightMean/OlliteRT
+        description: Android app that turns a phone into an OpenAI-compatible LLM server on the local network, running LiteRT-LM models on GPU or CPU.
+        hardware: [mobile]
+      - name: Private LLM
+        url: https://privatellm.app
+        closed: true
+        description: Paid iOS and macOS app that runs quantized open models offline, with Siri and Shortcuts integration.
+        hardware: [apple, mobile]
+      - name: Locally AI
+        url: https://locallyai.app
+        closed: true
+        description: iPhone, iPad and Mac app that runs open models offline with MLX.
+        hardware: [apple, mobile]

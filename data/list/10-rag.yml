@@ -1,0 +1,159 @@
+id: rag
+title: RAG, Embeddings & Document Parsing
+description: >-
+  Tools for answering from your own documents and the web on your own hardware: RAG apps and
+  frameworks, self-hosted AI search, vector stores, embedding models and servers, and parsers
+  that turn files into model-ready text.
+intro: |
+  | If you need | Start with |
+  | --- | --- |
+  | Chat with a folder of documents, no code | Kotaemon, RAGFlow, AnythingLLM (Chat UIs) |
+  | A library to build your own pipeline | LightRAG, txtai |
+  | A vector store on a laptop | sqlite-vec, LanceDB, Chroma |
+  | An embedding or reranker server | text-embeddings-inference, Infinity |
+  | PDFs and Office files as Markdown | Docling, Marker, MinerU |
+sections:
+  - title: RAG Apps & Frameworks
+    description: Applications and libraries that index your documents and answer questions with a local model.
+    items:
+      - name: RAGFlow
+        repo: infiniflow/ragflow
+        description: Docker-deployed RAG engine with layout-aware document parsing, template chunking, cited answers and agent workflows; works with Ollama and other local model servers.
+      - name: PrivateGPT
+        repo: zylon-ai/private-gpt
+        description: Zylon's open-source API layer over a local OpenAI-compatible server (Ollama, llama.cpp, vLLM) that adds document RAG, tools, MCP and text-to-SQL.
+      - name: LightRAG
+        repo: HKUDS/LightRAG
+        description: RAG framework that builds an entity-relation graph alongside vector indexes for local and global queries; supports Ollama and fully offline deployment.
+      - name: Open Notebook
+        repo: lfnovo/open-notebook
+        description: Self-hosted NotebookLM alternative for research notes, sources and podcast generation; runs with Ollama, LM Studio or many hosted providers.
+      - name: Tencent WeKnora
+        repo: Tencent/WeKnora
+        description: Document knowledge platform combining hybrid-search RAG with citations, a tool-using agent and a wiki over the same knowledge bases; supports Ollama offline.
+      - name: Khoj
+        repo: khoj-ai/khoj
+        description: Self-hostable assistant that searches your notes, documents and the web and answers with local or online models; has desktop, Obsidian and Emacs clients.
+      - name: GraphRAG
+        repo: microsoft/graphrag
+        description: Microsoft's indexing pipeline that extracts an entity graph and community summaries from text for global questions; calls models through LiteLLM.
+      - name: Onyx
+        repo: onyx-dot-app/onyx
+        description: Self-hosted team chat and search over company sources such as Drive, Slack and Confluence, with connectors and agents; supports Ollama, vLLM and LiteLLM.
+      - name: Kotaemon
+        repo: Cinnamon/kotaemon
+        description: Document chat web app with hybrid retrieval, in-page citations, GraphRAG options and multimodal parsing; works with Ollama and other OpenAI-compatible servers.
+      - name: txtai
+        repo: neuml/txtai
+        description: Python framework built around an embeddings database of sparse, dense and graph indexes, with RAG pipelines and agents on local or LiteLLM-routed models.
+      - name: PageIndex
+        repo: VectifyAI/PageIndex
+        description: Vectorless RAG that builds a table-of-contents tree for long PDFs and lets the model reason to the right pages; local mode uses LiteLLM models.
+
+  - title: Local AI Search & Deep Research
+    description: Self-hosted answer engines and research agents that search the web and cite their sources.
+    items:
+      - name: Vane (formerly Perplexica)
+        repo: ItzCrazyKns/Vane
+        description: Self-hosted answer engine with cited results from a bundled SearXNG instance, file uploads and search modes; uses Ollama or cloud models.
+      - name: SearXNG
+        repo: searxng/searxng
+        description: Self-hosted metasearch engine that aggregates many search services without tracking; the usual private search backend for local AI search tools.
+      - name: Local Deep Research
+        repo: LearningCircuit/local-deep-research
+        description: Research assistant that iterates web, SearXNG and local-document searches and writes cited reports, using Ollama, llama.cpp, LM Studio or cloud models.
+      - name: Local Deep Researcher
+        repo: langchain-ai/local-deep-researcher
+        description: LangGraph research agent that loops search, summarise and reflect steps, then writes a cited report, with a model served by Ollama or LM Studio.
+
+  - title: Vector Databases & Indexes
+    description: Stores and libraries for nearest-neighbour search over embeddings, from in-process files to servers.
+    items:
+      - name: FAISS
+        repo: facebookresearch/faiss
+        description: Meta's C++ library with Python bindings for dense-vector similarity search and clustering on CPU or NVIDIA GPUs; underlies many vector stores.
+        hardware: [nvidia, cpu]
+      - name: Milvus
+        repo: milvus-io/milvus
+        description: Distributed vector database with many index types, including GPU indexes; Milvus Lite runs embedded in Python for laptop-scale use.
+      - name: Qdrant
+        repo: qdrant/qdrant
+        description: Rust vector search engine with payload filtering, hybrid sparse and dense search and vector quantization; runs as one Docker container.
+      - name: Chroma
+        repo: chroma-core/chroma
+        description: Open-source embedding database that runs in-process from Python or JavaScript or as a server; the default store in many RAG tutorials.
+      - name: pgvector
+        repo: pgvector/pgvector
+        description: PostgreSQL extension that adds vector columns with exact and approximate (HNSW, IVFFlat) nearest-neighbour search next to your relational data.
+      - name: Weaviate
+        repo: weaviate/weaviate
+        description: Go vector database combining vector and BM25 hybrid search, with vectorizer modules that call Ollama or local transformer containers.
+      - name: Zvec
+        repo: alibaba/zvec
+        description: Alibaba's in-process vector database library with dense, sparse and full-text hybrid search and write-ahead logging; SDKs for Python, Node, Go, Rust and Java.
+      - name: LEANN
+        repo: StarTrail-org/LEANN
+        description: Graph-based vector index that recomputes embeddings at query time instead of storing them, cutting index size by about 97% for laptop RAG.
+      - name: LanceDB
+        repo: lancedb/lancedb
+        description: Embedded, serverless vector database on the Lance columnar format, storing vectors, text and images on disk with full-text and hybrid search.
+      - name: sqlite-vec
+        repo: asg017/sqlite-vec
+        description: Dependency-free SQLite extension in C for storing vectors and running KNN queries; works wherever SQLite runs, including WASM in the browser.
+
+  - title: Embeddings & Rerankers
+    description: Servers, libraries and open models for turning text into vectors and re-scoring retrieved passages.
+    items:
+      - name: sentence-transformers
+        repo: huggingface/sentence-transformers
+        description: Python library for running and fine-tuning embedding, sparse and cross-encoder reranker models; the reference loader for most open embedding models.
+      - name: FlagEmbedding (BGE)
+        repo: FlagOpen/FlagEmbedding
+        description: BAAI's code and models for the BGE family, including BGE-M3 multilingual embeddings and BGE rerankers, with inference and fine-tuning scripts.
+      - name: text-embeddings-inference
+        repo: huggingface/text-embeddings-inference
+        description: Hugging Face's Rust server for embedding, reranker, SPLADE and classification models, with Docker images for NVIDIA GPUs and CPUs and Metal builds.
+        hardware: [nvidia, cpu, apple]
+      - name: FastEmbed
+        repo: qdrant/fastembed
+        description: Qdrant's Python library that runs dense, sparse and late-interaction embedding models and rerankers on ONNX Runtime, CPU-first and without PyTorch.
+        hardware: [cpu, nvidia]
+      - name: Infinity
+        repo: michaelfeil/infinity
+        description: Server for embedding, reranking, CLIP and CLAP models with an OpenAI-compatible embeddings API, running on PyTorch, ONNX or TensorRT.
+      - name: Qwen3-Embedding
+        repo: QwenLM/Qwen3-Embedding
+        description: Alibaba's open multilingual embedding and reranker models at 0.6B, 4B and 8B parameters, with official GGUF builds for llama.cpp and Ollama.
+      - name: EmbeddingGemma 2
+        url: https://huggingface.co/google/embeddinggemma-2
+        hf: google/embeddinggemma-2
+        description: Google's on-device embedding model with a 270M-parameter text backbone and optional vision and audio encoders, sharing one 768-dimension space.
+
+  - title: Document Parsing
+    description: Converters that turn PDFs, Office files, scans and other formats into Markdown or JSON for indexing.
+    items:
+      - name: MarkItDown
+        repo: microsoft/markitdown
+        description: Microsoft's lightweight Python converter from PDF, Office, HTML, images and audio files to Markdown for LLM input, without layout models.
+      - name: PaddleOCR
+        repo: PaddlePaddle/PaddleOCR
+        description: Baidu's OCR and document-parsing toolkit with PP-OCR, the PP-StructureV3 pipeline and the 0.9B PaddleOCR-VL model, producing Markdown or JSON.
+      - name: MinerU
+        repo: opendatalab/MinerU
+        description: Converts PDFs, images and Office documents to Markdown or JSON with layout, formula and table models, running on CPU, GPU or Apple MPS.
+      - name: Docling
+        repo: docling-project/docling
+        description: Parses PDF, Office, HTML, audio and image files into Markdown or JSON with local layout, table and OCR models, or the GraniteDocling VLM.
+      - name: Marker
+        repo: datalab-to/marker
+        description: Converts PDF, EPUB and Office files to Markdown, JSON or HTML with local OCR and layout models, with optional LLM post-processing.
+        note: Code is Apache-2.0; model weights are free only for research, personal use and companies under $5M revenue.
+      - name: OpenDataLoader PDF
+        repo: opendataloader-project/opendataloader-pdf
+        description: Java-based PDF parser with Python and Node wrappers that outputs Markdown, JSON with bounding boxes and HTML, with an optional AI mode for hard pages.
+      - name: Unstructured
+        repo: Unstructured-IO/unstructured
+        description: Open-source library that partitions PDFs, HTML, email, Office files and images into typed elements and chunks for RAG ingestion.
+      - name: LiteParse
+        repo: run-llama/liteparse
+        description: LlamaIndex's local PDF parser built on PDFium, returning Markdown, JSON and bounding boxes with bundled Tesseract OCR; runs from Python, Node, Rust or WASM.

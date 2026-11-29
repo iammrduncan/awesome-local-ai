@@ -1,0 +1,156 @@
+id: models
+title: Open-Weight Models & Hubs
+description: >-
+  Where to find weights, the official home of each major open-weight model family, and the
+  publishers whose quantized builds most local users download.
+sections:
+  - title: Hubs & Catalogs
+    items:
+      - name: Hugging Face Hub
+        url: https://huggingface.co/models
+        description: The main host for open weights, with filters for GGUF, MLX and safetensors files and per-model hardware fit hints.
+      - name: ModelScope
+        url: https://modelscope.cn/models
+        description: Alibaba's model hub, the primary mirror for Chinese labs and a faster download source inside China.
+      - name: Ollama Library
+        url: https://ollama.com/library
+        description: Curated catalog of models packaged for `ollama pull`, with tags for each size and quantization.
+      - name: LM Studio Model Catalog
+        url: https://lmstudio.ai/models
+        description: Staff-picked GGUF and MLX builds with notes on size and hardware fit, downloadable straight into LM Studio.
+      - name: Kaggle Models
+        url: https://www.kaggle.com/models
+        description: Google-run model repository that hosts Gemma and other open weights alongside notebooks for trying them.
+  - title: Model Families
+    description: The official repository or Hugging Face organization of each family. Licenses vary per checkpoint, so read the model card.
+    items:
+      - name: Qwen3.8
+        repo: QwenLM/Qwen3.8
+        description: Alibaba's 2026 Qwen3.5, 3.6 and 3.8 series, natively multimodal, from 0.8B dense to a 2.4T MoE; most sizes up to 397B are Apache-2.0.
+      - name: Qwen3
+        repo: QwenLM/Qwen3
+        description: The 2025 Qwen3 generation, 0.6B to 235B dense and MoE models with switchable thinking, Apache-2.0 and still widely run locally.
+      - name: Qwen3-Coder
+        repo: QwenLM/Qwen3-Coder
+        description: Qwen's coding and agentic models, from the 30B-A3B MoE that fits one GPU up to 480B-A35B and Coder-Next.
+      - name: DeepSeek-V4
+        url: https://huggingface.co/deepseek-ai
+        hf: deepseek-ai/DeepSeek-V4-Pro
+        description: DeepSeek's 2026 MoE generation under MIT, a 291B Flash and a 1.6T Pro, with V4.1-Flash adding vision; weights are published on Hugging Face.
+      - name: DeepSeek-V3
+        repo: deepseek-ai/DeepSeek-V3
+        description: DeepSeek's 671B MoE with multi-head latent attention and multi-token prediction, the base of V3.1 and V3.2, released under MIT.
+      - name: DeepSeek-R1
+        repo: deepseek-ai/DeepSeek-R1
+        description: DeepSeek's RL-trained reasoning model plus distilled Qwen and Llama checkpoints from 1.5B to 70B, all MIT-licensed.
+      - name: Llama
+        repo: meta-llama/llama-models
+        description: Model cards, prompt formats and utilities for Llama 3.x and the Llama 4 Scout and Maverick MoE models under the Llama community license.
+      - name: Muse (Meta)
+        url: https://huggingface.co/meta-models
+        hf: meta-models/Muse-Glimmer-30B
+        description: Meta's 2026 models, the Apache-2.0 Muse Glimmer 30B agent model sized for one 24 GB GPU and the 816B-A42B Muse Spark Open.
+      - name: Gemma
+        repo: google-deepmind/gemma
+        url: https://gemma.ai/
+        description: Google DeepMind's family; Gemma 4 spans E2B and E4B on-device models to 31B dense and 26B-A4B MoE under Apache-2.0.
+      - name: Mistral
+        url: https://docs.mistral.ai/models
+        hf: mistralai/Mistral-Large-4-1T-A52B
+        description: Mistral's open weights, including Apache-2.0 Ministral 3 and the 119B-A6.5B Mistral Small 4, Devstral coders, and the custom-licensed Large 4.
+        note: The official mistral-inference repo was archived in 2026; weights and docs live on Hugging Face and docs.mistral.ai.
+      - name: gpt-oss
+        repo: openai/gpt-oss
+        description: OpenAI's 20B and 120B MoE reasoning models shipped in MXFP4, Apache-2.0, with reference code for tools and the harmony format.
+      - name: GLM-5
+        repo: zai-org/GLM-5
+        description: Z.ai's 754B MoE for coding and agent work, MIT for GLM-5 and 5.2, with a 321B GLM-5.3-Flash for smaller rigs.
+      - name: GLM-4.5
+        repo: zai-org/GLM-4.5
+        description: Z.ai's GLM-4.5 to 4.7 series, including the 106B Air and small Flash variants that fit workstations, under MIT.
+      - name: Kimi K3
+        repo: MoonshotAI/Kimi-K3
+        description: Moonshot AI's 2.8T-parameter multimodal MoE released in 2026 under a custom Kimi license; Kimi K3.1 Pro followed in November.
+      - name: Kimi K2
+        repo: MoonshotAI/Kimi-K2
+        description: Moonshot AI's 1T-parameter MoE line through K2.6, with thinking variants, under a modified MIT license.
+      - name: MiniMax-M2
+        repo: MiniMax-AI/MiniMax-M2
+        description: MiniMax's 230B MoE with about 10B active parameters for coding and agents, through M2.7; the 427B M3 has its own repo.
+      - name: Phi
+        repo: microsoft/PhiCookBook
+        description: Microsoft's small Phi-4 models, mini, 14B, reasoning and multimodal variants under MIT, with the official cookbook for running them.
+      - name: OLMo
+        repo: allenai/OLMo
+        description: Ai2's fully open models, Olmo 3 and 3.1 at 7B and 32B, released with training data, code and intermediate checkpoints under Apache-2.0.
+      - name: SmolLM
+        repo: huggingface/smollm
+        description: Hugging Face's small open models, SmolLM3 3B and SmolVLM, with full training recipes and data under Apache-2.0.
+      - name: Granite
+        repo: ibm-granite/granite-4.1-language-models
+        description: IBM's Apache-2.0 Granite 4 models, hybrid Mamba-transformer designs from 350M to about 32B aimed at tool use and RAG.
+      - name: Nemotron
+        repo: NVIDIA-NeMo/Nemotron
+        description: NVIDIA's hub for Nemotron 3 and 3.5 models, from 30B-A3B Nano to 550B Ultra, with open training data and recipes.
+      - name: Liquid LFM
+        repo: Liquid4All/cookbook
+        description: Liquid AI's on-device LFM models, 350M to a few billion parameters in text, vision and audio variants, with examples and fine-tuning guides.
+      - name: Falcon
+        repo: tiiuae/Falcon-H1
+        description: TII's Falcon-H1 and H1R hybrid attention-Mamba models from 90M to 34B, released under the Falcon LLM license.
+      - name: ERNIE
+        repo: PaddlePaddle/ERNIE
+        description: Baidu's ERNIE 4.5 family, 0.3B dense to 424B MoE under Apache-2.0, with the ERNIEKit training and deployment toolkit.
+      - name: Hy (Hunyuan)
+        repo: Tencent-Hunyuan/Hy3
+        description: Tencent's Hy3, a 295B-A21B reasoning and agent MoE under Apache-2.0; the Hy4 preview and Hy4-flash followed in late 2026.
+      - name: Seed-OSS
+        repo: ByteDance-Seed/seed-oss
+        description: ByteDance Seed's 36B dense model with a 512K context and a controllable thinking budget, under Apache-2.0.
+      - name: MiMo
+        repo: XiaomiMiMo/MiMo-V2-Flash
+        description: Xiaomi's MIT-licensed MiMo-V2 MoE models, a 310B Flash and 1T Pro, tuned for reasoning, coding and agents.
+      - name: Step
+        repo: stepfun-ai/Step-3.5-Flash
+        description: StepFun's Step-3.5-Flash, a 199B MoE for reasoning and agents under Apache-2.0, followed by Step-3.7-Flash and a Step-5 preview.
+      - name: LongCat
+        repo: meituan-longcat/LongCat-Flash-Chat
+        description: Meituan's MIT-licensed LongCat-Flash MoE models, 560B with dynamically varying active parameters, followed by LongCat-2.5.
+      - name: Inkling
+        url: https://huggingface.co/thinkingmachines
+        hf: thinkingmachines/Inkling-2-Mini
+        description: Thinking Machines Lab's Apache-2.0 multimodal MoE models, from the 26B-A3.4B Inkling 2 Mini to the 952B Inkling.
+      - name: Flint
+        url: https://huggingface.co/RecursiveSI
+        hf: RecursiveSI/flint
+        description: Recursive's Apache-2.0 coding model, a 40B MoE with about 2.5B active parameters built to run on a single workstation.
+  - title: Quantized Model Publishers
+    description: Hugging Face accounts that publish ready-to-run quantized builds of new releases, often within hours.
+    items:
+      - name: Unsloth
+        url: https://huggingface.co/unsloth
+        description: Dynamic GGUF quants that keep sensitive layers at higher precision, plus bnb-4bit checkpoints for fine-tuning.
+      - name: bartowski
+        url: https://huggingface.co/bartowski
+        description: Importance-matrix GGUF quants of most notable releases, each with a size table and guidance on picking a quant.
+      - name: mradermacher
+        url: https://huggingface.co/mradermacher
+        description: The largest GGUF archive on the Hub, with static and imatrix quants of base models, fine-tunes and merges.
+      - name: lmstudio-community
+        url: https://huggingface.co/lmstudio-community
+        description: GGUF and MLX builds that LM Studio features in its catalog, checked against the app's runtimes.
+      - name: ggml-org
+        url: https://huggingface.co/ggml-org
+        description: Reference GGUF conversions from the llama.cpp maintainers, often the first to support a new architecture.
+      - name: mlx-community
+        url: https://huggingface.co/mlx-community
+        description: Community-run organization publishing MLX conversions in 4-bit, 6-bit and 8-bit for Apple Silicon.
+      - name: Red Hat AI
+        url: https://huggingface.co/RedHatAI
+        description: FP8, INT4 and NVFP4 checkpoints made with LLM Compressor and validated for serving with vLLM.
+      - name: turboderp
+        url: https://huggingface.co/turboderp
+        description: EXL3 quants at several bitrates from the ExLlama author, for running with ExLlamaV3 or TabbyAPI on NVIDIA GPUs.
+      - name: ubergarm
+        url: https://huggingface.co/ubergarm
+        description: ik_llama.cpp quants of large MoE models, with perplexity measurements and hybrid CPU-GPU run commands.

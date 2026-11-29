@@ -1,0 +1,125 @@
+id: attention-kv-cache
+title: Attention Kernels & KV Cache
+description: >-
+  Fast attention kernels, KV-cache eviction and compression, sparse attention, and converting existing models to cheaper attention. KV-cache quantization methods are under Quantization.
+items:
+  - title: "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+    arxiv: "2205.14135"
+    note: "Computes exact attention in tiles held in on-chip SRAM so the full attention matrix is never written to GPU memory, making memory linear in sequence length and speeding up training and inference."
+    code: Dao-AILab/flash-attention
+  - title: "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning"
+    arxiv: "2307.08691"
+    note: "Reworks FlashAttention's parallelism and work partitioning across thread blocks and warps, roughly doubling its speed; it became the default attention kernel in most engines."
+    code: Dao-AILab/flash-attention
+  - title: "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision"
+    arxiv: "2407.08608"
+    note: "Uses Hopper features such as warp specialization, asynchronous Tensor Core operations and FP8 to raise attention utilization on H100 GPUs."
+    code: Dao-AILab/flash-attention
+  - title: "FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling"
+    arxiv: "2603.05451"
+    note: "Redesigns the attention pipeline for Blackwell GPUs, where tensor-core throughput has outgrown other units, using fully asynchronous matrix multiplies and new scheduling written in the Python CuTe-DSL."
+    code: Dao-AILab/flash-attention
+  - title: "FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving"
+    arxiv: "2501.01005"
+    note: "Provides a customizable attention engine with block-sparse KV formats, JIT-compiled attention variants and load-balanced scheduling, used as a kernel backend by vLLM and SGLang."
+    code: flashinfer-ai/flashinfer
+  - title: "FlashDecoding++: Faster Large Language Model Inference on GPUs"
+    arxiv: "2311.01282"
+    note: "Speeds up decoding with an asynchronous softmax that uses a unified maximum, flat-GEMM optimizations for small batches and heuristic dataflow selection on NVIDIA and AMD GPUs."
+  - title: "ThunderKittens: Simple, Fast, and Adorable AI Kernels"
+    arxiv: "2410.20399"
+    note: "Offers a small embedded CUDA library built around 16x16 tiles that lets researchers write attention and other kernels that match hand-tuned ones with far less code."
+    code: HazyResearch/ThunderKittens
+  - title: "Flex Attention: A Programming Model for Generating Optimized Attention Kernels"
+    arxiv: "2412.05496"
+    note: "Lets users express attention variants such as sliding windows, ALiBi or document masking as short PyTorch functions that compile into fused block-sparse kernels."
+  - title: "SageAttention: Accurate 8-Bit Attention for Plug-and-play Inference Acceleration"
+    arxiv: "2410.02367"
+    note: "Quantizes Q and K to INT8 after smoothing K, giving a drop-in attention kernel faster than FlashAttention-2 with little end-to-end accuracy loss on language, image and video models."
+    code: thu-ml/SageAttention
+  - title: "SageAttention3: Microscaling FP4 Attention for Inference and An Exploration of 8-Bit Training"
+    arxiv: "2505.11594"
+    note: "Uses FP4 microscaling attention for inference on Blackwell GPUs such as the RTX 5090, and tests 8-bit attention for training."
+    code: thu-ml/SageAttention
+  - title: "Efficient Streaming Language Models with Attention Sinks"
+    arxiv: "2309.17453"
+    note: "Finds that models park attention on the first few tokens ('attention sinks') and shows that keeping them plus a recent window lets a model stream very long inputs with a fixed-size cache."
+    code: mit-han-lab/streaming-llm
+  - title: "H$_2$O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models"
+    arxiv: "2306.14048"
+    note: "Shows that a small set of heavy-hitter tokens receives most attention and that keeping only them plus recent tokens shrinks the KV cache substantially with little quality loss."
+    code: FMInference/H2O
+  - title: "Scissorhands: Exploiting the Persistence of Importance Hypothesis for LLM KV Cache Compression at Test Time"
+    arxiv: "2305.17118"
+    note: "Observes that tokens important at one step stay important later and uses this persistence to hold the KV cache to a fixed budget at test time without fine-tuning."
+  - title: "Model Tells You What to Discard: Adaptive KV Cache Compression for LLMs"
+    arxiv: "2310.01801"
+    note: "Profiles each attention head and picks a per-head compression policy, such as keeping only local or special tokens, to cut KV cache memory without fine-tuning."
+  - title: "SnapKV: LLM Knows What You are Looking for Before Generation"
+    arxiv: "2404.14469"
+    note: "Chooses which prompt KV entries to keep from the attention of an observation window at the end of the prompt, compressing long-context caches before generation starts."
+    code: FasterDecoding/SnapKV
+  - title: "PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling"
+    arxiv: "2406.02069"
+    note: "Gives lower layers a larger KV cache budget than higher layers, following how attention narrows with depth, to cut cache size further at the same accuracy."
+    code: Zefan-Cai/KVCache-Factory
+  - title: "Quest: Query-Aware Sparsity for Efficient Long-Context LLM Inference"
+    arxiv: "2406.10774"
+    note: "Keeps the full KV cache but loads only the pages whose key bounds predict high attention for the current query, cutting memory traffic in long-context decoding."
+    code: mit-han-lab/Quest
+  - title: "MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention"
+    arxiv: "2407.02490"
+    note: "Identifies a few recurring sparse attention patterns in long prompts and uses dynamic sparse kernels to speed up prefill of million-token contexts on a single GPU."
+    code: microsoft/MInference
+  - title: "DuoAttention: Efficient Long-Context LLM Inference with Retrieval and Streaming Heads"
+    arxiv: "2410.10819"
+    note: "Separates retrieval heads that need the full context from streaming heads that only need sinks and recent tokens, shrinking memory and latency for long-context inference."
+    code: mit-han-lab/duo-attention
+  - title: "ShadowKV: KV Cache in Shadows for High-Throughput Long-Context LLM Inference"
+    arxiv: "2410.21465"
+    note: "Stores a low-rank key cache on the GPU and offloads values to the CPU, fetching only the sparse entries needed at each step to raise long-context decoding throughput."
+    code: ByteDance-Seed/ShadowKV
+  - title: "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention"
+    arxiv: "2502.11089"
+    note: "Combines compressed, selected and sliding-window branches into a sparse attention that is trained natively and maps well onto GPU kernels, speeding up long-context training and decoding."
+  - title: "MoBA: Mixture of Block Attention for Long-Context LLMs"
+    arxiv: "2502.13189"
+    note: "Applies mixture-of-experts style routing to blocks of the context so each query attends only to the most relevant blocks; it was used for Kimi's long-context serving."
+    code: MoonshotAI/MoBA
+  - title: "DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models"
+    arxiv: "2512.02556"
+    note: "Introduces DeepSeek Sparse Attention, in which a lightweight indexer picks the tokens each query attends to, added to an existing MLA model through continued training to cut long-context cost."
+  - title: "TransMLA: Multi-Head Latent Attention Is All You Need"
+    arxiv: "2502.07864"
+    note: "Shows that GQA models can be converted to multi-head latent attention after training, shrinking the KV cache and opening MLA-specific inference optimizations to existing checkpoints."
+    code: MuLabPKU/TransArch
+  - title: "Towards Economical Inference: Enabling DeepSeek's Multi-Head Latent Attention in Any Transformer-based LLMs"
+    arxiv: "2502.14837"
+    note: "Converts pretrained MHA and GQA models to multi-head latent attention through partial RoPE removal and low-rank approximation, recovering quality with a small fraction of the original training data."
+    code: JT-Ushio/MLAfication
+  - title: "XAttention: Block Sparse Attention with Antidiagonal Scoring"
+    arxiv: "2503.16428"
+    note: "Scores attention blocks by summing values along antidiagonals to decide which blocks to compute, speeding up long-context prefill for text and video models."
+    code: mit-han-lab/x-attention
+  - title: "The Sparse Frontier: Sparse Attention Trade-offs in Transformer LLMs"
+    arxiv: "2504.17768"
+    note: "Compares training-free sparse attention methods across model sizes, sequence lengths and sparsity levels, finding that for very long sequences larger sparse models beat smaller dense ones at equal cost."
+    code: PiotrNawrot/sparse-frontier
+  - title: "Expected Attention: KV Cache Compression by Estimating Attention from Future Queries Distribution"
+    arxiv: "2510.00636"
+    note: "Estimates how future queries will attend to each cached key from activation statistics to prune KV entries in both prefill and decode, and releases the KVPress library of compression methods."
+    code: NVIDIA/kvpress
+  - title: "KVzip: Query-Agnostic KV Cache Compression with Context Reconstruction"
+    arxiv: "2505.23416"
+    note: "Scores KV entries by how well the model can reconstruct the original context from them, producing a query-agnostic compressed cache that can be reused across different questions."
+    code: snu-mllab/KVzip
+  - title: "R-KV: Redundancy-aware KV Cache Compression for Reasoning Models"
+    arxiv: "2505.24133"
+    note: "Targets the long, repetitive outputs of reasoning models by evicting redundant KV entries during decoding, keeping accuracy with a fraction of the full cache."
+    code: Zefan-Cai/R-KV
+  - title: "DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression"
+    arxiv: "2609.19969"
+    note: "DeepSeek's report on shrinking the KV cache of a multimodal MoE for input-heavy agent workloads, where prefill compute and cache storage and bandwidth set deployment cost."
+  - title: "MiniMax Sparse Attention"
+    arxiv: "2606.13392"
+    note: "Blockwise sparse attention on top of GQA, with a lightweight index branch that picks which KV blocks each query attends to, for million-token contexts."

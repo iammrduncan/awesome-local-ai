@@ -1,0 +1,57 @@
+id: inference-engineering
+title: Inference Engineering
+description: >-
+  Write-ups on where inference time and memory go, and how engines such as vLLM and llama.cpp
+  are built around those limits.
+items:
+  - name: Transformer Inference Arithmetic
+    url: https://kipp.ly/p/transformer-inference-arithmetic
+    kind: blog
+    author: kipply
+    description: First-principles estimates of FLOPs, memory bandwidth, KV-cache size and latency for transformer inference, worked through with real numbers.
+  - name: LLM Inference Handbook
+    repo: modular/llm-inference-handbook
+    url: https://handbook.modular.com/
+    kind: docs
+    author: BentoML (now Modular)
+    description: Practical handbook on inference metrics, batching, caching, parallelism, quantization and operating LLM serving in production.
+  - name: Large Transformer Model Inference Optimization
+    url: https://lilianweng.github.io/posts/2023-01-10-inference-optimization/
+    kind: blog
+    author: Lilian Weng
+    description: Survey-style post on distillation, quantization, pruning, sparsity and efficient attention for making large transformers cheaper to run.
+  - name: Making Deep Learning Go Brrrr From First Principles
+    url: https://horace.io/brrr_intro.html
+    kind: blog
+    author: Horace He
+    description: Explains whether a workload is bound by compute, memory bandwidth or overhead, and what to change in each case.
+  - name: Defeating Nondeterminism in LLM Inference
+    url: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+    kind: blog
+    author: Horace He, Thinking Machines Lab
+    description: Shows that batch-size-dependent kernels, not GPU concurrency, make LLM outputs vary at temperature zero, and how batch-invariant kernels fix it.
+  - name: "Inside vLLM: Anatomy of a High-Throughput LLM Inference System"
+    url: https://www.aleksagordic.com/blog/vllm
+    kind: blog
+    author: Aleksa Gordić
+    description: Code-level tour of the vLLM engine, covering the scheduler, paged attention, prefix caching, speculative decoding and disaggregated serving.
+  - name: LLM inference speed of light
+    url: https://zeux.io/2024/03/15/llm-inference-sol/
+    kind: blog
+    author: Arseny Kapoulkine
+    description: Derives the bandwidth-bound upper limit on single-user decode speed and compares a hand-written inference engine against it.
+  - name: Optimizing your LLM in production
+    url: https://huggingface.co/blog/optimize-llm
+    kind: blog
+    author: Patrick von Platen
+    description: Walks through lower precision, Flash Attention, key-value caching, MQA and GQA with memory math for each technique.
+  - name: Introduction to ggml
+    url: https://huggingface.co/blog/introduction-to-ggml
+    kind: blog
+    author: Xuan Son Nguyen
+    description: Explains ggml's contexts, tensors, compute graphs and backends with a small example, the base for reading llama.cpp code.
+  - name: Understanding how LLM inference works with llama.cpp
+    url: https://www.omrimallis.com/posts/understanding-how-llm-inference-works-with-llama-cpp/
+    kind: blog
+    author: Omri Mallis
+    description: Follows one prompt through llama.cpp from tokenization and the ggml graph to the KV cache and sampling.

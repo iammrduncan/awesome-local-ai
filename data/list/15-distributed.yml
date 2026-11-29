@@ -1,0 +1,148 @@
+id: distributed
+title: Distributed & Multi-Node Inference
+description: >-
+  Running one model across several machines or devices, from home clusters of Macs, PCs and phones
+  to multi-node serving stacks that share KV caches between GPUs.
+sections:
+  - title: Home Clusters & Mixed Devices
+    description: >-
+      Split one model across computers you already own, over Ethernet, Wi-Fi or Thunderbolt. More
+      devices add memory; they rarely add speed for a single chat.
+    items:
+      - name: exo
+        repo: exo-explore/exo
+        description: Joins Macs on the same network into one cluster that splits a model across them, with RDMA over Thunderbolt 5 on macOS 26.2+.
+        strengths: >-
+          Automatic discovery and topology-aware tensor or pipeline split; MLX backend; OpenAI, Claude
+          Messages and Ollama APIs; menu-bar app. Linux nodes run on CPU only.
+        hardware: [apple, cpu]
+      - name: Distributed Llama
+        repo: b4rtaz/distributed-llama
+        description: Tensor-parallel LLM inference across home devices over Ethernet, from Raspberry Pis to desktops, with one root node and worker nodes.
+        strengths: >-
+          CPU-first (ARM NEON, x86 AVX2) with Vulkan support; splits RAM use across nodes; node count
+          must be a power of two and no more than the model's KV heads.
+        hardware: [cpu, vulkan]
+      - name: llama.cpp RPC backend
+        url: https://github.com/ggml-org/llama.cpp/tree/master/tools/rpc
+        description: llama.cpp backend that offloads work to ggml-rpc-server processes on other machines, so one GGUF model spans their GPUs and CPUs over TCP.
+        strengths: >-
+          Mixes CUDA, Metal, Vulkan and CPU hosts with any model llama.cpp runs; speed is bounded by
+          the slowest device and network link.
+        hardware: [nvidia, amd, apple, intel, cpu, vulkan]
+        note: Proof of concept; its README calls it fragile and insecure, so keep ggml-rpc-server off untrusted networks.
+      - name: MLX distributed
+        url: https://ml-explore.github.io/mlx/build/html/usage/distributed.html
+        description: MLX's distributed layer and mlx.launch, which run one program across several Macs over Ethernet, Thunderbolt rings or RDMA.
+        strengths: >-
+          Ring, MPI, JACCL (RDMA over Thunderbolt 5) and NCCL backends; the transport exo and other
+          Mac cluster tools build on.
+        hardware: [apple, nvidia]
+      - name: prima.cpp
+        repo: OpenCPIL/prima.cpp
+        url: https://opencpil.github.io/prima.cpp/
+        description: Distributed llama.cpp variant that pipelines 30-70B GGUF models across a home cluster of mixed laptops, desktops and phones.
+        strengths: >-
+          Piped-ring parallelism with prefetching; assigns layers by each device's compute, memory,
+          disk speed and OS; drops slow devices; mmap loading keeps memory pressure low.
+        hardware: [cpu, nvidia, apple, mobile]
+        note: The original Lizonghang/prima.cpp repository is gone; OpenCPIL hosts the official code, so its star count restarted in 2026.
+      - name: Parallax
+        repo: GradientHQ/parallax
+        description: Decentralized inference engine from Gradient that pipelines one model across GPUs and Macs in different places, joined peer-to-peer.
+        strengths: >-
+          Pipeline-parallel sharding over a P2P network; SGLang or vLLM on NVIDIA nodes and MLX on
+          Macs; continuous batching and request routing across nodes.
+        hardware: [nvidia, apple]
+      - name: Cake
+        repo: evilsocket/cake
+        description: Rust inference server that runs models on one machine or shards transformer blocks across phones, Macs and PCs on a local network.
+        strengths: >-
+          Zero-config mDNS clustering; CUDA, Metal, Vulkan and CPU backends on Linux, macOS, Windows,
+          iOS and Android; text, image and speech models.
+        hardware: [nvidia, apple, vulkan, cpu, mobile]
+        note: Its author marks it as experimental.
+      - name: Petals
+        repo: bigscience-workshop/petals
+        url: https://petals.dev/
+        description: Runs large models collaboratively over the internet, BitTorrent-style, with each participant serving some layers and clients chaining them.
+        hardware: [nvidia]
+        note: No commits since September 2024; listed as the reference design for public swarm inference.
+
+  - title: Multi-Node Serving Stacks
+    description: >-
+      Cluster-scale serving on top of vLLM, SGLang or TensorRT-LLM: disaggregated prefill and
+      decode, KV-aware routing and autoscaling. Most assume Kubernetes.
+    items:
+      - name: llm-d
+        repo: llm-d/llm-d
+        url: https://llm-d.ai
+        description: Kubernetes-native distributed inference stack, a CNCF sandbox project, that orchestrates vLLM or SGLang with cache-aware routing and disaggregated serving.
+        strengths: >-
+          Prefix- and load-aware scheduling; tiered KV offload to CPU and disk; prefill/decode
+          disaggregation and wide expert parallel for large MoE models; session-aware routing for agents.
+        hardware: [nvidia, amd, tpu]
+      - name: NVIDIA Dynamo
+        repo: ai-dynamo/dynamo
+        url: https://docs.nvidia.com/dynamo/
+        description: NVIDIA's open-source framework for datacenter-scale distributed serving that runs above vLLM, SGLang or TensorRT-LLM.
+        strengths: >-
+          Disaggregated prefill and decode, KV-cache-aware routing, KV offload across memory tiers and
+          GPU planning; uses NIXL to move KV caches between nodes.
+        hardware: [nvidia]
+      - name: AIBrix
+        repo: vllm-project/aibrix
+        description: Kubernetes control plane for LLM inference from the vLLM project that routes requests by live engine state and scales on inference metrics.
+        strengths: >-
+          vLLM, SGLang and TensorRT-LLM behind one gateway; LoRA adapter packing; multi-node and
+          prefill/decode deployments; distributed KV cache; mixed GPU types.
+      - name: vLLM Production Stack
+        repo: vllm-project/production-stack
+        url: https://docs.vllm.ai/projects/production-stack
+        description: vLLM's reference Kubernetes deployment, with a request router, Helm charts and LMCache integration, for scaling from one vLLM instance to many.
+        strengths: >-
+          Prefix-aware and session routing; KV cache sharing through LMCache; built-in monitoring;
+          the same OpenAI API at every scale.
+      - name: Ray Serve LLM
+        repo: ray-project/ray
+        url: https://docs.ray.io/en/latest/serve/llm/index.html
+        description: Ray Serve's library for deploying vLLM engines across a Ray cluster, with multi-node tensor and pipeline parallelism and autoscaling.
+        strengths: >-
+          OpenAI-compatible endpoints; places multi-node model replicas; prefix-aware routing; runs on
+          bare-metal Ray clusters as well as Kubernetes.
+      - name: LeaderWorkerSet
+        repo: kubernetes-sigs/lws
+        description: Kubernetes API that deploys a group of pods as one unit, the usual building block for multi-host vLLM and SGLang replicas.
+        strengths: >-
+          Leader/worker topology per replica with group-wide restarts and rolling updates;
+          DisaggregatedSet for separate prefill and decode pools.
+      - name: xDiT
+        repo: xdit-project/xDiT
+        description: Parallel inference engine for diffusion transformers that splits image and video generation across GPUs with sequence, patch and CFG parallelism.
+        hardware: [nvidia]
+
+  - title: KV-Cache & Transfer Layers
+    description: Libraries that store, share and move KV caches between engines, nodes and memory tiers.
+    items:
+      - name: LMCache
+        repo: LMCache/LMCache
+        description: KV-cache layer for vLLM and SGLang that stores and reuses caches across GPU, CPU memory, disk and remote storage, and between instances.
+        strengths: >-
+          Cuts time to first token on repeated long contexts and multi-turn agents; transport for
+          prefill/decode disaggregation; integrated with vLLM Production Stack and Dynamo.
+        hardware: [nvidia, amd]
+      - name: Mooncake
+        repo: kvcache-ai/Mooncake
+        url: https://kvcache-ai.github.io/Mooncake/
+        description: KV-cache-centric disaggregated serving platform behind Moonshot AI's Kimi, with an RDMA transfer engine and a distributed KV store.
+        strengths: >-
+          Transfer Engine moves KV caches over RDMA, TCP or NVLink; Mooncake Store pools memory across
+          nodes; integrated with vLLM and SGLang for prefill/decode splitting.
+        hardware: [nvidia, npu]
+      - name: NIXL
+        repo: ai-dynamo/nixl
+        description: NVIDIA Inference Xfer Library, a point-to-point data mover between GPUs, CPU memory and storage for distributed inference.
+        strengths: >-
+          One API over UCX, GPUDirect Storage and other backends; carries KV caches for Dynamo, vLLM
+          and SGLang disaggregated serving.
+        hardware: [nvidia]

@@ -1,0 +1,55 @@
+id: courses-and-lectures
+title: Courses & Lectures
+description: >-
+  University courses and lecture series with public materials, from building a model to the
+  systems that make it fast.
+items:
+  - name: "Neural Networks: Zero to Hero"
+    repo: karpathy/nn-zero-to-hero
+    url: https://karpathy.ai/zero-to-hero.html
+    kind: course
+    author: Andrej Karpathy
+    description: Video course that builds backpropagation, a tokenizer and a GPT from an empty file, with notebooks for each lecture.
+    note: Finished lecture series; the repository changes rarely.
+  - name: "Stanford CS336: Language Modeling from Scratch"
+    url: https://cs336.stanford.edu/
+    kind: course
+    author: Percy Liang and Tatsunori Hashimoto
+    description: Course where students build a tokenizer, transformer, kernels, parallel training, scaling-law fits and alignment themselves; lectures are online.
+  - name: "MIT 6.5940: TinyML and Efficient Deep Learning Computing"
+    url: https://hanlab.mit.edu/courses/2024-fall-65940
+    kind: course
+    author: Song Han
+    description: Recorded course on pruning, quantization, distillation, efficient attention and on-device LLM inference, with hands-on labs.
+  - name: "CMU 11-868: Large Language Model Systems"
+    url: https://llmsystem.github.io/llmsystem2026spring/
+    kind: course
+    author: Lei Li
+    description: Course on GPU programming, distributed training, serving, quantization and memory management for LLMs, with programming assignments.
+  - name: "CMU 10-414/714: Deep Learning Systems"
+    url: https://dlsyscourse.org/
+    kind: course
+    author: Tianqi Chen and Zico Kolter
+    description: Course where you build a deep learning framework with autodiff and GPU kernels, explaining what PyTorch and inference engines do underneath.
+  - name: GPU MODE Lectures
+    repo: gpu-mode/lectures
+    kind: lecture
+    author: GPU MODE community
+    description: Recorded talks with slides and code on CUDA, Triton, profiling, quantized kernels, attention kernels and inference engines.
+  - name: Hugging Face LLM Course
+    repo: huggingface/course
+    url: https://huggingface.co/learn/llm-course
+    kind: course
+    author: Hugging Face
+    description: Free course on transformers, tokenizers, datasets and fine-tuning with the Hugging Face libraries, plus chapters on reasoning models.
+  - name: LLM Course
+    repo: mlabonne/llm-course
+    kind: course
+    author: Maxime Labonne
+    description: Curated roadmap with notebooks across LLM fundamentals, fine-tuning, quantization, merging, evaluation and deployment.
+  - name: a smol course
+    repo: huggingface/smol-course
+    url: https://huggingface.co/learn/smol-course
+    kind: course
+    author: Hugging Face
+    description: Practical course on fine-tuning, aligning and evaluating small language models that fit on consumer hardware.

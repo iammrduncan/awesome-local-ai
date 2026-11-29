@@ -1,0 +1,156 @@
+id: quantization
+title: Quantization & Model Formats
+description: >-
+  Tools that shrink a model's weights to fewer bits, the file formats that carry the result, and
+  the few guides worth reading before picking a quant for your hardware.
+intro: |
+  | Your engine | Look for files in | Make them with |
+  | --- | --- | --- |
+  | llama.cpp, Ollama, LM Studio, KoboldCpp | GGUF (K-quants, I-quants) | llama-quantize, GGUF-my-repo |
+  | vLLM, SGLang | compressed-tensors, GPTQ, AWQ, FP8, NVFP4 | LLM Compressor, GPTQModel, AutoRound, Model Optimizer |
+  | ExLlamaV3, TabbyAPI | EXL3 | ExLlamaV3 `convert.py` |
+  | MLX on Apple silicon | MLX | `mlx_lm.convert`, MLX My Repo |
+  | Transformers with QLoRA | bitsandbytes NF4 | bitsandbytes |
+  | OpenVINO on Intel | OpenVINO IR (INT4/INT8) | NNCF |
+sections:
+  - title: Quantization Toolkits
+    description: Libraries that quantize a full-precision checkpoint. Choose by the engine that will load the result.
+    items:
+      - name: GPTQModel
+        repo: ModelCloud/GPTQModel
+        description: Quantization toolkit for GPTQ, AWQ, QQQ, EXL3, GGUF, FP8 and other schemes, with kernels for loading the results in Transformers, vLLM and SGLang.
+        strengths: Successor to AutoGPTQ; the widest choice of algorithms and export formats; multi-GPU and MoE-aware calibration; EoRA accuracy recovery.
+        hardware: [nvidia, amd, intel, cpu]
+      - name: LLM Compressor
+        repo: vllm-project/llm-compressor
+        description: The vLLM project's library for applying GPTQ, AWQ, SmoothQuant, FP8, NVFP4 and MXFP4 recipes and saving compressed-tensors checkpoints that vLLM loads.
+        strengths: Default route to vLLM-ready checkpoints; weight, activation, KV-cache and attention quantization; layer-by-layer offloading for models larger than GPU memory.
+        hardware: [nvidia, intel]
+      - name: AutoRound
+        repo: intel/auto-round
+        description: Intel's sign-gradient weight rounding method for 2 to 8 bit quantization of LLMs and VLMs, exporting AutoRound, GPTQ, AWQ and GGUF formats.
+        strengths: Holds accuracy well at 2 to 4 bits; also produces MXFP4, NVFP4 and FP8; integrated in Transformers, vLLM and SGLang.
+        hardware: [intel, nvidia, cpu]
+      - name: bitsandbytes
+        repo: bitsandbytes-foundation/bitsandbytes
+        description: PyTorch library for LLM.int8 8-bit and NF4/FP4 4-bit quantization applied while loading, and the basis of QLoRA fine-tuning.
+        strengths: No calibration step; quantizes on load in Transformers; the standard choice for QLoRA; 8-bit optimizers.
+        hardware: [nvidia, amd, intel, apple, cpu]
+      - name: HQQ
+        repo: dropbox/hqq
+        description: Half-Quadratic Quantization, a calibration-free method that quantizes weights to 1 to 8 bits in minutes and works with torch.compile.
+        strengths: No calibration data; quick even on very large models; loads through Transformers and supports adapter training on quantized weights.
+      - name: torchao
+        repo: pytorch/ao
+        description: PyTorch's quantization and sparsity library with int4, int8, float8 and MX schemes for inference and quantization-aware training.
+        strengths: Used as a backend by Transformers, vLLM, SGLang and ExecuTorch; its QAT recipes are built into Unsloth and Axolotl.
+        hardware: [nvidia, intel, cpu]
+        note: New feature work has been wound down; existing workflows are kept working with new PyTorch releases.
+      - name: Optimum Quanto
+        repo: huggingface/optimum-quanto
+        description: Hugging Face's PyTorch quantization backend for int2, int4, int8 and float8 weights that runs on CUDA, MPS and CPU devices.
+        hardware: [nvidia, apple, cpu]
+        note: In maintenance mode; bug fixes only.
+      - name: NVIDIA Model Optimizer
+        repo: NVIDIA/Model-Optimizer
+        description: NVIDIA's library for FP8, NVFP4, INT4 AWQ and INT8 quantization, pruning and distillation, exporting checkpoints for TensorRT-LLM, vLLM and SGLang.
+        strengths: Main source of NVFP4 checkpoints for Blackwell GPUs; quantization-aware training and distillation; formerly named TensorRT Model Optimizer.
+        hardware: [nvidia]
+      - name: Intel Neural Compressor
+        repo: intel/neural-compressor
+        description: Intel's compression library for INT8, FP8, INT4, MXFP4 and NVFP4 quantization and sparsity of PyTorch, TensorFlow and ONNX Runtime models.
+        strengths: Tested on Xeon, Core Ultra, Gaudi and Intel data-center GPUs; uses AutoRound for low-bit weight-only LLM quantization.
+        hardware: [intel, cpu]
+      - name: NNCF
+        repo: openvinotoolkit/nncf
+        description: OpenVINO's Neural Network Compression Framework for INT8 quantization and INT4/INT8 weight compression of PyTorch, ONNX and OpenVINO models.
+        strengths: The usual way to compress LLMs for OpenVINO on Intel CPUs, GPUs and NPUs, often called through optimum-cli export.
+        hardware: [intel, cpu, npu]
+      - name: AMD Quark
+        repo: amd/Quark
+        url: https://quark.docs.amd.com/latest/
+        description: AMD's quantization toolkit for PyTorch and ONNX models, covering INT4/INT8, FP8 and OCP MX formats for Instinct GPUs and Ryzen AI NPUs.
+        hardware: [amd, npu]
+      - name: AIMET
+        repo: qualcomm/aimet
+        description: Qualcomm's quantization and compression library for PyTorch and ONNX models, used to prepare models for Snapdragon NPUs and Qualcomm AI Hub.
+        hardware: [npu, mobile]
+      - name: AQLM
+        repo: Vahe1994/AQLM
+        description: Additive Quantization of Language Models, multi-codebook compression to 1 or 2 bits per weight, with PV-Tuning and Transformers and vLLM support.
+      - name: SINQ
+        repo: huawei-csl/SINQ
+        description: Huawei's calibration-free Sinkhorn-normalized quantization for 2 to 8 bit weights, available in Transformers through SinqConfig.
+      - name: AWQ (llm-awq)
+        repo: mit-han-lab/llm-awq
+        description: Reference implementation of Activation-aware Weight Quantization for 4-bit LLM weights, with the TinyChat edge inference demo.
+        note: AutoAWQ, the usual packaging, was archived in 2025; GPTQModel and LLM Compressor now produce AWQ checkpoints.
+      - name: QTIP
+        repo: Cornell-RelaxML/qtip
+        description: Reference code for trellis-coded weight quantization from the QuIP# authors; ExLlamaV3's EXL3 format is a streamlined variant of it.
+        note: Research code; the earlier QuIP# repository is no longer developed.
+
+  - title: GGUF & Format Tooling
+    description: Converters, specs and libraries for the files engines actually load.
+    items:
+      - name: llama-quantize
+        url: https://github.com/ggml-org/llama.cpp/blob/master/tools/quantize/README.md
+        description: llama.cpp's guide to converting Hugging Face checkpoints to GGUF and quantizing them, including per-tensor type overrides and bits-per-weight targets.
+      - name: llama-imatrix
+        url: https://github.com/ggml-org/llama.cpp/blob/master/tools/imatrix/README.md
+        description: llama.cpp tool that computes an importance matrix from calibration text, improving low-bit K-quants and required for the smallest IQ types.
+      - name: gguf-py
+        url: https://github.com/ggml-org/llama.cpp/tree/master/gguf-py
+        description: Python package for reading and writing GGUF files, published on PyPI as gguf, with scripts to dump, hash and edit metadata.
+      - name: GGUF specification
+        url: https://github.com/ggml-org/ggml/blob/master/docs/gguf.md
+        description: The GGUF file format spec, covering the header, key-value metadata conventions, tensor layout and file naming used across the llama.cpp ecosystem.
+      - name: GGUF-my-repo
+        url: https://huggingface.co/spaces/ggml-org/gguf-my-repo
+        hf: spaces/ggml-org/gguf-my-repo
+        description: Hugging Face Space that converts a Hub model to GGUF, quantizes it with an optional imatrix, and uploads the result to your account.
+      - name: safetensors
+        repo: safetensors/safetensors
+        url: https://huggingface.co/docs/safetensors
+        description: Tensor file format and library that loads without executing code, supports memory mapping, and is the default for Hugging Face Hub checkpoints.
+      - name: compressed-tensors
+        repo: vllm-project/compressed-tensors
+        description: Extension of safetensors that stores quantized and sparse weights in one format, written by LLM Compressor and read by vLLM and Transformers.
+      - name: gguf-parser-go
+        repo: gpustack/gguf-parser-go
+        description: Go library and CLI that reads GGUF metadata from local, remote or Hugging Face files and estimates memory use across GPUs and context sizes.
+      - name: EXL3 conversion
+        url: https://github.com/turboderp-org/exllamav3/blob/master/doc/convert.md
+        description: Reference for ExLlamaV3's convert script, which quantizes Hugging Face safetensors models to EXL3 at a chosen bits per weight and can resume.
+        hardware: [nvidia]
+      - name: MLX LM learned quantization
+        url: https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LEARNED_QUANTS.md
+        description: mlx-lm guide to DWQ, AWQ, GPTQ and dynamic mixed-precision quantization for Apple silicon, beyond the plain round-to-nearest of mlx_lm.convert.
+        hardware: [apple]
+      - name: MLX My Repo
+        url: https://huggingface.co/spaces/mlx-community/mlx-my-repo
+        hf: spaces/mlx-community/mlx-my-repo
+        description: Hugging Face Space that converts a Hub model to MLX format at a chosen bit width and uploads it to your account.
+        hardware: [apple]
+
+  - title: Explainers
+    description: Short, authoritative references for choosing a quant type or format.
+    items:
+      - name: GGUF on the Hugging Face Hub
+        url: https://huggingface.co/docs/hub/gguf
+        description: Hugging Face's GGUF reference, with a table of each quant type's block structure and bits per weight, and the Hub's GGUF file viewer.
+      - name: k-quants pull request
+        url: https://github.com/ggml-org/llama.cpp/pull/1684
+        description: The original llama.cpp pull request that introduced Q2_K to Q6_K and the _S, _M and _L mixes, with the author's size and perplexity tables.
+      - name: GGUF Quantization Docs (unofficial)
+        repo: iuliaturc/gguf-docs
+        description: Community explainers of legacy quants, K-quants, I-quants, importance matrices and GGUF file naming, sourced from llama.cpp code and pull requests.
+      - name: Unsloth Dynamic GGUFs
+        url: https://unsloth.ai/docs/basics/dynamic-3.0-ggufs
+        description: Unsloth's notes on its Dynamic GGUF quants, which choose per-layer precision with a curated imatrix calibration set, and how they compare with other uploads.
+      - name: Selecting a quantization method
+        url: https://huggingface.co/docs/transformers/quantization/selecting
+        description: Transformers guide that maps goals and hardware to quantization methods, with a table of bit widths, devices, saving and fine-tuning support.
+      - name: vLLM quantization support
+        url: https://docs.vllm.ai/en/latest/features/quantization/
+        description: vLLM's quantization docs, including a matrix of which formats, such as AWQ, GPTQ, Marlin, FP8, GGUF and bitsandbytes, run on which GPUs and CPUs.

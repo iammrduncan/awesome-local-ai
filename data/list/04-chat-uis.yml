@@ -1,0 +1,140 @@
+id: chat-uis
+title: Chat UIs & Frontends
+description: >-
+  Web, desktop, mobile, browser and terminal chat front ends that talk to a model server you run,
+  such as Ollama, llama.cpp, LM Studio, vLLM or any OpenAI-compatible endpoint.
+intro: |
+  | If you want | Start with |
+  | --- | --- |
+  | A multi-user web UI in front of Ollama or llama.cpp | Open WebUI, LibreChat |
+  | A desktop app that mixes local and cloud models | Cherry Studio, Chatbox, AnythingLLM |
+  | Character roleplay and long-form writing | SillyTavern, RisuAI |
+  | Chat in the browser sidebar or the terminal | Page Assist, oterm, llm |
+sections:
+  - title: Web UIs
+    description: Self-hosted web apps, usually run in Docker, that one or many users open in a browser.
+    items:
+      - name: Open WebUI
+        repo: open-webui/open-webui
+        description: Self-hosted multi-user web UI for Ollama and OpenAI-compatible servers, with RAG, web search, tools, MCP, voice and model management.
+        note: Open WebUI License is BSD-3 plus a branding clause for deployments over 50 users.
+      - name: LibreChat
+        repo: LibreChat-AI/LibreChat
+        description: Multi-user ChatGPT-style web app with agents, MCP, code interpreter and file chat; connects to Ollama and other OpenAI-compatible endpoints alongside cloud providers.
+      - name: LobeHub (LobeChat)
+        repo: lobehub/lobehub
+        description: Self-hosted chat and agent workspace, formerly LobeChat, with plugins, knowledge bases and MCP; supports Ollama and many hosted providers.
+      - name: NextChat
+        repo: ChatGPTNextWeb/NextChat
+        description: Lightweight chat client as a web app or small Tauri desktop app, with MCP support; points at LocalAI, Ollama or any OpenAI-compatible server.
+      - name: big-AGI
+        repo: enricoros/big-AGI
+        description: Web workspace for comparing models side by side ("Beam"), with personas and diagrams; connects to Ollama, LocalAI, LM Studio and cloud APIs.
+      - name: Hugging Face Chat UI
+        repo: huggingface/chat-ui
+        description: SvelteKit app behind HuggingChat that can be self-hosted against llama.cpp, Ollama or any OpenAI-compatible endpoint, with MCP tools.
+      - name: TextGen (text-generation-webui)
+        repo: oobabooga/textgen
+        description: Gradio web UI with its own backends (llama.cpp, ik_llama.cpp, ExLlamaV3, Transformers) for chat and notebook modes, plus an OpenAI-compatible API.
+        hardware: [nvidia, amd, apple, vulkan, cpu]
+      - name: ClaraVerse
+        repo: claraverse-space/ClaraVerse
+        description: Self-hosted AI workspace with chat, multi-agent crews and a visual workflow builder; detects running Ollama and LM Studio models automatically.
+      - name: Hollama
+        repo: fmaclen/hollama
+        description: Minimal static web app for chatting with Ollama or OpenAI-compatible servers; runs entirely in the browser with no backend.
+      - name: Ollama GUI
+        repo: HelgeSverre/ollama-gui
+        description: Single-page Vue web interface for chatting with local models through the Ollama API.
+      - name: WebLLM Chat
+        repo: mlc-ai/web-llm-chat
+        description: Chat app that runs models inside the browser through WebLLM and WebGPU, with no server and no data leaving the machine.
+        hardware: [browser]
+
+  - title: Desktop & Mobile Apps
+    description: Native apps that keep chats on the device and connect to a local or remote model server.
+    items:
+      - name: AnythingLLM
+        repo: Mintplex-Labs/anything-llm
+        description: Desktop app and Docker server for chatting with documents in workspaces, with agents and MCP; uses Ollama, LM Studio, llama.cpp or its built-in runtime.
+      - name: Cherry Studio
+        repo: CherryHQ/cherry-studio
+        description: Desktop client for Windows, macOS and Linux with assistants, knowledge bases, agents and MCP; works with Ollama, LM Studio and many cloud providers.
+      - name: Chatbox
+        repo: chatboxai/chatbox
+        description: Desktop and mobile chat client for Ollama and cloud APIs, with file and image input; this repo is the GPLv3 Community Edition.
+      - name: Witsy
+        repo: Kochava-Studios/witsy
+        description: Desktop assistant and MCP client with prompt shortcuts, voice and document chat; bring your own keys or use Ollama and LM Studio locally.
+      - name: 5ire
+        repo: nanbingxyz/5ire
+        description: Cross-platform desktop assistant and MCP client with a local knowledge base; works with Ollama and the major hosted providers.
+      - name: DeepChat
+        repo: ThinkInAIXYZ/deepchat
+        description: Local-first desktop agent client with MCP, skills and ACP support; connects to Ollama, LM Studio and cloud models.
+      - name: Thunderbolt
+        repo: thunderbird/thunderbolt
+        description: Thunderbird team's cross-platform AI client for web, desktop and mobile that can be self-hosted and pointed at local or on-prem models.
+      - name: Open WebUI Desktop
+        repo: open-webui/desktop
+        description: Desktop app that installs, updates and starts Open WebUI on your computer and opens it in its own window.
+      - name: Enchanted
+        repo: gluonfield/enchanted
+        description: Native app for macOS, iOS and visionOS that chats with models served by Ollama on your own machine or network.
+      - name: Alpaca
+        repo: Jeffser/Alpaca
+        description: GNOME desktop app for managing and chatting with Ollama models, with image and document input and optional third-party providers.
+      - name: Kelivo
+        repo: Chevey339/kelivo
+        description: Flutter LLM client for Android, iOS, macOS, Windows and Linux with MCP, web search and workspaces; supports Ollama and OpenAI-compatible servers.
+      - name: Conduit
+        repo: cogwheel0/conduit
+        description: Native iOS and Android client for an Open WebUI server, also able to talk directly to Ollama and OpenAI-compatible endpoints.
+        hardware: [mobile]
+      - name: Ollama App
+        repo: JHubi1/ollama-app
+        description: Flutter client for Android, Windows, Linux and macOS that connects to an Ollama server on your network.
+      - name: Dive
+        repo: OpenAgentPlatform/Dive
+        description: Desktop MCP host for models with function calling, including Ollama and OpenAI-compatible servers, in Tauri and Electron builds.
+
+  - title: Roleplay & Writing
+    description: Front ends built around characters, lorebooks, long-form stories and text editing.
+    items:
+      - name: SillyTavern
+        repo: SillyTavern/SillyTavern
+        description: Roleplay-focused frontend with character cards, lorebooks, group chats and extensions; connects to KoboldCpp, llama.cpp, Ollama, TabbyAPI and cloud APIs.
+      - name: RisuAI
+        repo: kwaroran/Risuai
+        description: Cross-platform roleplay app with lorebooks, emotion images, regex scripts, plugins and translators; connects to text-generation-webui and many hosted APIs.
+      - name: Agnai
+        repo: agnaistic/agnai
+        description: Multi-user, multi-character roleplay chat web app with memory books; works with KoboldCpp and other Kobold-API servers, AI Horde and hosted APIs.
+      - name: mikupad
+        repo: lmg-anon/mikupad
+        description: Single-HTML-file text completion editor for writing with base models, with token probabilities; talks to llama.cpp, KoboldCpp, text-generation-webui or OpenAI-compatible servers.
+      - name: Writing Tools
+        repo: theJayTea/WritingTools
+        description: System-wide hotkey assistant for proofreading and rewriting selected text in any app, using Ollama, MLX or OpenAI-compatible local servers.
+
+  - title: Browser Extensions & Terminal UIs
+    items:
+      - name: Page Assist
+        repo: n4ze3m/page-assist
+        description: Chrome and Firefox sidebar extension for chatting with local models about the page you are on; uses Ollama, LM Studio or OpenAI-compatible servers.
+        hardware: [browser]
+      - name: oterm
+        repo: ggozad/oterm
+        description: Textual-based terminal chat client for Ollama, OpenAI, Anthropic and other pydantic-ai providers, with saved sessions and MCP tools.
+      - name: llm
+        repo: simonw/llm
+        description: Command-line tool and Python library for prompting models and logging results to SQLite; plugins add Ollama, llama.cpp (GGUF) and MLX models.
+      - name: AIChat
+        repo: sigoden/aichat
+        description: Rust CLI with a chat REPL, shell assistant, RAG and agents; connects to Ollama and other OpenAI-compatible servers plus many cloud providers.
+      - name: Shell-GPT
+        repo: TheR1D/shell_gpt
+        description: Command-line assistant that generates shell commands, code and chat replies in the terminal; supports Ollama models through LiteLLM.
+      - name: Fabric
+        repo: danielmiessler/Fabric
+        description: CLI that runs a library of crowd-sourced prompt patterns over piped text, with Ollama, LM Studio and hosted backends.

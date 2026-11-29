@@ -1,0 +1,89 @@
+# Candidates that were reviewed and left out, so `scripts/awesome.py find` and `lookup`
+# stop suggesting them. One line of reason each, and the date of the decision.
+# Remove an entry when the reason no longer holds (a stale project revived, say).
+repos:
+  # Archived, deprecated or unmaintained upstreams
+  - repo: huggingface/text-generation-inference
+    reason: Archived 2026-03-21; Hugging Face points users to vLLM, SGLang, llama.cpp and MLX.
+    date: 2026-11-29
+  - repo: intel/ipex-llm
+    reason: Archived 2026-01-28; Intel's LLM Scaler replaces it (listed in Inference Engines).
+    date: 2026-11-29
+  - repo: turboderp-org/exllamav2
+    reason: README says it is archived in favour of ExLlamaV3, which is listed.
+    date: 2026-11-29
+  - repo: RooCodeInc/Roo-Code
+    reason: Archived 2026-05-15 after the project shut down; Cline and Kilo Code are listed.
+    date: 2026-11-29
+  - repo: voideditor/void
+    reason: Archived 2026-06 after the editor was deprecated.
+    date: 2026-11-29
+  - repo: bytedance/UI-TARS-desktop
+    reason: Archived 2026-10; Agent S and Cua cover running UI-TARS models locally.
+    date: 2026-11-29
+  - repo: microsoft/autogen
+    reason: Archived; AG2 (listed) continues the AutoGen line.
+    date: 2026-11-29
+  - repo: FlowiseAI/Flowise
+    reason: Archived 2026-08; Dify and Langflow are listed as visual builders.
+    date: 2026-11-29
+  - repo: ray-project/llmperf
+    reason: Archived 2024-12; GuideLLM and vLLM bench cover the same measurements.
+    date: 2026-11-29
+  - repo: openai/simple-evals
+    reason: Deprecated by OpenAI in 2025-07.
+    date: 2026-11-29
+  - repo: casper-hansen/AutoAWQ
+    reason: Archived; LLM Compressor and llm-awq cover AWQ.
+    date: 2026-11-29
+  - repo: AutoGPTQ/AutoGPTQ
+    reason: Archived; GPTQModel replaces it.
+    date: 2026-11-29
+  - repo: meta-pytorch/torchtune
+    reason: README says it is no longer maintained.
+    date: 2026-11-29
+  - repo: huggingface/autotrain-advanced
+    reason: README says it is no longer maintained.
+    date: 2026-11-29
+  - repo: janhq/cortex.cpp
+    reason: Archived; Jan (listed) moved to llama.cpp directly.
+    date: 2026-11-29
+  - repo: pytorch/torchchat
+    reason: Archived 2025-09.
+    date: 2026-11-29
+  - repo: predibase/lorax
+    reason: Archived 2026-05.
+    date: 2026-11-29
+  - repo: coqui-ai/TTS
+    reason: No push since 2024-08; the maintained fork idiap/coqui-ai-TTS is listed.
+    date: 2026-11-29
+  - repo: rhasspy/piper
+    reason: Archived; Piper moved to OHF-Voice/piper1-gpl, which is listed.
+    date: 2026-11-29
+  - repo: janhq/awesome-local-ai
+    reason: No push since 2024-11.
+    date: 2026-11-29
+  - repo: tlkh/asitop
+    reason: No push since 2024-04; macmon and mactop are listed.
+    date: 2026-11-29
+  - repo: RahulSChand/gpu_poor
+    reason: No push since 2024-12; other VRAM calculators are listed.
+    date: 2026-11-29
+  # Not aimed at hardware a reader owns
+  - repo: deepseek-ai/DeepInfer
+    reason: Datacenter-scale serving for DeepSeek models, not aimed at hardware a reader owns.
+    date: 2026-11-29
+  # Trust and safety
+  - repo: Pythagora-io/gpt-pilot
+    reason: Its README discloses a credential-stealing worm committed to the repo between 2025-08 and 2026-06.
+    date: 2026-11-29
+  - repo: debpalash/VoiceStudio
+    reason: Star count (about 120k in seven months) is out of line with forks and usage, and it sells a Pro tier; re-check later.
+    date: 2026-11-29
+  - repo: forrany/Awesome-Ollama-Server
+    reason: Lists publicly exposed Ollama servers.
+    date: 2026-11-29
+papers: []
+#  - arxiv: "2401.00001"
+#    reason: Off topic for local or efficient inference.
+#    date: 2026-11-29

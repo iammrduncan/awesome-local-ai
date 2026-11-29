@@ -1,0 +1,150 @@
+id: multimodal
+title: Vision & Multimodal
+description: >-
+  Vision-language, omni and OCR models you can run yourself, the tooling that serves them, and the
+  segmentation and detection models people pair with them.
+sections:
+  - title: Runtimes & Tooling
+    items:
+      - name: llama.cpp multimodal (libmtmd)
+        url: https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md
+        description: Guide to running vision and audio models in llama-server and llama-mtmd-cli with GGUF weights plus a separate mmproj projector file.
+        hardware: [nvidia, amd, intel, apple, cpu, vulkan]
+      - name: MLX-VLM
+        repo: Neywa-Labs/mlx-vlm
+        description: Inference, fine-tuning and quantized conversion of vision-language and omni models on Apple silicon with MLX, plus a local server.
+        hardware: [apple]
+      - name: vLLM-Omni
+        repo: vllm-project/vllm-omni
+        description: vLLM extension for serving omni-modality models that take and produce text, audio, images and video, with an OpenAI-compatible API.
+        hardware: [nvidia, npu]
+      - name: SGLang-Omni
+        repo: sgl-project/sglang-omni
+        description: SGLang's runtime for omni and speech models, which serves encoders, language model, talker and vocoder as coordinated stages.
+        hardware: [nvidia]
+
+  - title: Vision-Language & Omni Models
+    description: Official repositories of open-weight models that see, hear or both.
+    items:
+      - name: Qwen3-VL
+        repo: QwenLM/Qwen3-VL
+        hf: Qwen/Qwen3-VL-8B-Instruct
+        description: Alibaba's vision-language models from 2B to 235B-A22B for images, documents, 32-language OCR and long video; GGUF and MLX builds are common.
+        hardware: [nvidia, amd, apple, cpu]
+      - name: Qwen3-Omni
+        repo: QwenLM/Qwen3-Omni
+        hf: Qwen/Qwen3-Omni-30B-A3B-Instruct
+        description: 30B-A3B MoE model that takes text, images, audio and video and answers in text or streaming speech.
+        hardware: [nvidia]
+      - name: MiniCPM-V and MiniCPM-o
+        repo: OpenBMB/MiniCPM-V
+        description: OpenBMB's on-device vision models (MiniCPM-V 4.7 at 1B and 35B-A3B) and MiniCPM-o omni models with speech input and output.
+        hardware: [nvidia, apple, cpu, mobile]
+      - name: InternVL
+        repo: OpenGVLab/InternVL
+        description: Shanghai AI Lab's vision-language family; InternVL3.5 spans 1B to 241B-A28B, with small sizes that fit consumer GPUs.
+        hardware: [nvidia]
+      - name: GLM-V
+        repo: zai-org/GLM-V
+        description: Zhipu's GLM-4.xV vision-language reasoning models, including the 9B GLM-4.6V-Flash and GLM-4.1V-9B-Thinking for local use, with GGUF builds.
+        hardware: [nvidia, apple, cpu]
+      - name: Moondream
+        repo: m87-labs/moondream
+        hf: vikhyatk/moondream2
+        description: Small vision-language models for captioning, visual Q&A, detection and pointing; Moondream 2 is 2B and the Moondream 3 preview is 9B MoE with 2B active.
+        hardware: [nvidia, apple, cpu]
+      - name: SmolVLM
+        url: https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct
+        hf: HuggingFaceTB/SmolVLM2-2.2B-Instruct
+        description: Hugging Face's 256M to 2.2B vision-language models for images and video, small enough for laptops, phones and the browser.
+        hardware: [cpu, apple, nvidia, mobile, browser]
+      - name: FastVLM
+        repo: apple-aiml-research/ml-fastvlm
+        description: Apple's 0.5B to 7B VLMs with an efficient hybrid vision encoder for fast time-to-first-token, plus an iPhone and Mac demo app.
+        hardware: [apple, mobile]
+      - name: Florence-2
+        url: https://huggingface.co/microsoft/Florence-2-large
+        hf: microsoft/Florence-2-large
+        description: Microsoft's MIT-licensed 0.23B and 0.77B vision models that caption, run OCR, detect and ground objects from task prompts; common in ComfyUI pipelines.
+        hardware: [nvidia, cpu, apple]
+      - name: BAGEL
+        repo: ByteDance-Seed/Bagel
+        description: ByteDance's Apache-2.0 unified model (7B active, 14B total) for image understanding, generation and editing in one network.
+        hardware: [nvidia]
+      - name: LLaVA
+        repo: haotian-liu/LLaVA
+        description: The original visual instruction tuning code and models that most open vision-language models and llama.cpp's first vision support built on.
+        hardware: [nvidia]
+        note: Inactive since 2024; kept as the reference recipe. Later work continues in LLaVA-VL/LLaVA-NeXT.
+
+  - title: OCR & Document VLMs
+    description: Models that read pages and images into text, Markdown or structured output. Full PDF-to-Markdown pipelines are under RAG.
+    items:
+      - name: olmOCR
+        repo: allenai/olmocr
+        description: Allen AI's toolkit and 7B VLM for turning PDFs and page images into clean Markdown at scale, served through vLLM on a GPU.
+        hardware: [nvidia]
+      - name: DeepSeek-OCR
+        repo: deepseek-ai/DeepSeek-OCR
+        description: DeepSeek's 3B OCR model that compresses page images into few vision tokens and outputs Markdown; DeepSeek-OCR 2 lives in a separate repo.
+        hardware: [nvidia]
+      - name: PaddleOCR-VL
+        url: https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6
+        hf: PaddlePaddle/PaddleOCR-VL-1.6
+        description: Baidu's 0.9B Apache-2.0 document-parsing VLM for text, tables, formulas, charts and seals in 100+ languages, with GGUF builds; runs inside PaddleOCR.
+        hardware: [nvidia, cpu]
+      - name: dots.ocr
+        repo: studio-dots-ai/dots.ocr
+        description: Document parser built on a 1.7B LLM that outputs layout, text, tables and formulas in one pass across many languages.
+        hardware: [nvidia]
+      - name: GLM-OCR
+        repo: zai-org/GLM-OCR
+        hf: zai-org/GLM-OCR
+        description: Zhipu's 0.9B MIT-licensed document OCR model with vLLM, SGLang, Ollama and MLX deployment paths.
+        hardware: [nvidia, apple, cpu]
+      - name: HunyuanOCR
+        repo: Tencent-Hunyuan/HunyuanOCR
+        description: Tencent's 1B end-to-end OCR VLM for text spotting, document parsing, extraction and photo translation, with llama.cpp deployment for laptops.
+        hardware: [nvidia, cpu, apple]
+      - name: Chandra
+        repo: datalab-to/chandra
+        description: Datalab's OCR model that converts documents to Markdown, HTML or JSON, handling tables, forms, handwriting and layout in 90+ languages.
+        hardware: [nvidia]
+        note: Commercial self-hosting requires a license from Datalab.
+      - name: Surya
+        repo: datalab-to/surya
+        description: OCR, layout analysis, reading order and table recognition toolkit for 90+ languages; the OCR engine underneath Marker.
+        hardware: [nvidia, cpu, apple]
+      - name: Nanonets-OCR2
+        url: https://huggingface.co/nanonets/Nanonets-OCR2-3B
+        hf: nanonets/Nanonets-OCR2-3B
+        description: Image-to-Markdown OCR models that tag tables, equations, signatures, checkboxes and watermarks for downstream LLM use.
+        hardware: [nvidia]
+
+  - title: Segmentation & Detection
+    items:
+      - name: SAM 2
+        repo: facebookresearch/sam2
+        description: Meta's Segment Anything Model 2 for promptable segmentation and tracking of objects in images and video from clicks or boxes.
+        hardware: [nvidia, apple, cpu]
+      - name: SAM 3
+        repo: facebookresearch/sam3
+        hf: facebook/sam3
+        description: Meta's segmentation model that finds, segments and tracks every instance of a concept given as a short text phrase or example image.
+        hardware: [nvidia]
+      - name: Grounded SAM 2
+        repo: IDEA-Research/Grounded-SAM-2
+        description: Pipelines that pair Grounding DINO or Florence-2 detection with SAM 2 to segment and track objects named in text across video.
+        hardware: [nvidia]
+      - name: Ultralytics YOLO
+        repo: ultralytics/ultralytics
+        description: Python package and CLI for YOLO detection, segmentation and pose models, including open-vocabulary YOLO-World and YOLOE, with ONNX, TensorRT and Core ML export.
+        hardware: [nvidia, cpu, apple, intel, mobile, npu]
+        note: AGPL-3.0; commercial use without releasing source needs an Ultralytics license.
+      - name: RF-DETR
+        repo: roboflow/rf-detr
+        description: Roboflow's Apache-2.0 real-time transformer detector and segmenter that fine-tunes on custom datasets and exports to ONNX and TensorRT.
+        hardware: [nvidia, cpu]
+      - name: OmniParser
+        repo: microsoft/OmniParser
+        description: Screen-parsing model that detects interactable UI elements in a screenshot and captions them, giving GUI agents structured input.

@@ -1,0 +1,246 @@
+id: agent-harnesses
+title: Agent & Coding Harnesses
+description: >-
+  Coding agents, editor assistants and general computer-use agents that you can point at a model
+  you host, through Ollama, llama-server, vLLM, LM Studio or another OpenAI-compatible endpoint.
+sections:
+  - title: CLI Coding Agents
+    items:
+      - name: OpenCode
+        repo: anomalyco/opencode
+        description: >-
+          Terminal, desktop and IDE coding agent; local models through Ollama, LM Studio, llama.cpp
+          or any OpenAI-compatible provider set in opencode.json.
+      - name: Aider
+        repo: Aider-AI/aider
+        description: >-
+          Terminal pair programmer that edits files in your git repo and commits changes; uses
+          Ollama, LM Studio or any OpenAI-compatible server through LiteLLM.
+      - name: Codex CLI
+        repo: openai/codex
+        description: >-
+          OpenAI's terminal coding agent; the --oss flag runs it on Ollama or LM Studio, and custom
+          model_providers reach other OpenAI-compatible servers.
+      - name: Qwen Code
+        repo: QwenLM/qwen-code
+        description: >-
+          Terminal coding agent tuned for Qwen coder models; points at Ollama, vLLM or any
+          OpenAI-compatible endpoint and can switch providers at runtime.
+      - name: Crush
+        repo: charmbracelet/crush
+        description: >-
+          Charm's terminal coding agent with LSP and MCP support; lists models automatically from
+          llama.cpp, Ollama, LM Studio or LiteLLM providers.
+        note: Source-available under FSL-1.1-MIT, which converts to MIT after two years.
+      - name: Goose
+        repo: aaif-goose/goose
+        description: >-
+          Extensible on-machine agent with CLI and desktop app, built around MCP extensions; loads
+          local models in-process or connects to Ollama and OpenAI-compatible servers.
+      - name: Pi
+        repo: earendil-works/pi
+        description: >-
+          Minimal terminal coding agent with a small system prompt and extension API; built-in
+          llama.cpp router support, plus models.json entries for Ollama, LM Studio or vLLM.
+      - name: Mistral Vibe
+        repo: mistralai/mistral-vibe
+        description: >-
+          Mistral's terminal coding agent for Devstral models; providers in config.toml point it at
+          vLLM, llama.cpp, LM Studio or Ollama.
+      - name: Open Interpreter
+        repo: openinterpreter/openinterpreter
+        description: >-
+          Terminal coding agent aimed at open-weight models; runs against any OpenAI-compatible
+          provider through Chat Completions, including local servers.
+      - name: gptme
+        repo: gptme/gptme
+        description: >-
+          Terminal agent with shell, Python, file-editing and browser tools; runs fully local
+          through Ollama, LM Studio, vLLM or llama.cpp.
+      - name: Nanocoder
+        repo: Nano-Collective/nanocoder
+        description: >-
+          Community-run, local-first terminal coding agent; uses Ollama or any OpenAI-compatible
+          API, with MCP tool support.
+      - name: Codewhale
+        repo: codewhale-hq/Codewhale
+        description: >-
+          Rust terminal coding agent with sub-agents, MCP and OS sandboxing; local runtimes through
+          Ollama, vLLM or SGLang, or any OpenAI-compatible endpoint.
+      - name: Claude Code
+        repo: anthropics/claude-code
+        url: https://code.claude.com/docs/en/overview
+        closed: true
+        description: >-
+          Anthropic's terminal coding agent; reaches local models by setting ANTHROPIC_BASE_URL to
+          the Anthropic-compatible API in Ollama or llama-server.
+        note: Its long system prompt makes first responses slow on local hardware.
+      - name: MiMo Code
+        repo: XiaomiMiMo/MiMo-Code
+        description: Xiaomi's terminal coding agent, tuned for MiMo models; any OpenAI-compatible endpoint can be added as a custom provider.
+      - name: MiniMax Code
+        repo: MiniMax-AI/minimax-code
+        description: MiniMax's terminal coding agent; self-hosted models connect through an OpenAI-compatible endpoint, with context limits set per model.
+      - name: Kimi Code
+        repo: MoonshotAI/kimi-code
+        description: Moonshot's terminal coding agent, set up for Kimi models out of the box; its openai provider type connects to any OpenAI-compatible server.
+      - name: ZCode
+        repo: zai-org/ZCode
+        description: Z.ai's coding workbench with desktop, browser and terminal agents, tuned for GLM; custom providers take any OpenAI-compatible base URL.
+        note: Documentation is mostly in Chinese.
+
+  - title: IDE Extensions & Editors
+    items:
+      - name: Cline
+        repo: cline/cline
+        description: >-
+          Agentic coding extension for VS Code, with a CLI and JetBrains plugin; connects to Ollama,
+          LM Studio or any OpenAI-compatible server.
+      - name: Kilo Code
+        repo: Kilo-Org/kilocode
+        description: >-
+          Coding agent for VS Code, JetBrains and the terminal; supports Ollama, LM Studio and
+          OpenAI-compatible providers alongside hosted models.
+      - name: Zed
+        repo: zed-industries/zed
+        description: >-
+          Rust code editor with a built-in agent panel and inline assist; configure Ollama, LM
+          Studio or OpenAI-compatible providers for local models.
+      - name: Continue
+        repo: continuedev/continue
+        description: >-
+          VS Code and JetBrains extension plus CLI for chat, edits and tab autocomplete; widely used
+          with Ollama, LM Studio and llama.cpp.
+        note: No longer maintained; the 2.0.0 release was the last.
+      - name: Tabby
+        repo: TabbyML/tabby
+        description: >-
+          Self-hosted coding assistant server with its own llama.cpp-based engine; serves completion
+          and chat to VS Code, JetBrains and Vim plugins.
+      - name: llama.vscode
+        repo: ggml-org/llama.vscode
+        description: >-
+          VS Code extension from the llama.cpp team for fill-in-the-middle completion, chat and an
+          agent mode against a local llama-server.
+      - name: avante.nvim
+        repo: avante-corp/avante.nvim
+        description: >-
+          Neovim plugin for Cursor-style AI edits, chat and agent mode; supports Ollama and
+          OpenAI-compatible providers as well as ACP agents.
+      - name: CodeCompanion.nvim
+        repo: olimorris/codecompanion.nvim
+        description: >-
+          Neovim plugin for chat, inline edits and agentic workflows; adapters cover Ollama,
+          OpenAI-compatible servers and ACP coding agents.
+      - name: gptel
+        repo: karthink/gptel
+        description: >-
+          Emacs LLM client for chat, rewriting and tool use in any buffer; backends include Ollama,
+          llama.cpp, llamafile and GPT4All.
+      - name: ProxyAI
+        repo: carlrobertoh/ProxyAI
+        description: >-
+          JetBrains plugin for chat, code completion and auto-applied edits; works offline with
+          self-hosted models through Ollama or llama.cpp.
+
+  - title: Autonomous Software-Engineering Agents
+    items:
+      - name: OpenHands
+        repo: OpenHands/OpenHands
+        description: >-
+          Platform for autonomous coding agents in a Docker sandbox, with web UI, CLI and SDK;
+          reaches local models through LiteLLM (Ollama, vLLM, LM Studio).
+      - name: SWE-agent
+        repo: SWE-agent/SWE-agent
+        description: >-
+          Research agent that fixes GitHub issues inside a container using an agent-computer
+          interface; any LiteLLM model, including local vLLM or Ollama.
+      - name: mini-swe-agent
+        repo: SWE-agent/mini-swe-agent
+        description: >-
+          Roughly 100-line agent that solves SWE-bench tasks using only bash; a simple baseline for
+          testing local models through LiteLLM.
+      - name: Trae Agent
+        repo: bytedance/trae-agent
+        description: >-
+          ByteDance's CLI agent for software-engineering tasks with a research-friendly design;
+          providers include Ollama and OpenRouter alongside hosted APIs.
+      - name: PR-Agent
+        repo: The-PR-Agent/pr-agent
+        description: >-
+          Pull-request reviewer that writes descriptions, reviews and code suggestions; runs against
+          Ollama or other local models through LiteLLM.
+      - name: Thermite
+        repo: iammrduncan/thermite
+        description: Autoresearch harness where agents on any OpenAI-compatible model hill-climb a metric such as tokens per second, while a separate judge keeps only verified wins.
+        note: Under heavy development; pin a tagged release.
+
+  - title: General & Computer-Use Agents
+    items:
+      - name: OpenClaw
+        repo: openclaw/openclaw
+        description: >-
+          Self-hosted personal assistant that runs agents behind WhatsApp, Telegram, Slack and other
+          chat apps; local models through its Ollama provider.
+      - name: Hermes Agent
+        repo: NousResearch/hermes-agent
+        description: >-
+          Nous Research's self-improving agent with persistent memory, skills and messaging
+          gateways; connects to Ollama, llama.cpp or vLLM as a custom endpoint.
+      - name: nanobot
+        repo: HKUDS/nanobot
+        description: >-
+          Lightweight personal agent with web and terminal UIs and chat-app channels; runs on
+          Ollama, vLLM or LM Studio servers.
+      - name: Agent Zero
+        repo: agent0ai/agent-zero
+        description: >-
+          General-purpose agent that uses a Docker Linux environment as its tool; choose a local
+          model server or a hosted provider at setup.
+      - name: AgenticSeek
+        repo: Fosowl/agenticSeek
+        description: >-
+          Local Manus-style agent for web browsing, coding and task planning; runs on Ollama, LM
+          Studio or its own remote LLM server.
+      - name: OpenManus
+        repo: FoundationAgents/OpenManus
+        description: >-
+          Open Manus-style general agent with browser, code and MCP tools; ships an Ollama config
+          example and accepts OpenAI-compatible endpoints.
+      - name: Eigent
+        repo: eigent-ai/eigent
+        description: >-
+          Desktop multi-agent workspace built on CAMEL that automates file, browser and terminal
+          tasks; connects to vLLM, Ollama or LM Studio.
+      - name: Browser Use
+        repo: browser-use/browser-use
+        description: >-
+          Python library that lets an LLM drive a real browser; works with Ollama and
+          OpenAI-compatible endpoints as well as hosted models.
+      - name: Nanobrowser
+        repo: nanobrowser/nanobrowser
+        description: >-
+          Chrome extension for multi-agent web automation; connects to Ollama and LM Studio, or to
+          llama.cpp and vLLM through its OpenAI-compatible provider.
+      - name: Skyvern
+        repo: Skyvern-AI/skyvern
+        description: >-
+          Browser workflow automation with vision LLMs and a no-code builder; supports Ollama and
+          OpenAI-compatible endpoints through LiteLLM.
+      - name: Agent S
+        repo: simular-ai/Agent-S
+        description: >-
+          Simular's open computer-use agent framework; its macOS app can run fully on-device with a
+          local Ollama model and a sandboxed Linux VM.
+      - name: Cua
+        repo: trycua/cua
+        description: >-
+          Sandboxes, drivers and an agent SDK for computer-use agents on macOS, Linux and Windows;
+          runs UI-TARS and other models locally via Transformers, MLX or Ollama.
+      - name: fxbot
+        repo: iammrduncan/fxbot
+        description: Self-hosted assistants with memory, schedules and their own computer, used from a browser or phone app, with Ollama, LM Studio or hosted models.
+      - name: DeepSeek Harness
+        repo: deepseek-ai/deepseek-harness
+        description: DeepSeek's plugin-based agent harness with a local web UI that edits code and runs commands; a custom model API points it at self-hosted servers.
+        note: Developer preview; its README warns of breaking changes.

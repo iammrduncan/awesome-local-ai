@@ -1,0 +1,119 @@
+id: serving-systems
+title: Serving Systems & Scheduling
+description: >-
+  Systems papers on how engines batch, schedule and place work: paged KV memory, prefix caching, chunked prefill, prefill-decode and attention-FFN disaggregation, multi-LoRA serving, and offloading for consumer GPUs, phones and browsers.
+items:
+  - title: "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+    arxiv: "2309.06180"
+    note: "Introduces PagedAttention, which stores the KV cache in fixed-size blocks like virtual-memory pages, cutting fragmentation and enabling the large-batch serving now standard in open engines."
+    code: vllm-project/vllm
+  - title: "SGLang: Efficient Execution of Structured Language Model Programs"
+    arxiv: "2312.07104"
+    note: "Pairs a frontend language for multi-call LLM programs with RadixAttention, which keeps KV caches in a radix tree so shared prefixes across requests are reused automatically."
+    code: sgl-project/sglang
+  - title: "DeepSpeed Inference: Enabling Efficient Inference of Transformer Models at Unprecedented Scale"
+    arxiv: "2207.00032"
+    note: "Describes DeepSpeed's fused inference kernels, multi-GPU parallelism and ZeRO-Inference offloading to CPU and NVMe, an early system for running models larger than GPU memory."
+    code: deepspeedai/DeepSpeed
+  - title: "FlexGen: High-Throughput Generative Inference of Large Language Models with a Single GPU"
+    arxiv: "2303.06865"
+    note: "Shows that a single 16 GB GPU can run OPT-175B for throughput-oriented batch jobs by searching an offloading policy over GPU, CPU and disk and compressing weights and KV cache to 4 bits."
+    code: FMInference/FlexLLMGen
+  - title: "SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills"
+    arxiv: "2308.16369"
+    note: "Proposes chunked prefill, splitting long prompts into pieces that are batched with ongoing decodes to keep the GPU busy and reduce pipeline bubbles."
+  - title: "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve"
+    arxiv: "2403.02310"
+    note: "Turns chunked prefill into stall-free scheduling that bounds decode latency while admitting new prompts, the approach most engines now use by default."
+    code: microsoft/sarathi-serve
+  - title: "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving"
+    arxiv: "2401.09670"
+    note: "Places prefill and decode on separate GPUs so each phase gets its own parallelism and latency target, measuring the gain as goodput per GPU."
+    code: LLMServe/DistServe
+  - title: "Splitwise: Efficient generative LLM inference using phase splitting"
+    arxiv: "2311.18677"
+    note: "Characterizes prefill as compute-bound and decode as memory-bound and runs the phases on separate machines, including different GPU generations, to cut cost and power."
+    code: mutinifni/splitwise-sim
+  - title: "Mooncake: A KVCache-centric Disaggregated Architecture for LLM Serving"
+    arxiv: "2407.00079"
+    note: "Describes Kimi's production serving architecture, which disaggregates prefill and decode around a KV cache pool spread over the cluster's CPU memory and SSDs."
+    code: kvcache-ai/Mooncake
+  - title: "Llumnix: Dynamic Scheduling for Large Language Model Serving"
+    arxiv: "2406.03243"
+    note: "Live-migrates running requests and their KV caches between model instances to balance load, reduce memory fragmentation and prioritize requests."
+    code: llumnix-project/llumnix-ray
+  - title: "NanoFlow: Towards Optimal Large Language Model Serving Throughput"
+    arxiv: "2408.12757"
+    note: "Splits each batch into nano-batches so compute-, memory- and network-bound operations overlap inside one GPU, moving serving throughput closer to the hardware limit."
+    code: efeslab/Nanoflow
+  - title: "S-LoRA: Serving Thousands of Concurrent LoRA Adapters"
+    arxiv: "2311.03285"
+    note: "Serves thousands of LoRA adapters on one base model by paging adapter weights and KV cache in a unified memory pool and batching across adapters with custom kernels."
+    code: S-LoRA/S-LoRA
+  - title: "Punica: Multi-Tenant LoRA Serving"
+    arxiv: "2310.18547"
+    note: "Introduces the SGMV kernel that batches requests for different LoRA adapters through one base model, the basis for multi-LoRA support in later engines."
+    code: punica-ai/punica
+  - title: "PowerInfer: Fast Large Language Model Serving with a Consumer-grade GPU"
+    arxiv: "2312.12456"
+    note: "Exploits the skewed activation of FFN neurons by keeping frequently active 'hot' neurons on the GPU and computing 'cold' ones on the CPU, speeding up large models on one consumer GPU."
+    code: Tiiny-AI/PowerInfer
+  - title: "PowerInfer-2: Fast Large Language Model Inference on a Smartphone"
+    arxiv: "2406.06282"
+    note: "Extends sparsity-aware, neuron-level inference to smartphones, splitting work across CPU and NPU and streaming weights from flash to run a 47B MoE model on a phone."
+  - title: "LLM in a flash: Efficient Large Language Model Inference with Limited Memory"
+    arxiv: "2312.11514"
+    note: "Runs models up to twice the size of available DRAM by keeping weights in flash storage and loading only what predicted sparsity requires, with windowing and row-column bundling to reduce reads."
+  - title: "LoongServe: Efficiently Serving Long-Context Large Language Models with Elastic Sequence Parallelism"
+    arxiv: "2404.09526"
+    note: "Introduces elastic sequence parallelism, which changes how many instances work on a request between prefill and decode, to serve requests with very different context lengths."
+    code: LoongServe/LoongServe
+  - title: "CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving"
+    arxiv: "2310.07240"
+    note: "Encodes KV caches into a compact bitstream so stored contexts can be fetched over the network faster than the prefill could be recomputed."
+    code: UChi-JCL/CacheGen
+  - title: "CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion"
+    arxiv: "2405.16444"
+    note: "Reuses precomputed KV caches for retrieved RAG chunks even when they are not the prompt prefix, recomputing a small subset of tokens to restore cross-chunk attention."
+    code: YaoJiayi/CacheBlend
+  - title: "LMCache: An Efficient KV Cache Layer for Enterprise-Scale LLM Inference"
+    arxiv: "2510.09665"
+    note: "Describes the open-source KV cache layer that moves caches between vLLM or SGLang and CPU memory, disk or remote stores, for prefix reuse and prefill-decode disaggregation."
+    code: LMCache/LMCache
+  - title: "Prompt Cache: Modular Attention Reuse for Low-Latency Inference"
+    arxiv: "2311.04934"
+    note: "Precomputes attention states for reusable prompt modules such as system prompts and documents and reuses them across requests to cut time to first token."
+    code: yale-sys/prompt-cache
+  - title: "vAttention: Dynamic Memory Management for Serving LLMs without PagedAttention"
+    arxiv: "2405.04437"
+    note: "Keeps the KV cache in virtually contiguous memory and uses CUDA virtual memory APIs for on-demand physical allocation, avoiding PagedAttention's custom attention kernels."
+    code: microsoft/vattention
+  - title: "MegaScale-Infer: Serving Mixture-of-Experts at Scale with Disaggregated Expert Parallelism"
+    arxiv: "2504.02263"
+    note: "Disaggregates the attention and expert FFN modules of MoE models onto separate GPU pools with ping-pong micro-batch pipelining, a template for attention-FFN disaggregation."
+  - title: "Step-3 is Large yet Affordable: Model-system Co-design for Cost-effective Decoding"
+    arxiv: "2507.19427"
+    note: "Co-designs a 321B MoE vision-language model with Multi-Matrix Factorization Attention and attention-FFN disaggregation to minimize decoding cost, with a per-token cost analysis across hardware."
+    code: stepfun-ai/Step3
+  - title: "Petals: Collaborative Inference and Fine-tuning of Large Models"
+    arxiv: "2209.01188"
+    note: "Splits a large model's layers across volunteer consumer GPUs over the internet so participants can run inference and fine-tuning together."
+    code: bigscience-workshop/petals
+  - title: "Prima.cpp: Fast 30-70B LLM Inference on Heterogeneous and Low-Resource Home Clusters"
+    arxiv: "2504.08791"
+    note: "Extends llama.cpp to run 30-70B models across a home cluster of mixed laptops, desktops and phones, assigning layers by each device's compute, memory and disk speed."
+    code: OpenCPIL/prima.cpp
+  - title: "WebLLM: A High-Performance In-Browser LLM Inference Engine"
+    arxiv: "2412.15803"
+    note: "Runs LLMs entirely in the browser with WebGPU and WebAssembly behind an OpenAI-style JavaScript API, keeping most of native performance on the same device."
+    code: mlc-ai/web-llm
+  - title: "Fast On-device LLM Inference with NPUs"
+    arxiv: "2407.05858"
+    note: "Moves prompt prefill onto mobile NPUs by chunking prompts and running outlier channels on CPU or GPU, reaching about 1,000 prefill tokens per second on a phone."
+    code: UbiquitousLearning/mllm
+  - title: "NEO: Saving GPU Memory Crisis with CPU Offloading for Online LLM Inference"
+    arxiv: "2411.01142"
+    note: "Offloads part of the attention computation and KV cache to the host CPU so a memory-limited GPU can run larger batches and serve more requests per second."
+  - title: "Towards Pareto Optimal Throughput in Small Language Model Serving"
+    arxiv: "2404.03353"
+    note: "Benchmarks small-model serving for throughput and energy, finding that one accelerator reaches Pareto-optimal throughput and that running several replicas improves utilization."

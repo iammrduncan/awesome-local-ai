@@ -1,0 +1,119 @@
+id: architectures
+title: "Transformer Architecture & Attention Variants"
+description: >-
+  The decoder-only transformer and the design choices most open-weight models now share, from
+  grouped and latent KV heads to RMSNorm and SwiGLU, plus the model reports that introduced or
+  popularised them.
+sections:
+  - title: "Attention and KV-Head Variants"
+    description: "How many key and value heads to keep, and in what form, sets the size of the KV cache."
+    items:
+      - title: "Fast Transformer Decoding: One Write-Head is All You Need"
+        arxiv: "1911.02150"
+        note: "Shares one key and value head across all query heads, shrinking the KV cache and decode memory traffic at a small quality cost; the starting point for GQA and MLA."
+      - title: "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints"
+        arxiv: "2305.13245"
+        note: "Lets groups of query heads share a smaller set of KV heads and shows how to uptrain multi-head checkpoints into this form, keeping near-MHA quality with a much smaller KV cache."
+      - title: "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model"
+        arxiv: "2405.04434"
+        note: "Introduces Multi-head Latent Attention, which caches a low-rank latent instead of full keys and values, cutting the KV cache 93% versus DeepSeek 67B in a 236B-total, 21B-active MoE."
+        code: deepseek-ai/DeepSeek-V2
+      - title: "Differential Transformer"
+        arxiv: "2410.05258"
+        note: "Computes attention as the difference of two softmax maps to cancel attention noise, improving long-context retrieval and in-context learning and producing fewer activation outliers."
+        code: microsoft/unilm
+      - title: "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free"
+        arxiv: "2505.06708"
+        note: "Adds a head-specific sigmoid gate after attention, which removes attention sinks and massive activations and stabilises training; Qwen3-Next adopted it."
+        code: qiuzh20/gated_attention
+      - title: "Hardware-Efficient Attention for Fast Decoding"
+        arxiv: "2505.21487"
+        note: "Redesigns attention (grouped-tied and grouped latent attention) to do more compute per byte of KV cache loaded, cutting decode latency without losing quality."
+  - title: "Normalization, Activations and Residuals"
+    items:
+      - title: "Root Mean Square Layer Normalization"
+        arxiv: "1910.07467"
+        note: "Normalises by root mean square without mean-centring, cutting normalisation cost at similar quality; it is the default norm in Llama, Qwen, Gemma and most open models."
+      - title: "GLU Variants Improve Transformer"
+        arxiv: "2002.05202"
+        note: "Tests gated linear unit variants in the feed-forward layer and finds SwiGLU and GEGLU improve quality at equal compute, which is why most open models use SwiGLU MLPs."
+      - title: "On Layer Normalization in the Transformer Architecture"
+        arxiv: "2002.04745"
+        note: "Shows that placing layer normalization before each sublayer (Pre-LN) keeps gradients well behaved and removes the need for learning-rate warm-up; nearly all current LLMs use this layout."
+      - title: "Transformers without Normalization"
+        arxiv: "2503.10622"
+        note: "Replaces normalization layers with an element-wise scaled tanh and matches normalized transformers across vision and language settings, removing a reduction from every block."
+        code: jiachenzhu/DyT
+      - title: "Attention Residuals"
+        arxiv: "2603.15031"
+        note: "Replaces fixed-weight residual accumulation with softmax attention over earlier layer outputs, plus a blockwise variant that bounds memory; Kimi K3 is built on it."
+        code: MoonshotAI/Attention-Residuals
+      - title: "mHC: Manifold-Constrained Hyper-Connections"
+        arxiv: "2512.24880"
+        note: "Projects Hyper-Connections' widened residual streams onto a manifold that restores identity mapping, fixing their training instability; DeepSeek-V4 uses it in place of plain residuals."
+  - title: "Foundational Models and Technical Reports"
+    description: "Reports worth reading for the design choices they introduced or made standard."
+    items:
+      - title: "Attention Is All You Need"
+        arxiv: "1706.03762"
+        note: "Introduces the transformer, built only from attention and feed-forward blocks; every model on this list descends from it, and its KV cache is what dominates memory at inference."
+        code: tensorflow/tensor2tensor
+      - title: "Language Models are Few-Shot Learners"
+        arxiv: "2005.14165"
+        note: "Shows a 175B decoder-only model learns tasks from a few in-context examples, establishing the scale-first recipe that later small-model work tries to match at a fraction of the size."
+      - title: "PaLM: Scaling Language Modeling with Pathways"
+        arxiv: "2204.02311"
+        note: "Trains a 540B dense model with SwiGLU, parallel attention and feed-forward blocks, multi-query attention and RoPE, choices that carried into later open model designs."
+      - title: "LLaMA: Open and Efficient Foundation Language Models"
+        arxiv: "2302.13971"
+        note: "Trains 7B to 65B models on public data only, with the 13B beating GPT-3 on most benchmarks, and sets the pre-norm, RMSNorm, SwiGLU and RoPE stack local runtimes are built around."
+        code: meta-llama/llama
+      - title: "Llama 2: Open Foundation and Fine-Tuned Chat Models"
+        arxiv: "2307.09288"
+        note: "Releases 7B to 70B base and chat models under a licence that allows commercial use, with grouped-query attention in the 70B; it was the base for much early local tooling."
+        code: meta-llama/llama
+      - title: "The Llama 3 Herd of Models"
+        arxiv: "2407.21783"
+        note: "Documents the Llama 3 recipe from 8B to 405B, with 15T training tokens, GQA at every size, a 128K-token vocabulary and 128K context; a detailed reference for dense model design."
+        code: meta-llama/llama3
+      - title: "Mistral 7B"
+        arxiv: "2310.06825"
+        note: "Combines grouped-query and sliding-window attention in a 7B model that beats Llama 2 13B on the reported benchmarks, an early case of a small open model outperforming a larger one."
+        code: mistralai/mistral-inference
+      - title: "2 OLMo 2 Furious"
+        arxiv: "2501.00656"
+        note: "Fully open models with weights, data and code, documenting stability fixes such as QK-norm and reordered norms; a reproducible reference for dense architecture choices."
+        code: allenai/OLMo
+      - title: "Gemma 3 Technical Report"
+        arxiv: "2503.19786"
+        note: "Interleaves five sliding-window layers per global layer to shrink the KV cache at 128K context and trains 1B to 27B models with distillation; a common local model family."
+        code: google-deepmind/gemma
+      - title: "Gemma 4 Technical Report"
+        arxiv: "2607.02770"
+        note: "Covers dense and MoE open models from 2.3B to 31B with native vision and audio, a thinking mode, and design changes aimed at inference speed, memory and long context."
+      - title: "Qwen3 Technical Report"
+        arxiv: "2505.09388"
+        note: "Describes dense 0.6B to 32B and MoE 30B-A3B and 235B-A22B models with switchable thinking, QK-norm, and strong-to-weak distillation for the small sizes; a widely run local family."
+        code: QwenLM/Qwen3
+      - title: "DeepSeek-V3 Technical Report"
+        arxiv: "2412.19437"
+        note: "A 671B-total, 37B-active MoE combining MLA, auxiliary-loss-free load balancing, multi-token prediction and FP8 training, a layout many later open models copied."
+        code: deepseek-ai/DeepSeek-V3
+      - title: "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence"
+        arxiv: "2606.19348"
+        note: "Pairs compressed sparse and heavily compressed attention with manifold-constrained hyper-connections and Muon to make 1M-token context affordable in 1.6T-A49B and 284B-A13B MoE models."
+      - title: "Kimi K2: Open Agentic Intelligence"
+        arxiv: "2507.20534"
+        note: "A 1T-total, 32B-active MoE on the DeepSeek-V3 layout with more experts and fewer attention heads, trained on 15.5T tokens with the MuonClip optimizer to avoid loss spikes."
+        code: MoonshotAI/Kimi-K2
+      - title: "Kimi K3: Open Frontier Intelligence"
+        arxiv: "2607.24653"
+        note: "A 2.8T-total, 104B-active MoE combining Kimi Delta Attention, Attention Residuals and a sparser LatentMoE (16 of 896 experts), reporting about 2.5x the scaling efficiency of Kimi K2."
+        code: MoonshotAI/Kimi-K3
+      - title: "gpt-oss-120b & gpt-oss-20b Model Card"
+        arxiv: "2508.10925"
+        note: "OpenAI's open-weight MoE models (117B and 21B total) ship MXFP4 expert weights so the smaller one fits in about 16 GB, and use alternating banded and full attention with learned sinks."
+        code: openai/gpt-oss
+      - title: "Insights into DeepSeek-V3: Scaling Challenges and Reflections on Hardware for AI Architectures"
+        arxiv: "2505.09343"
+        note: "DeepSeek explains how MLA, MoE, FP8 and multi-token prediction were chosen around memory, compute and interconnect limits, and what hardware should change."

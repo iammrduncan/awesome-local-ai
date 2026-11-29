@@ -1,0 +1,116 @@
+id: speculative-decoding
+title: Speculative & Parallel Decoding
+description: >-
+  Ways to emit more than one token per forward pass of the large model: draft-and-verify with small models or extra heads, self-speculation, retrieval drafts, multi-token prediction and parallel or diffusion-style decoding.
+items:
+  - title: "Fast Inference from Transformers via Speculative Decoding"
+    arxiv: "2211.17192"
+    note: "Introduces speculative decoding: a small draft model proposes several tokens and the large model checks them in one pass, with a sampling rule that leaves the output distribution unchanged."
+  - title: "Accelerating Large Language Model Decoding with Speculative Sampling"
+    arxiv: "2302.01318"
+    note: "Independently proposes speculative sampling with a modified rejection scheme and reports 2-2.5x faster decoding of a 70B model without changing its outputs."
+  - title: "Blockwise Parallel Decoding for Deep Autoregressive Models"
+    arxiv: "1811.03115"
+    note: "Trains extra heads to predict several future tokens and verifies them with the base model in parallel, the precursor of Medusa-style decoding."
+  - title: "Speculative Decoding: Exploiting Speculative Execution for Accelerating Seq2seq Generation"
+    arxiv: "2203.16487"
+    note: "Pairs a specialized non-autoregressive drafter with a verification step for sequence-to-sequence models, one of the first works to name and study speculative decoding."
+    code: hemingkx/SpecDec
+  - title: "SpecInfer: Accelerating Generative Large Language Model Serving with Tree-based Speculative Inference and Verification"
+    arxiv: "2305.09781"
+    note: "Verifies a tree of candidate tokens from one or more small models in a single pass with tree attention, raising the number of tokens accepted per step."
+    code: flexflow/flexflow-serve
+  - title: "Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads"
+    arxiv: "2401.10774"
+    note: "Adds several lightweight decoding heads to the base model so it drafts its own future tokens, verified with tree attention, so no separate draft model is needed."
+    code: FasterDecoding/Medusa
+  - title: "EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty"
+    arxiv: "2401.15077"
+    note: "Drafts at the feature level by predicting the target model's next hidden state with a small head, giving higher acceptance than token-level drafters at low cost."
+    code: SafeAILab/EAGLE
+  - title: "EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees"
+    arxiv: "2406.16858"
+    note: "Builds the draft tree dynamically from the drafter's confidence scores, which track acceptance rates, so verification is spent on the most promising branches."
+    code: SafeAILab/EAGLE
+  - title: "EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test"
+    arxiv: "2503.01840"
+    note: "Replaces feature prediction with direct token prediction from fused low-, mid- and high-level features and trains with simulated multi-step drafting, so speedups keep growing with more training data."
+    code: SafeAILab/EAGLE
+  - title: "Break the Sequential Dependency of LLM Inference Using Lookahead Decoding"
+    arxiv: "2402.02057"
+    note: "Uses Jacobi iteration to generate n-grams in parallel and verifies them on the fly, speeding up decoding without a draft model or extra training."
+    code: hao-ai-lab/LookaheadDecoding
+  - title: "Draft & Verify: Lossless Large Language Model Acceleration via Self-Speculative Decoding"
+    arxiv: "2309.08168"
+    note: "Drafts by skipping some of the model's own intermediate layers and verifies with the full model, giving lossless speedups with no extra model or training."
+    code: dilab-zju/self-speculative-decoding
+  - title: "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding"
+    arxiv: "2404.16710"
+    note: "Trains with layer dropout and an early-exit loss so early layers can draft tokens that the remaining layers verify, sharing compute and KV cache between draft and verification."
+    code: facebookresearch/LayerSkip
+  - title: "Better & Faster Large Language Models via Multi-token Prediction"
+    arxiv: "2404.19737"
+    note: "Shows that training to predict several future tokens with independent output heads improves code models and lets them decode up to 3x faster with self-speculation."
+  - title: "REST: Retrieval-Based Speculative Decoding"
+    arxiv: "2311.08252"
+    note: "Retrieves draft continuations from a datastore of existing text instead of running a draft model, a cheap drafter that works well for code and repetitive outputs."
+    code: FasterDecoding/REST
+  - title: "Hydra: Sequentially-Dependent Draft Heads for Medusa Decoding"
+    arxiv: "2402.05109"
+    note: "Makes Medusa-style draft heads depend on the earlier draft tokens, raising acceptance and throughput over independent heads."
+    code: zankner/Hydra
+  - title: "Sequoia: Scalable, Robust, and Hardware-aware Speculative Decoding"
+    arxiv: "2402.12374"
+    note: "Uses dynamic programming to find the draft tree shape that maximizes accepted tokens for given hardware, including offloading setups on consumer GPUs."
+    code: Infini-AI-Lab/Sequoia
+  - title: "SpecTr: Fast Speculative Decoding via Optimal Transport"
+    arxiv: "2310.15141"
+    note: "Treats verification of several candidate drafts as an optimal transport problem, accepting more tokens per step when multiple draft sequences are proposed."
+  - title: "DistillSpec: Improving Speculative Decoding via Knowledge Distillation"
+    arxiv: "2310.08461"
+    note: "Uses knowledge distillation to align the draft model with the target model, improving acceptance rates and speedups across tasks."
+  - title: "TriForce: Lossless Acceleration of Long Sequence Generation with Hierarchical Speculative Decoding"
+    arxiv: "2404.11912"
+    note: "Stacks a small model, a retrieval-based sparse KV cache and the full model into a hierarchy of drafters for fast long-context generation, including with offloading on consumer GPUs."
+    code: Infini-AI-Lab/TriForce
+  - title: "SpecExec: Massively Parallel Speculative Decoding for Interactive LLM Inference on Consumer Devices"
+    arxiv: "2406.02532"
+    note: "Builds large draft trees from the most likely continuations so a model offloaded to RAM can accept many tokens per weight load, targeting consumer GPUs."
+    code: yandex-research/specexec
+  - title: "CLLMs: Consistency Large Language Models"
+    arxiv: "2403.00835"
+    note: "Fine-tunes models to reach the fixed point of Jacobi decoding in fewer iterations, giving parallel-decoding speedups without a draft model."
+    code: hao-ai-lab/Consistency_LLM
+  - title: "Recurrent Drafter for Fast Speculative Decoding in Large Language Models"
+    arxiv: "2403.09919"
+    note: "Uses a small recurrent draft head with beam search and dynamic tree attention, and reports up to 2.3x speedups in an MLX implementation on Apple Silicon GPUs."
+    code: apple-aiml-research/ml-recurrent-drafter
+  - title: "Accelerating LLM Inference with Lossless Speculative Decoding Algorithms for Heterogeneous Vocabularies"
+    arxiv: "2502.05202"
+    note: "Gives lossless verification algorithms for drafters that use a different tokenizer from the target model, so any small off-the-shelf model can act as a drafter without retraining."
+  - title: "DFlash: Block Diffusion for Flash Speculative Decoding"
+    arxiv: "2602.06036"
+    note: "Drafts a whole block of tokens in one forward pass with a lightweight block diffusion model conditioned on the target model's features, reporting over 6x lossless speedups."
+    code: z-lab/dflash
+  - title: "Hogwild! Inference: Parallel LLM Generation via Concurrent Attention"
+    arxiv: "2504.06261"
+    note: "Runs several instances of one reasoning model in parallel over a shared, concurrently updated KV cache so they can split up a problem without fine-tuning."
+    code: eqimp/hogwild_llm
+  - title: "Fast-dLLM: Training-free Acceleration of Diffusion LLM by Enabling KV Cache and Parallel Decoding"
+    arxiv: "2505.22618"
+    note: "Adds an approximate block-wise KV cache and confidence-based parallel token commits to diffusion LLMs, closing much of their speed gap with autoregressive models without retraining."
+    code: NVlabs/Fast-dLLM
+  - title: "Set Block Decoding is a Language Model Inference Accelerator"
+    arxiv: "2509.04185"
+    note: "Fine-tunes an ordinary next-token model to also fill in masked future tokens so it can sample several tokens per step, cutting forward passes 3-5x with exact KV caching and no architecture change."
+  - title: "SuffixDecoding: Extreme Speculative Decoding for Emerging AI Applications"
+    arxiv: "2411.04975"
+    note: "Drafts from suffix trees built over the prompt and earlier outputs, a model-free method suited to repetitive agentic and coding workloads."
+    code: snowflakedb/ArcticInference
+  - title: "MagicDec: Breaking the Latency-Throughput Tradeoff for Long Context Generation with Speculative Decoding"
+    arxiv: "2408.11049"
+    note: "Shows that speculative decoding can raise throughput as well as cut latency for long contexts at large batch sizes, using drafters with sparse KV caches."
+    code: Infini-AI-Lab/MagicDec
+  - title: "LoopSpec: Pipelined Self-Speculative Decoding for Looped Transformers"
+    arxiv: "2609.17184"
+    note: "Uses a looped model's intermediate recurrent states as free drafts, pipelining draft and verify to recover the decode latency that weight reuse costs."

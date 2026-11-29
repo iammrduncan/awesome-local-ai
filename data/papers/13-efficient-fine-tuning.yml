@@ -1,0 +1,122 @@
+id: efficient-fine-tuning
+title: Efficient Fine-Tuning & Post-Training
+description: >-
+  Adapting models on limited hardware: adapters, LoRA and its variants, memory-saving optimizers and kernels, preference optimization, and RL post-training recipes such as GRPO.
+items:
+  - title: "Parameter-Efficient Transfer Learning for NLP"
+    arxiv: "1902.00751"
+    note: "Inserts small bottleneck adapter layers into a frozen BERT and trains only them, approaching full fine-tuning accuracy with a few percent extra parameters per task."
+    code: google-research/adapter-bert
+  - title: "LoRA: Low-Rank Adaptation of Large Language Models"
+    arxiv: "2106.09685"
+    note: "Freezes the pretrained weights and trains low-rank update matrices, cutting trainable parameters by orders of magnitude with no added inference latency once merged; most local fine-tuning builds on it."
+    code: microsoft/LoRA
+  - title: "QLoRA: Efficient Finetuning of Quantized LLMs"
+    arxiv: "2305.14314"
+    note: "Trains LoRA adapters on top of a frozen 4-bit NF4 model with double quantization and paged optimizers, fitting 65B fine-tuning on one 48 GB GPU."
+    code: artidoro/qlora
+  - title: "DoRA: Weight-Decomposed Low-Rank Adaptation"
+    arxiv: "2402.09353"
+    note: "Splits each weight into magnitude and direction and applies LoRA only to the direction, closing more of the gap to full fine-tuning at no inference cost."
+    code: NVlabs/DoRA
+  - title: "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection"
+    arxiv: "2403.03507"
+    note: "Projects gradients into a low-rank subspace so optimizer states shrink, allowing full-parameter training of a 7B model on a 24 GB consumer GPU."
+    code: jiaweizzhao/GaLore
+  - title: "LoRA Learns Less and Forgets Less"
+    arxiv: "2405.09673"
+    note: "Compares LoRA with full fine-tuning on code and math and finds that LoRA learns the new domain less well but forgets less of the base model's abilities."
+  - title: "LoRA+: Efficient Low Rank Adaptation of Large Models"
+    arxiv: "2402.12354"
+    note: "Shows that LoRA's A and B matrices should use different learning rates, and that a larger rate for B improves speed and accuracy at no extra cost."
+    code: nikhilgsh/loraplus
+  - title: "PiSSA: Principal Singular Values and Singular Vectors Adaptation of Large Language Models"
+    arxiv: "2404.02948"
+    note: "Initializes LoRA adapters from the principal singular values and vectors of each weight and freezes the residual, converging faster than standard LoRA and pairing well with quantization."
+    code: MuLabPKU/PiSSA
+  - title: "Prefix-Tuning: Optimizing Continuous Prompts for Generation"
+    arxiv: "2101.00190"
+    note: "Keeps the model frozen and learns continuous prefix vectors at every layer, matching fine-tuning on generation tasks with about 0.1% of the parameters."
+    code: XiangLi1999/PrefixTuning
+  - title: "The Power of Scale for Parameter-Efficient Prompt Tuning"
+    arxiv: "2104.08691"
+    note: "Learns soft prompt embeddings at the input only and shows the gap to full fine-tuning closes as models grow, so one frozen model can serve many tasks."
+    code: google-research/prompt-tuning
+  - title: "Few-Shot Parameter-Efficient Fine-Tuning is Better and Cheaper than In-Context Learning"
+    arxiv: "2205.05638"
+    note: "Introduces (IA)^3, which rescales activations with learned vectors, and shows parameter-efficient fine-tuning can beat in-context learning in both accuracy and compute."
+    code: r-three/t-few
+  - title: "Training language models to follow instructions with human feedback"
+    arxiv: "2203.02155"
+    note: "Describes the supervised fine-tuning, reward model and PPO recipe (RLHF) that turned base models into instruction followers, the template later post-training builds on."
+  - title: "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"
+    arxiv: "2305.18290"
+    note: "Shows that the RLHF objective can be optimized directly on preference pairs with a classification-style loss, removing the reward model and the RL loop."
+    code: eric-mitchell/direct-preference-optimization
+  - title: "ORPO: Monolithic Preference Optimization without Reference Model"
+    arxiv: "2403.07691"
+    note: "Folds preference alignment into supervised fine-tuning with an odds-ratio penalty, needing no reference model and only one training stage."
+    code: xfactlab/orpo
+  - title: "KTO: Model Alignment as Prospect Theoretic Optimization"
+    arxiv: "2402.01306"
+    note: "Aligns models from binary desirable or undesirable feedback with a prospect-theory loss, so paired preferences are not required."
+    code: ContextualAI/HALOs
+  - title: "SimPO: Simple Preference Optimization with a Reference-Free Reward"
+    arxiv: "2405.14734"
+    note: "Uses the length-normalized average log-probability as an implicit reward with a target margin, dropping DPO's reference model and the memory it takes."
+    code: princeton-nlp/SimPO
+  - title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+    arxiv: "2402.03300"
+    note: "Introduces Group Relative Policy Optimization (GRPO), which replaces PPO's value model with rewards normalized within a group of sampled answers, lowering the memory of RL fine-tuning."
+    code: deepseek-ai/DeepSeek-Math
+  - title: "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning"
+    arxiv: "2501.12948"
+    note: "Shows that large-scale RL with GRPO and rule-based rewards produces long chain-of-thought reasoning, and distills it into small dense models that run locally."
+    code: deepseek-ai/DeepSeek-R1
+  - title: "DAPO: An Open-Source LLM Reinforcement Learning System at Scale"
+    arxiv: "2503.14476"
+    note: "Releases an open RL recipe with decoupled clipping, dynamic sampling, a token-level loss and overlong reward shaping that fixes GRPO failure modes at scale."
+    code: BytedTsinghua-SIA/DAPO
+  - title: "Understanding R1-Zero-Like Training: A Critical Perspective"
+    arxiv: "2503.20783"
+    note: "Finds that GRPO's length and standard-deviation normalization bias training toward longer wrong answers and proposes an unbiased variant (Dr. GRPO) that uses fewer tokens."
+    code: sail-sg/understand-r1-zero
+  - title: "Group Sequence Policy Optimization"
+    arxiv: "2507.18071"
+    note: "Computes importance ratios and clipping per sequence instead of per token, which stabilizes RL training, especially for MoE models, and was used to train Qwen3."
+  - title: "LoftQ: LoRA-Fine-Tuning-Aware Quantization for Large Language Models"
+    arxiv: "2310.08659"
+    note: "Initializes LoRA adapters jointly with quantization so the quantized model plus adapter starts close to the full-precision weights, improving low-bit fine-tuning."
+    code: yxli2123/LoftQ
+  - title: "8-bit Optimizers via Block-wise Quantization"
+    arxiv: "2110.02861"
+    note: "Quantizes Adam and other optimizer states to 8 bits with block-wise dynamic quantization, cutting optimizer memory by about 75% without losing accuracy; it ships in bitsandbytes."
+    code: bitsandbytes-foundation/bitsandbytes
+  - title: "Fine-Tuning Language Models with Just Forward Passes"
+    arxiv: "2305.17333"
+    note: "Fine-tunes with a zeroth-order optimizer that needs only forward passes, so training fits in about the memory needed for inference."
+    code: princeton-nlp/MeZO
+  - title: "Liger Kernel: Efficient Triton Kernels for LLM Training"
+    arxiv: "2410.10989"
+    note: "Provides fused Triton kernels for RMSNorm, RoPE, SwiGLU and cross-entropy that cut training memory and raise throughput; many fine-tuning frameworks use them."
+    code: linkedin/Liger-Kernel
+  - title: "Cut Your Losses in Large-Vocabulary Language Models"
+    arxiv: "2411.09009"
+    note: "Computes the cross-entropy loss without materializing the full logit matrix, shrinking loss-layer memory by orders of magnitude for large-vocabulary models."
+    code: apple-aiml-research/ml-cross-entropy
+  - title: "Tulu 3: Pushing Frontiers in Open Language Model Post-Training"
+    arxiv: "2411.15124"
+    note: "Publishes a full open post-training recipe, with data and code, combining SFT, DPO and RL with verifiable rewards, a reference for reproducing instruct models."
+    code: allenai/open-instruct
+  - title: "QeRL: Beyond Efficiency -- Quantization-enhanced Reinforcement Learning for LLMs"
+    arxiv: "2510.11696"
+    note: "Combines NVFP4 weight quantization with LoRA for RL training and uses quantization noise to aid exploration, fitting RL on a 32B model into a single 80 GB GPU."
+    code: NVlabs/qerl
+  - title: "Tina: Tiny Reasoning Models via LoRA"
+    arxiv: "2504.15777"
+    note: "Trains 1.5B reasoning models with LoRA and RL for a few dollars of compute, showing that small, cheap runs can produce sizable reasoning gains."
+    code: shangshang-wang/Tina
+  - title: "HybridFlow: A Flexible and Efficient RLHF Framework"
+    arxiv: "2409.19256"
+    note: "Describes verl's hybrid-controller design for RLHF and RL post-training dataflows; verl is the framework behind many open GRPO and DAPO runs."
+    code: verl-project/verl

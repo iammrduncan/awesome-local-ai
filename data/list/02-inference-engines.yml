@@ -1,0 +1,320 @@
+id: inference-engines
+title: Inference Engines
+layout: table
+description: >-
+  Software that loads the weights and runs the forward pass. Pick one by your hardware, the
+  weight format you want to use, and whether one person or many will send requests.
+intro: |
+  **Which engine should I start with?**
+
+  | Your situation | Start with |
+  | --- | --- |
+  | One NVIDIA GeForce card, model fits in VRAM | ExLlamaV3 through TabbyAPI (EXL3), or llama.cpp (GGUF) |
+  | One GPU, model larger than VRAM (big MoE) | llama.cpp or ik_llama.cpp with experts kept in system RAM; KTransformers |
+  | Apple Silicon Mac | mlx-lm (MLX weights) or llama.cpp (Metal); vLLM Metal for concurrent requests |
+  | CPU only, or a huge MoE and lots of RAM or SSD | llama.cpp, ik_llama.cpp; colibri streams experts from SSD |
+  | Multi-GPU server with many users | vLLM or SGLang; TensorRT-LLM on NVIDIA-only fleets |
+  | AMD Radeon or Ryzen AI Max | llama.cpp (HIP or Vulkan); vLLM supports RX 7900 and RX 9000 with ROCm 6.3+; Lucebox for R9700 and Strix Halo |
+  | Intel Arc GPU or Core Ultra laptop | llama.cpp (SYCL or Vulkan), OpenVINO GenAI; LLM Scaler (vLLM) on Arc Pro B60/B70 |
+  | Older datacenter cards (P100, V100, MI50) | llama.cpp built with CUDA 12.x (CUDA 13 dropped Pascal and Volta), or Vulkan on MI50; LMDeploy TurboMind on V100. Upstream vLLM needs compute capability 7.5+. |
+  | Phone, browser or NPU | See [Mobile, Browser & Edge](#mobile-browser--edge). |
+sections:
+  - title: General Purpose & Consumer GPUs
+    description: Engines that run many model families on the hardware most people own.
+    items:
+      - name: llama.cpp
+        repo: ggml-org/llama.cpp
+        description: C/C++ inference for GGUF models on nearly every CPU and GPU, with a built-in OpenAI-compatible server and chat UI.
+        strengths: >-
+          GGUF K- and I-quants from 1.5 to 8 bits; partial GPU offload and tensor overrides that keep
+          MoE experts in RAM; CUDA, HIP, Metal, Vulkan and SYCL backends; speculative decoding.
+        hardware: [nvidia, amd, apple, intel, cpu, vulkan]
+      - name: mistral.rs
+        repo: EricLBuehler/mistral.rs
+        description: Rust inference engine and server for text, vision and audio models, with Python and Rust SDKs.
+        strengths: >-
+          Loads GGUF, GPTQ, AWQ, UQFF and safetensors; in-situ quantization (ISQ) of full-precision
+          weights at load time; paged attention and prefix caching; OpenAI and Anthropic APIs.
+        hardware: [nvidia, apple, cpu]
+      - name: ExLlamaV3
+        repo: turboderp-org/exllamav3
+        description: Inference library for consumer NVIDIA GPUs built around EXL3, a QTIP-based quantization format, with dynamic batching and speculative decoding.
+        strengths: >-
+          EXL3 quants at fractional bitrates such as 2.5 or 4.0 bpw; 2-8-bit KV cache; tensor and
+          expert parallel across mismatched GPUs; CPU offload for MoE; served through TabbyAPI.
+        hardware: [nvidia]
+        note: ExLlamaV2 is archived; ExLlamaV3 is where development continues.
+      - name: MLC LLM
+        repo: mlc-ai/mlc-llm
+        description: Compiles models with Apache TVM into one engine for desktop GPUs, iOS and Android, with an OpenAI-compatible server.
+        strengths: >-
+          One compiled model library across CUDA, ROCm, Metal, Vulkan and mobile GPUs; the Vulkan path
+          covers AMD and Intel cards without vendor stacks; WebLLM reuses it in browsers.
+        hardware: [nvidia, amd, apple, intel, vulkan, mobile]
+
+  - title: High-Throughput Serving
+    description: Batched servers for many concurrent users or agents on one or more GPUs.
+    items:
+      - name: vLLM
+        repo: vllm-project/vllm
+        description: Serving engine with PagedAttention and continuous batching, the common default for multi-user OpenAI-compatible APIs.
+        strengths: >-
+          Broad model and quant coverage (GPTQ, AWQ, FP8, NVFP4, MXFP4, GGUF); prefix caching;
+          tensor, pipeline and expert parallel; plugins for Ascend, Apple Silicon and TPU.
+        hardware: [nvidia, amd, intel, cpu, tpu]
+      - name: SGLang
+        repo: sgl-project/sglang
+        description: Serving framework for LLMs and VLMs with RadixAttention prefix caching, an overlap scheduler and fast structured output.
+        strengths: >-
+          Reuses shared prefixes across agent and multi-turn requests; EAGLE and MTP speculation;
+          prefill/decode disaggregation and wide expert parallel for DeepSeek-class MoE.
+        hardware: [nvidia, amd, intel, apple, cpu, tpu, npu]
+      - name: LMDeploy
+        repo: InternLM/lmdeploy
+        description: Toolkit from the InternLM team for compressing and serving LLMs and VLMs, with a C++ TurboMind engine and a PyTorch engine.
+        strengths: >-
+          TurboMind 4-bit AWQ and online int4/int8 KV cache; still runs on V100 (sm_70); broad
+          vision-language model coverage; Ascend NPUs through the PyTorch engine.
+        hardware: [nvidia, npu]
+      - name: TensorRT-LLM
+        repo: NVIDIA/TensorRT-LLM
+        description: NVIDIA's library for optimized LLM inference on NVIDIA GPUs, with a PyTorch-based API and in-flight batching.
+        strengths: >-
+          Tuned for Hopper and Blackwell; NVFP4, FP8 and INT4 AWQ kernels; speculative
+          decoding; serves through trtllm-serve, Triton or Dynamo. NVIDIA only.
+        hardware: [nvidia]
+      - name: Sonar
+        repo: dphnAI/sonar
+        url: https://sonar.dphn.ai
+        description: vLLM-based inference engine from the Aphrodite Engine team, with extra quantization formats, samplers and APIs.
+        strengths: >-
+          EXL3 plus the vLLM quant methods in a batched server; extra sampling methods; OpenAI,
+          Anthropic and KoboldAI APIs; multi-node without Ray. AGPL-3.0.
+        hardware: [nvidia, amd, intel, apple, cpu, tpu]
+        note: Formerly Aphrodite Engine (PygmalionAI/aphrodite-engine).
+      - name: MAX
+        repo: modular/modular
+        url: https://docs.modular.com/max/
+        description: Modular's inference framework and server, built on Mojo kernels, serving Hugging Face models through an OpenAI-compatible endpoint.
+        strengths: >-
+          Same container and kernel stack on NVIDIA and AMD datacenter GPUs; CPU serving; Apple
+          Silicon GPUs run a subset of models.
+        hardware: [nvidia, amd, apple, cpu]
+      - name: TokenSpeed
+        repo: lightseekorg/tokenspeed
+        description: Inference engine for agentic workloads from the non-profit LightSeek Foundation, with a C++ control plane and pluggable kernels.
+        strengths: >-
+          Built for long multi-turn agent sessions; fast MLA decode kernels; no Python on the request
+          path; tuned for Blackwell, Hopper and AMD Instinct MI355X.
+        hardware: [nvidia, amd]
+
+  - title: Apple Silicon
+    description: Engines that use the unified memory and Metal GPU of M-series Macs.
+    items:
+      - name: MLX
+        repo: ml-explore/mlx
+        description: Apple's array framework for machine learning on Apple Silicon, with Python, Swift and C++ APIs.
+        strengths: >-
+          Arrays live in shared CPU/GPU memory with no copies; lazy evaluation; distributed
+          backends for multi-Mac setups; a CUDA backend also exists.
+        hardware: [apple, nvidia]
+      - name: mlx-lm
+        repo: ml-explore/mlx-lm
+        description: MLX package to run, quantize and fine-tune LLMs on a Mac, with an OpenAI-compatible server.
+        strengths: >-
+          Converts Hugging Face models to 2-8-bit MLX weights; thousands of ready conversions under
+          mlx-community; LoRA fine-tuning; batched generation and prompt caching.
+        hardware: [apple]
+      - name: vLLM Metal
+        repo: vllm-project/vllm-metal
+        url: https://docs.vllm.ai/projects/vllm-metal/en/latest/
+        description: vLLM hardware plugin that runs vLLM on Apple Silicon with MLX as the compute backend.
+        strengths: >-
+          vLLM's scheduler, paged attention and OpenAI server on a Mac; continuous batching for
+          concurrent requests; speculative decoding; vLLM-Omni models.
+        hardware: [apple]
+      - name: Splash
+        repo: incoai/splash
+        description: Local inference engine and desktop app for Apple Silicon, serving GGUF models through OpenAI- and Anthropic-compatible APIs.
+        strengths: >-
+          DFlash 2 speculative decoding with matched drafts, custom Metal kernels, automatic memory
+          planning, prefix reuse and request batching. Needs an M3 or newer and macOS 26.4+.
+        hardware: [apple]
+      - name: ANEMLL
+        repo: Anemll/Anemll
+        description: Converts LLMs to Core ML and runs them on the Apple Neural Engine, with Swift and Python reference apps.
+        strengths: >-
+          Uses the Neural Engine instead of the GPU for low-power inference on Macs and iPhones;
+          chunked models, weight deduplication and in-model argmax.
+        hardware: [apple, npu, mobile]
+
+  - title: CPU, Hybrid & MoE Offload
+    description: Engines that split a model across GPU, system RAM and sometimes SSD, mostly for large mixture-of-experts models.
+    items:
+      - name: ik_llama.cpp
+        repo: ikawrakow/ik_llama.cpp
+        description: llama.cpp fork focused on CPU and hybrid CPU/CUDA speed, with extra quant types and features that often land before upstream.
+        strengths: >-
+          IQK and trellis quants, row-interleaved repacking, MLA and FlashMLA for DeepSeek, fused
+          MoE, graph-split multi-GPU; strong for big MoE models with experts in RAM.
+        hardware: [cpu, nvidia]
+        note: Only the CPU and CUDA backends are fully maintained.
+      - name: KTransformers
+        repo: kvcache-ai/ktransformers
+        description: CPU-GPU heterogeneous inference and fine-tuning for large MoE models, with attention and hot experts on the GPU and the rest on CPU.
+        strengths: >-
+          AMX, AVX-512 and AVX2 expert kernels (kt-kernel) that plug into SGLang; runs DeepSeek,
+          Kimi, GLM and Qwen MoE models on one consumer GPU plus large system RAM.
+        hardware: [nvidia, cpu]
+      - name: FastLLM
+        repo: ztxz16/fastllm
+        description: C++ engine without a PyTorch dependency for dense and MoE models, with GPU, CPU, NUMA and disk hybrid placement.
+        strengths: >-
+          --auto plans devices, expert cache and context; loads safetensors, AWQ, GGUF and EXL3;
+          NUMA-aware CPU experts for DeepSeek-class models; OpenAI and Anthropic APIs.
+        hardware: [nvidia, cpu]
+      - name: colibri
+        repo: JustVugg/colibri
+        url: https://justvugg.github.io/colibri
+        description: Pure C engine that keeps the active part of a MoE model in RAM and reads experts from SSD on demand.
+        strengths: >-
+          Runs MoE models with hundreds of billions of parameters (GLM-5.x, Kimi K3, DeepSeek V4 Flash)
+          from published GGUF files, starting at 8 GB of RAM; CPU, Vulkan and CUDA.
+        hardware: [cpu, vulkan, nvidia]
+      - name: Magnitude
+        repo: magnitudedev/magnitude
+        url: https://magnitude.dev
+        description: Rust inference engine with installers that tiers MoE experts across VRAM, RAM and NVMe SSD so large models run on everyday PCs.
+        strengths: >-
+          Configures itself for the machine; per-model kernels; shared prefix caches for concurrent
+          agents; Apple Silicon, NVIDIA, AMD, Intel or CPU only.
+        hardware: [apple, nvidia, amd, intel, cpu]
+      - name: PowerInfer
+        repo: Tiiny-AI/PowerInfer
+        description: CPU/GPU hybrid engine that keeps frequently activated neurons on the GPU and computes the rest on the CPU.
+        strengths: >-
+          Exploits activation sparsity, so it needs sparsity-trained (ReLU) models such as TurboSparse,
+          ProSparse or SmallThinker; built on llama.cpp; consumer NVIDIA and AMD GPUs.
+        hardware: [nvidia, amd, cpu]
+      - name: bitnet.cpp
+        repo: microsoft/BitNet
+        description: Microsoft's inference framework for 1.58-bit ternary BitNet models, with lookup-table CPU kernels and a GPU kernel.
+        strengths: >-
+          Lossless ternary I2_S and TL kernels on x86 and ARM CPUs; runs BitNet b1.58 2B4T and other
+          ternary models with low memory and energy per token.
+        hardware: [cpu, nvidia]
+      - name: AirLLM
+        repo: lyogavin/airllm
+        description: Python library that runs large models on small GPUs by loading one layer, or one routed expert, at a time from disk.
+        strengths: >-
+          Lowest VRAM floor (70B in about 4 GB) without quantization; every forward pass streams
+          weights from disk, so it suits offline and batch jobs, not chat.
+        hardware: [nvidia, apple, cpu]
+
+  - title: Curated-Model Engines
+    description: >-
+      Engines from 2026 that support a short list of current open models and tune each one, trading
+      breadth for speed. Check the supported-model table before downloading.
+    items:
+      - name: DwarfStar (ds4)
+        repo: antirez/ds4
+        description: Small native engine for a few large MoE models (DeepSeek V4 Flash and PRO, GLM 5.x, Qwen3.8 Flash Next) using its own GGUF files.
+        strengths: >-
+          SSD streaming for models larger than RAM; multi-GPU serving of DeepSeek V4 Flash on Ada
+          cards; tensor parallel across two RDMA-linked Macs; Metal, CUDA and ROCm on Strix Halo.
+        hardware: [apple, nvidia, amd]
+      - name: Strata
+        repo: Niko1221/Strata
+        description: Hybrid engine with desktop and terminal apps for large MoE models such as Qwen3.8-Flash-Next on consumer PCs.
+        strengths: >-
+          Busiest experts cached in VRAM and the rest computed on CPU from RAM at the same time;
+          MTP drafts; CUDA, HIP, Intel Arc and Apple Silicon builds.
+        hardware: [nvidia, amd, intel, apple]
+      - name: TensorFold
+        repo: ashhart/TensorFold
+        url: https://tensorfold.dev
+        description: Zig inference server for Apple Silicon (Metal) and NVIDIA (CUDA) that serves a qualified list of checkpoints without Python.
+        strengths: >-
+          Native MLX 4-bit, NVFP4 and EXL3 loading; MTP and DFlash drafts; tensor parallel across
+          linked Macs or GB10s; OpenAI, Responses and Anthropic APIs.
+        hardware: [apple, nvidia]
+        note: First released in June 2026; it serves only the model families it implements natively, listed in its supported-models table.
+      - name: Lucebox
+        repo: Luce-Org/lucebox
+        url: https://www.lucebox.com
+        description: Inference engine for AMD Radeon AI PRO R9700 and Ryzen AI MAX+ (Strix Halo), alone or paired in one machine.
+        strengths: >-
+          HIP kernels tuned for RDNA4 and RDNA3.5; attention and hot experts on the R9700 with other
+          experts on Strix Halo; per-model speculative decoding; paged attention and batching.
+        hardware: [amd, nvidia]
+      - name: tensorless
+        repo: iammrduncan/tensorless
+        description: Launcher and llama.cpp-based engine for the 16 GB Tesla P100 that serves models quantized for that card, with kernels written for Pascal.
+        strengths: >-
+          Runs 27B-class models on a card that costs about $100 used; each recipe ships its measured
+          decode and prefill speeds; one command pulls, verifies and serves an OpenAI-compatible API.
+        hardware: [nvidia]
+
+  - title: Vendor Runtimes
+    description: Runtimes maintained by hardware and platform vendors for their own devices.
+    items:
+      - name: OpenVINO GenAI
+        repo: openvinotoolkit/openvino.genai
+        description: Intel's generative AI pipelines (LLM, VLM, speech, image) on the OpenVINO runtime, with C++, Python and Node.js APIs.
+        strengths: >-
+          Main route to Intel NPUs and integrated GPUs on Core Ultra laptops; INT4/INT8 weight
+          compression through NNCF; continuous batching; OpenVINO Model Server adds an OpenAI-compatible API.
+        hardware: [intel, cpu, npu]
+      - name: ONNX Runtime GenAI
+        url: https://onnxruntime.ai/docs/genai/
+        description: Microsoft's generate() API on ONNX Runtime, handling tokenization, sampling and KV cache for ONNX-exported LLMs.
+        strengths: >-
+          CPU, CUDA, DirectML and Windows ML execution providers, which reach NPUs on Copilot+ PCs;
+          INT4 ONNX models from the model builder; C, C#, Python and Java APIs.
+        hardware: [nvidia, amd, intel, cpu, npu]
+      - name: LLM Scaler
+        repo: intel/llm-scaler
+        description: Intel's container images of vLLM and ComfyUI tuned for Arc Pro B60 and B70 workstation GPUs.
+        strengths: >-
+          Multi-GPU Arc Pro serving with FP8/INT4 online quantization, FP8 KV cache, MTP and LoRA;
+          Intel's maintained LLM path since IPEX-LLM was archived.
+        hardware: [intel]
+
+  - title: Libraries & Minimal Engines
+    description: Frameworks other engines build on, and small engines that are easy to read.
+    items:
+      - name: Transformers
+        repo: huggingface/transformers
+        description: Hugging Face's reference model definitions for text, vision and audio models, which most engines port from.
+        strengths: >-
+          First place new architectures appear; runs on CUDA, ROCm, MPS, XPU or CPU through PyTorch;
+          transformers serve for quick tests. Slower than dedicated engines.
+        hardware: [nvidia, amd, apple, intel, cpu]
+      - name: ggml
+        repo: ggml-org/ggml
+        description: Tensor library in C behind llama.cpp, whisper.cpp and stable-diffusion.cpp, with quantized types and many hardware backends.
+        strengths: >-
+          Base for new local engines: GGUF format, integer quant kernels, CPU SIMD and CUDA, HIP, Metal,
+          Vulkan and SYCL backends, no third-party dependencies.
+        hardware: [nvidia, amd, apple, intel, cpu, vulkan]
+      - name: Candle
+        repo: huggingface/candle
+        description: Minimal machine-learning framework in Rust from Hugging Face, with examples for LLMs, Whisper and diffusion models.
+        strengths: >-
+          Small binaries without Python; CUDA, Metal, CPU and WebAssembly backends; GGUF loading;
+          used by several Rust engines.
+        hardware: [nvidia, apple, cpu, browser]
+      - name: tinygrad
+        repo: tinygrad/tinygrad
+        description: Small deep-learning framework with a JIT compiler and its own GPU drivers, used to run and train models.
+        strengths: >-
+          Userspace drivers for AMD and NVIDIA GPUs without ROCm or CUDA runtimes; Metal, OpenCL,
+          WebGPU and CPU backends; LLaMA-family examples.
+        hardware: [nvidia, amd, apple, cpu]
+      - name: CTranslate2
+        repo: OpenNMT/CTranslate2
+        description: C++ and Python inference engine for Transformer models, used by faster-whisper and many translation tools.
+        strengths: >-
+          INT8, INT16 and FP16 weights; fast CPU inference through oneDNN, MKL and ARM backends;
+          batch reordering; backward-compatibility guarantees.
+        hardware: [nvidia, cpu]

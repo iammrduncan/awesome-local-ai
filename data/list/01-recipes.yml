@@ -1,0 +1,125 @@
+id: recipes
+title: Recipes & Guides
+description: >-
+  Step-by-step instructions for running a specific model, setting up specific hardware, or tuning
+  an engine once it runs. Engines themselves are in Inference Engines.
+sections:
+  - title: Model Recipes
+    description: Per-model commands, sampling settings and quant choices, usually updated on release day.
+    items:
+      - name: vLLM Recipes
+        repo: vllm-project/recipes
+        url: https://docs.vllm.ai/projects/recipes/en/latest/
+        description: Official per-model vLLM launch commands and tuning notes for Qwen, DeepSeek, GLM, Kimi, gpt-oss and other new releases.
+        hardware: [nvidia, amd]
+      - name: SGLang Cookbook
+        url: https://docs.sglang.io/cookbook/intro
+        description: Community-maintained SGLang recipes for language, diffusion and action models, grouped by model, hardware and use case.
+        hardware: [nvidia, amd]
+      - name: Unsloth Model Guides
+        url: https://unsloth.ai/docs/models
+        description: Run-locally guides for each major release with recommended sampling settings, GGUF quant sizes and llama.cpp, Ollama and LM Studio commands.
+      - name: Qwen Documentation
+        url: https://qwen.readthedocs.io/en/latest/
+        description: Official Qwen docs with run-locally pages for llama.cpp, Ollama, MLX and LM Studio, plus quantization and vLLM or SGLang deployment.
+      - name: Gemma Deployment Guides
+        url: https://gemma.ai/deployment/
+        description: Google's guides for running Gemma with Ollama, llama.cpp, LM Studio, MLX, vLLM and on-device runtimes.
+      - name: gpt-oss in the OpenAI Cookbook
+        url: https://developers.openai.com/cookbook/topic/gpt-oss
+        description: OpenAI's articles on running gpt-oss with Ollama, LM Studio, vLLM and Transformers, fine-tuning it, and handling its raw chain of thought.
+      - name: Running gpt-oss with llama.cpp
+        url: https://github.com/ggml-org/llama.cpp/discussions/15396
+        description: Live maintainer guide to running gpt-oss-20b and 120b with llama.cpp on a wide range of hardware, with recommended flags and speeds.
+      - name: KTransformers Tutorials
+        url: https://github.com/kvcache-ai/ktransformers/tree/main/doc/en
+        description: Per-model guides for running DeepSeek, Kimi, Qwen and MiniMax MoE models with experts on CPU and attention on GPU.
+        hardware: [nvidia, cpu]
+      - name: ik_llama.cpp Quick-Start Guide
+        url: https://github.com/ikawrakow/ik_llama.cpp/discussions/258
+        description: Community guide to building ik_llama.cpp and running large MoE models with its quant types and hybrid CPU-GPU offload.
+        hardware: [nvidia, cpu]
+  - title: Hardware Playbooks
+    items:
+      - name: DGX Spark Playbooks
+        repo: NVIDIA/dgx-spark-playbooks
+        url: https://build.nvidia.com/spark
+        description: NVIDIA's step-by-step playbooks for inference, fine-tuning, agents and multi-node clustering on DGX Spark and DGX Station.
+        hardware: [nvidia]
+      - name: Setting up DGX Spark with ggml
+        url: https://github.com/ggml-org/llama.cpp/discussions/16514
+        description: llama.cpp maintainer guide to turning a DGX Spark into a local chat, coding, embeddings, vision and speech-to-text server with ggml tools.
+        hardware: [nvidia]
+      - name: Build a Multi-GPU AI PC
+        url: https://build.nvidia.com/playbooks/multi-gpu
+        description: NVIDIA's guide to planning a multi-GPU workstation, covering PCIe lanes, power, cooling and llama.cpp tensor or layer split settings.
+        hardware: [nvidia]
+      - name: AMD Strix Halo Toolboxes
+        repo: kyuz0/amd-strix-halo-toolboxes
+        url: https://strix-halo-toolboxes.com/
+        description: Prebuilt llama.cpp containers for Ryzen AI Max (gfx1151) with Vulkan and ROCm builds, host setup notes and benchmark tables.
+        hardware: [amd, vulkan]
+      - name: Strix Halo Guide
+        repo: hogeheer499-commits/strix-halo-guide
+        description: Setup script and logged llama-bench measurements for local models on a 128 GB Ryzen AI Max+ 395 system.
+        hardware: [amd, vulkan]
+      - name: Strix Halo HomeLab Wiki
+        url: https://strixhalo.wiki/
+        description: Community wiki for Ryzen AI Max systems covering llama.cpp and vLLM setup, ROCm, power modes, clustering and per-machine hardware notes.
+        hardware: [amd]
+      - name: AMD ROCm AI Developer Hub
+        url: https://rocm.docs.amd.com/projects/ai-developer-hub/en/latest/
+        description: AMD's tutorial notebooks for inference, fine-tuning and pretraining on Instinct GPUs with vLLM, SGLang, ComfyUI and PyTorch.
+        hardware: [amd]
+      - name: AMD GPUs Guide (llm-tracker)
+        url: https://llm-tracker.info/howto/AMD-GPUs
+        description: Leonard Lin's maintained notes on getting ROCm working for inference on AMD cards, with test results per backend.
+        hardware: [amd]
+      - name: ML-gfx906
+        repo: mixa3607/ML-gfx906
+        description: Docker builds of llama.cpp, ComfyUI and other tools patched for gfx906 cards such as the MI50, MI60 and Radeon VII.
+        hardware: [amd]
+      - name: llama.cpp SYCL Backend Guide
+        url: https://github.com/ggml-org/llama.cpp/blob/master/docs/backend/SYCL.md
+        description: Build and run instructions for llama.cpp on Intel Arc, Data Center and integrated GPUs through oneAPI SYCL.
+        hardware: [intel]
+  - title: Performance Tuning
+    items:
+      - name: llama.cpp Multi-GPU Guide
+        url: https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md
+        description: Explains layer and tensor split modes, tensor-split ratios and ready-made commands for running one model across several GPUs.
+        hardware: [nvidia, amd, vulkan]
+      - name: llama.cpp MoE Offload and Cache
+        url: https://github.com/ggml-org/llama.cpp/blob/master/docs/moe-cache.md
+        description: How to keep MoE experts in system RAM with -cmoe, --n-cpu-moe or -ot, and size the device-side expert cache.
+        hardware: [nvidia, amd, cpu]
+      - name: llama.cpp Speculative Decoding
+        url: https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md
+        description: Reference for llama-server's speculative decoding modes, from draft models and EAGLE-3 to DFlash and n-gram caches, with their flags.
+      - name: Token Generation Performance Tips
+        url: https://github.com/ggml-org/llama.cpp/blob/master/docs/development/token_generation_performance_tips.md
+        description: llama.cpp checklist for confirming GPU offload, choosing thread counts and spotting common causes of slow generation.
+      - name: KV Cache Reuse with llama-server
+        url: https://github.com/ggml-org/llama.cpp/discussions/13606
+        description: Tutorial on llama-server slot management for saving and reusing KV cache so repeated prompts are not reprocessed.
+      - name: Ollama FAQ
+        url: https://docs.ollama.com/faq
+        description: Official answers on context length, flash attention, KV-cache quantization, GPU selection and keeping models loaded in Ollama.
+      - name: Unsloth Speculative Decoding Guide
+        url: https://unsloth.ai/docs/basics/inference-and-deployment/saving-to-gguf/speculative-decoding
+        description: How to pair a draft model with a target in llama-server and vLLM, with worked commands for specific model families.
+      - name: Unsloth MTP Guide
+        url: https://unsloth.ai/docs/models/mtp
+        description: How to run models with multi-token prediction heads, such as Gemma 4 and Qwen3.8, in llama.cpp, with measured GGUF speedups.
+      - name: vLLM Optimization and Tuning
+        url: https://docs.vllm.ai/en/latest/configuration/optimization/
+        description: vLLM's guidance on preemption, chunked prefill, batch sizes, parallelism and memory settings for throughput or latency.
+        hardware: [nvidia, amd]
+      - name: vLLM Speculative Decoding
+        url: https://docs.vllm.ai/en/latest/features/spec_decode/
+        description: Configuring draft-model, EAGLE, MTP and n-gram speculation in vLLM, with notes on when each helps.
+        hardware: [nvidia, amd]
+      - name: SGLang Hyperparameter Tuning
+        url: https://docs.sglang.io/docs/advanced_features/hyperparameter_tuning
+        description: How to tune SGLang's memory fraction, chunked prefill, batch limits and CUDA graphs for a given GPU and workload.
+        hardware: [nvidia, amd]

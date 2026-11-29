@@ -1,0 +1,182 @@
+id: fine-tuning
+title: Fine-Tuning & Training
+description: >-
+  Software for adapting open models on your own GPUs: supervised fine-tuning and adapters,
+  reinforcement-learning post-training, small from-scratch training runs, and dataset tools.
+sections:
+  - title: Fine-Tuning Frameworks
+    description: SFT, LoRA/QLoRA and preference tuning. Most run on one consumer GPU; check the hardware list for AMD and Apple.
+    items:
+      - name: Unsloth
+        repo: unslothai/unsloth
+        description: Fine-tuning and RL library with custom Triton kernels that cut VRAM use, plus a local web UI and desktop app for training and export.
+        strengths: Low-VRAM LoRA, QLoRA, full fine-tuning and GRPO on one GPU, with multi-GPU support; exports GGUF and other formats; notebooks for most new open models.
+        hardware: [nvidia, amd, intel]
+      - name: Axolotl
+        repo: axolotl-ai-cloud/axolotl
+        url: https://docs.axolotl.ai
+        description: YAML-configured fine-tuning framework for LoRA, QLoRA, full fine-tuning, DPO and GRPO across Hugging Face models.
+        strengths: Multi-GPU and multi-node with FSDP2, DeepSpeed, context and expert parallelism; QAT; MoE expert quantization; reproducible configs.
+        hardware: [nvidia, amd]
+      - name: LlamaFactory
+        repo: hiyouga/LlamaFactory
+        url: https://llamafactory.readthedocs.io/en/latest/
+        description: Fine-tuning framework for 100+ LLMs and VLMs with a CLI and the LLaMA Board web UI, covering SFT, DPO, PPO and QLoRA.
+        strengths: No-code GUI; QLoRA over AQLM, AWQ, GPTQ, bitsandbytes and HQQ weights; Unsloth, Liger Kernel and KTransformers integrations; Megatron backend.
+        hardware: [nvidia, amd, npu]
+      - name: TRL
+        repo: huggingface/trl
+        url: https://huggingface.co/docs/trl
+        description: Hugging Face's post-training library with trainers for SFT, DPO, GRPO, reward modelling and other preference and RL methods.
+        strengths: The reference trainers many other tools wrap; vLLM-backed generation and async GRPO; works with PEFT, Accelerate and DeepSpeed.
+        hardware: [nvidia, amd, intel]
+      - name: PEFT
+        repo: huggingface/peft
+        url: https://huggingface.co/docs/peft
+        description: Hugging Face library of parameter-efficient adapters, including LoRA, DoRA, IA3 and prompt tuning, that plug into Transformers and Diffusers models.
+        hardware: [nvidia, amd, intel, apple, cpu]
+      - name: ms-swift
+        repo: modelscope/ms-swift
+        url: https://swift.readthedocs.io/en/latest/
+        description: ModelScope's framework for pre-training, SFT, DPO and GRPO of 600+ text and 400+ multimodal models, with a CLI and web UI.
+        strengths: Megatron tensor, pipeline and expert parallelism for MoE models; broad multimodal coverage; runs on Ascend NPUs.
+        hardware: [nvidia, amd, npu]
+      - name: Oumi
+        repo: oumi-ai/oumi
+        url: https://oumi.ai/docs
+        description: End-to-end platform for SFT, DPO and GRPO training, evaluation, data synthesis and inference, from a laptop to cloud clusters.
+        strengths: One config format across training, evals and LLM judges; launches jobs on AWS, GCP, Azure, Lambda and Slurm; tool-use agent training.
+      - name: MLX LM fine-tuning
+        url: https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md
+        description: Guide to mlx-lm's built-in trainer for LoRA, QLoRA on quantized models and full fine-tuning of LLMs on Apple silicon.
+        strengths: Native Metal training without PyTorch; fuses adapters into the base model, with GGUF export for some model families.
+        hardware: [apple]
+      - name: mlx-tune
+        repo: ARahim3/mlx-tune
+        url: https://arahim3.github.io/mlx-tune/
+        description: Fine-tuning library for Apple silicon built on MLX with an Unsloth-style API, covering SFT, DPO, GRPO, vision, speech and embedding models.
+        hardware: [apple]
+      - name: LitGPT
+        repo: Lightning-AI/litgpt
+        description: Lightning AI's from-scratch implementations of 20+ LLMs with recipes to pretrain, fine-tune with LoRA or QLoRA, and serve them.
+        strengths: Readable single-file model code; FSDP from one GPU to many; TPU support.
+        hardware: [nvidia, tpu]
+      - name: Transformer Lab
+        repo: transformerlab/transformerlab-app
+        url: https://lab.cloud
+        description: Open-source app for training, fine-tuning, evaluating and converting models on a local machine or on Slurm and SkyPilot clusters.
+        strengths: MLX trainers on Apple silicon and CUDA or ROCm trainers elsewhere; converts between Hugging Face, GGUF and MLX formats.
+        hardware: [apple, nvidia, amd]
+      - name: Soup
+        repo: MakazhanAlpamys/Soup
+        url: https://trysoup.dev
+        description: CLI and web UI that runs SFT, DPO and other post-training from a single YAML file, with layer streaming for GPUs with little VRAM.
+        hardware: [nvidia, apple]
+        note: Layer streaming is in beta and limited to SFT on some model families.
+      - name: Liger Kernel
+        repo: linkedin/Liger-Kernel
+        description: Triton kernels for RMSNorm, RoPE, SwiGLU, cross-entropy and post-training losses that reduce training memory, usable from Transformers, TRL and Axolotl.
+        hardware: [nvidia, amd]
+
+  - title: RL & Post-Training
+    description: Reinforcement learning with verifiable rewards, agent training and the environments they need.
+    items:
+      - name: verl
+        repo: verl-project/verl
+        url: https://verl.readthedocs.io
+        description: RL post-training framework started at ByteDance Seed, running PPO, GRPO, DAPO and agentic RL with FSDP or Megatron training and vLLM or SGLang rollouts.
+        strengths: The base for many research projects such as EasyR1 and verl-agent; scales from one node to large clusters.
+        hardware: [nvidia, amd, intel, npu]
+      - name: OpenRLHF
+        repo: OpenRLHF/OpenRLHF
+        description: Ray-based RLHF and agentic RL framework that pairs vLLM generation with DeepSpeed training for PPO, REINFORCE++, GRPO and DAPO.
+      - name: ART
+        repo: OpenPipe/ART
+        url: https://art.openpipe.ai
+        description: OpenPipe's Agent Reinforcement Trainer, which trains multi-step agents with GRPO on LoRA adapters served by vLLM, on a local GPU or hosted backend.
+        strengths: Small-scale agent RL on one GPU; RULER LLM-judge rewards remove the need for hand-written reward functions.
+      - name: prime-rl
+        repo: PrimeIntellect-ai/prime-rl
+        description: Prime Intellect's asynchronous RL trainer for agentic post-training, with SFT, evals and multi-node Slurm deployment built around verifiers environments.
+      - name: verifiers
+        repo: PrimeIntellect-ai/verifiers
+        description: Prime Intellect's library for building RL environments and evals for LLMs, shared through its Environments Hub and used by prime-rl.
+      - name: SkyRL
+        repo: skyrl-project/SkyRL
+        description: Modular RL library for LLMs and agents from Berkeley's Sky Computing Lab, including a backend that serves the Tinker training API on your own hardware.
+      - name: rLLM
+        repo: rllm-org/rllm
+        description: Framework for training language agents with RL that accepts any agent harness and sandbox and switches training backends with one flag.
+      - name: Agent Lightning
+        repo: microsoft/agent-lightning
+        description: Microsoft's lightweight framework for training existing agents with RL inside their real harnesses, with almost no changes to agent code.
+      - name: slime
+        repo: THUDM/slime
+        description: RL scaling framework that connects Megatron training with SGLang rollouts, used for post-training Zhipu's GLM models.
+      - name: AReaL
+        repo: areal-project/AReaL
+        description: Fully asynchronous RL system from Tsinghua IIIS and Ant Group for training reasoning and search agents at scale.
+      - name: NeMo RL
+        repo: NVIDIA-NeMo/RL
+        description: NVIDIA's post-training library for GRPO, DPO and SFT with DTensor or Megatron training backends and vLLM or SGLang generation.
+        hardware: [nvidia]
+      - name: Open R1
+        repo: huggingface/open-r1
+        description: Hugging Face's open reproduction of DeepSeek-R1, with TRL-based GRPO and SFT scripts and the reasoning datasets the project produced.
+
+  - title: Training From Scratch
+    description: Small, readable codebases that pretrain real models end to end.
+    items:
+      - name: nanochat
+        repo: karpathy/nanochat
+        description: Andrej Karpathy's minimal pipeline that trains a small ChatGPT-style model, from tokenizer through pretraining, fine-tuning, evaluation and chat UI, on one GPU node.
+        hardware: [nvidia]
+      - name: modded-nanogpt
+        repo: KellerJordan/modded-nanogpt
+        description: The NanoGPT speedrun, a record log of the fastest training of a GPT-2-small-level model and a source of tricks such as the Muon optimizer.
+        hardware: [nvidia]
+      - name: MiniMind
+        repo: jingyaogong/minimind
+        description: Project that trains a 64M-parameter LLM from scratch in about two hours on one consumer GPU, covering pretraining, SFT, LoRA, DPO and GRPO.
+        hardware: [nvidia]
+      - name: torchtitan
+        repo: pytorch/torchtitan
+        description: PyTorch-native platform for pretraining and post-training with composable FSDP2, tensor, pipeline, context and expert parallelism and float8 training.
+        hardware: [nvidia, amd]
+
+  - title: Data & Synthetic Data
+    description: Building, cleaning and generating training sets, most of them able to use a local model as the generator.
+    items:
+      - name: distilabel
+        repo: argilla-io/distilabel
+        url: https://distilabel.argilla.io
+        description: Framework for synthetic data and AI-feedback pipelines, with backends for Ollama, llama.cpp, vLLM, Transformers and hosted APIs.
+      - name: DataTrove
+        repo: huggingface/datatrove
+        description: Hugging Face's library of pipeline blocks for filtering, deduplicating and tokenizing web-scale text, used to build the FineWeb datasets.
+      - name: Data-Juicer
+        repo: datajuicer/data-juicer
+        description: Data processing system with 200+ operators for cleaning, filtering and synthesizing text, image, audio and video data for foundation models.
+      - name: NeMo Curator
+        repo: NVIDIA-NeMo/Curator
+        description: NVIDIA's GPU-accelerated toolkit for loading, filtering, deduplicating and transforming large text, image, video and audio datasets for training.
+        hardware: [nvidia]
+      - name: NeMo Data Designer
+        repo: NVIDIA-NeMo/DataDesigner
+        description: NVIDIA's framework for generating synthetic datasets from scratch or seed data by combining statistical samplers, LLM-generated fields and validators.
+      - name: Easy Dataset
+        repo: ConardLi/easy-dataset
+        description: Desktop and web app that splits documents into chunks and generates question-answer fine-tuning datasets with Ollama or API models.
+      - name: Synthetic Data Kit
+        repo: meta-llama/synthetic-data-kit
+        description: Meta's CLI that ingests PDF, HTML, DOCX and other documents and generates QA and chain-of-thought fine-tuning data through vLLM or any API endpoint.
+      - name: Augmentoolkit
+        repo: e-p-armstrong/augmentoolkit
+        description: Turns a folder of documents into domain-specific instruction and pretraining datasets, then trains a custom model on them, with local or API LLMs.
+      - name: DataFlow
+        repo: OpenDCAI/DataFlow
+        description: Data preparation system with LLM-driven operators and pipelines for cleaning, generating and evaluating training data, runnable on a local vLLM.
+      - name: Kiln
+        repo: Kiln-AI/Kiln
+        url: https://kiln.tech
+        description: Local-first desktop app for building task datasets, synthetic data, evals and RAG with Ollama or API models; its fine-tunes run on hosted providers.

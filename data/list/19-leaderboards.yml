@@ -1,0 +1,97 @@
+id: leaderboards
+title: Leaderboards & Arenas
+description: >-
+  Sites that rank models by quality, speed or price, useful for choosing which open-weight model
+  to download. Check the date of each run; scores age quickly.
+sections:
+  - title: General & Aggregated
+    items:
+      - name: Arena
+        url: https://arena.ai/leaderboard
+        description: Crowd-voted Elo rankings from blind side-by-side comparisons across text, vision, coding and image tasks; formerly LMArena and Chatbot Arena.
+      - name: Artificial Analysis
+        url: https://artificialanalysis.ai/
+        description: Independent intelligence indexes, speed, latency and price for open and closed models and the providers that serve them.
+      - name: LiveBench
+        url: https://livebench.ai/
+        description: Contamination-limited benchmark with monthly new questions across math, coding, reasoning, data analysis and instruction following.
+      - name: Epoch AI Benchmarking Hub
+        url: https://epoch.ai/benchmarks
+        description: Epoch AI's own runs of hard benchmarks such as GPQA Diamond and FrontierMath, with trend charts for open versus closed models.
+      - name: OpenRouter Rankings
+        url: https://openrouter.ai/rankings
+        description: Token usage share per model and app across OpenRouter traffic, a signal of which open models people actually use.
+      - name: CompassRank
+        url: https://rank.opencompass.org.cn/
+        description: OpenCompass leaderboards for language and multimodal models, with strong coverage of Chinese open-weight releases.
+      - name: SimpleBench
+        url: https://simple-bench.com/
+        description: Multiple-choice puzzles on spatial, temporal and social reasoning where untrained humans still outscore most models.
+      - name: ARC Prize Leaderboard
+        url: https://arcprize.org/leaderboard
+        description: ARC-AGI abstract reasoning scores plotted against cost per task, including results for open-weight models.
+      - name: Open LLM Leaderboard
+        url: https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard
+        hf: spaces/open-llm-leaderboard/open_llm_leaderboard
+        description: Hugging Face's automatic evaluation of thousands of open models on IFEval, BBH, MATH, GPQA, MuSR and MMLU-Pro.
+        note: Retired by Hugging Face in 2025; no new submissions, kept for historical scores.
+  - title: Coding & Agents
+    items:
+      - name: SWE-bench Leaderboards
+        url: https://www.swebench.com/
+        description: Resolve rates on real GitHub issues for the Verified, Lite, Multimodal and bash-only splits, listing open-weight entries.
+      - name: Terminal-Bench
+        url: https://www.tbench.ai/
+        description: Leaderboard of agent and model pairs completing hard tasks in a real terminal sandbox.
+      - name: Aider Polyglot Leaderboard
+        url: https://aider.chat/docs/leaderboards/
+        description: Pass rates and cost on 225 Exercism exercises in six languages, edited through the aider coding assistant.
+        note: Not updated since October 2025; still a common reference for older models.
+      - name: Berkeley Function Calling Leaderboard
+        url: https://gorilla.cs.berkeley.edu/leaderboard.html
+        description: BFCL scores for single, parallel, multi-turn and agentic tool calls, a check before wiring a local model to tools.
+      - name: τ-bench Leaderboard
+        url: https://taubench.com/
+        description: τ²- and τ³-bench rankings for tool-using agents that must follow domain policies while talking to a simulated user.
+  - title: Writing, Style & Reliability
+    items:
+      - name: EQ-Bench
+        url: https://eqbench.com/
+        description: Judge-scored leaderboards for emotional intelligence, creative and long-form writing, repetitive phrasing, and judging ability.
+      - name: LLM Creative Story-Writing Benchmark
+        repo: lechmazur/writing
+        description: Ranks models on short stories that must include ten required elements, graded by a panel of model judges.
+      - name: Vectara Hallucination Leaderboard
+        repo: vectara/hallucination-leaderboard
+        description: Hallucination rate when summarizing short documents, scored with Vectara's open HHEM detector and updated as models ship.
+      - name: UGI Leaderboard
+        url: https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard
+        hf: spaces/DontPlanToEnd/UGI-Leaderboard
+        description: Scores models, many of them community fine-tunes, on willingness to answer sensitive questions, uncensored knowledge and writing.
+  - title: Speech, Vision & Embeddings
+    items:
+      - name: Open ASR Leaderboard
+        url: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
+        hf: spaces/hf-audio/open_asr_leaderboard
+        description: Word error rate and real-time factor for open speech recognition models across English and multilingual test sets.
+      - name: TTS Arena
+        url: https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2
+        hf: spaces/TTS-AGI/TTS-Arena-V2
+        description: Blind pairwise voting on text-to-speech output, ranking open and commercial voices by Elo.
+      - name: MTEB Leaderboard
+        url: https://huggingface.co/spaces/mteb/leaderboard
+        hf: spaces/mteb/leaderboard
+        description: Massive Text Embedding Benchmark results for retrieval, reranking and classification, filterable by model size and language.
+      - name: OpenVLM Leaderboard
+        url: https://huggingface.co/spaces/opencompass/open_vlm_leaderboard
+        hf: spaces/opencompass/open_vlm_leaderboard
+        description: VLMEvalKit results for open and API vision-language models across dozens of image and video benchmarks.
+  - title: Hardware & Throughput
+    items:
+      - name: InferenceX
+        repo: SemiAnalysisAI/InferenceX
+        url: https://inferencex.semianalysis.com/
+        description: SemiAnalysis's continuously rerun throughput and cost-per-token results for vLLM, SGLang and TensorRT-LLM across NVIDIA and AMD accelerators; formerly InferenceMAX.
+      - name: MLPerf Inference Edge
+        url: https://mlcommons.org/benchmarks/inference-edge/
+        description: Audited MLCommons results for LLM, vision and speech workloads on edge and workstation systems, submitted by hardware vendors.

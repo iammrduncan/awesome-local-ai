@@ -1,0 +1,135 @@
+id: small-models
+title: "Small Models, Distillation, Scaling & Test-Time Compute"
+description: >-
+  How small models get good: distillation from larger teachers, training past compute-optimal,
+  better data, and spending inference compute instead of parameters. Read together, these show when
+  a small model can beat a larger one and when it cannot.
+sections:
+  - title: "Distillation"
+    items:
+      - title: "Distilling the Knowledge in a Neural Network"
+        arxiv: "1503.02531"
+        note: "Trains a small student on a large model's softened output probabilities and transfers much of its accuracy; the basis of how most small open models are made today."
+      - title: "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter"
+        arxiv: "1910.01108"
+        note: "Distils BERT into a model 40% smaller and 60% faster that keeps 97% of its language-understanding score, an early sign that a compact student can replace its teacher in deployment."
+      - title: "MiniLLM: On-Policy Distillation of Large Language Models"
+        arxiv: "2306.08543"
+        note: "Replaces forward KL with reverse KL and an on-policy objective when distilling generative LLMs, so the student stops spreading probability over modes it cannot fit."
+        code: microsoft/LMOps
+      - title: "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes"
+        arxiv: "2306.13649"
+        note: "Trains the student on its own sampled outputs with token-level teacher feedback, fixing the train-inference mismatch of standard distillation; Qwen3 uses on-policy distillation for its small models."
+      - title: "Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes"
+        arxiv: "2305.02301"
+        note: "Uses LLM-written rationales as extra supervision so a 770M T5 can beat few-shot 540B PaLM on a benchmark while using less labelled data."
+        code: google-research/distilling-step-by-step
+      - title: "Distillation Scaling Laws"
+        arxiv: "2502.08606"
+        note: "Predicts distilled student quality from how compute is split between teacher and student, and finds distillation beats training from scratch when a teacher already exists or serves many students."
+      - title: "Rethinking On-Policy Distillation of Large Language Models: Phenomenology, Mechanism, and Recipe"
+        arxiv: "2604.13016"
+        note: "Finds on-policy distillation works only when student and teacher share thinking patterns and the teacher adds capability the student lacks, and gives a practical recipe for small students."
+        code: Thinking-Space/Rethinking-OPD
+      - title: "Small Models Struggle to Learn from Strong Reasoners"
+        arxiv: "2502.12143"
+        note: "Shows models of 3B or less learn worse from strong reasoners' long chain-of-thought than from shorter traces, and that mixing long and short traces closes much of the gap."
+        code: Small-Model-Gap/Small-Model-Learnability-Gap
+      - title: "Gemma 2: Improving Open Language Models at a Practical Size"
+        arxiv: "2408.00118"
+        note: "Trains the 2B and 9B models by distilling from a larger teacher instead of plain next-token prediction, making them competitive with models two to three times their size."
+        code: google-deepmind/gemma
+  - title: "Scaling Laws and Capability Density"
+    items:
+      - title: "Scaling Laws for Neural Language Models"
+        arxiv: "2001.08361"
+        note: "Finds loss follows power laws in parameters, data and compute and that larger models are more sample-efficient; the first systematic guide to sizing a model for a budget."
+      - title: "Training Compute-Optimal Large Language Models"
+        arxiv: "2203.15556"
+        note: "Shows parameters and training tokens should grow together, so a 70B model on 1.4T tokens beats the 280B Gopher at the same compute: a smaller, better-trained model wins."
+      - title: "Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws"
+        arxiv: "2401.00448"
+        note: "Adds inference cost to the scaling-law objective and finds that a model expected to serve many requests should be smaller and trained on far more tokens than Chinchilla-optimal."
+      - title: "Densing Law of LLMs"
+        arxiv: "2412.04315"
+        note: "Defines capacity density as effective over actual parameter count and finds it doubles about every three months for open models, so a fixed capability needs ever fewer parameters."
+  - title: "Small-Model Reports and Positions"
+    items:
+      - title: "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?"
+        arxiv: "2305.07759"
+        note: "Shows models under 10M parameters can write fluent, coherent English when trained on a synthetic dataset of simple stories, an early sign that data rather than size limits small models."
+      - title: "Textbooks Are All You Need"
+        arxiv: "2306.11644"
+        note: "Trains a 1.3B code model on about 7B tokens of filtered and synthetic textbook-quality data and reaches 50.6% on HumanEval, beating much larger code models of its time."
+      - title: "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone"
+        arxiv: "2404.14219"
+        note: "A 3.8B model trained on 3.3T tokens of heavily filtered and synthetic data that rivals Mixtral 8x7B and GPT-3.5 on benchmarks while running on a phone."
+      - title: "Phi-4 Technical Report"
+        arxiv: "2412.08905"
+        note: "A 14B model trained with synthetic data at the centre of pretraining that beats its GPT-4 teacher on STEM question answering, showing data design can lift a mid-size model past its teacher."
+      - title: "TinyLlama: An Open-Source Small Language Model"
+        arxiv: "2401.02385"
+        note: "Trains a 1.1B Llama-architecture model on about 3T tokens, far past compute-optimal, giving an open baseline for how much a very small model gains from long training."
+        code: jzhang38/TinyLlama
+      - title: "MobileLLM: Optimizing Sub-billion Parameter Language Models for On-Device Use Cases"
+        arxiv: "2402.14905"
+        note: "Shows that below 1B parameters, deep-and-thin layouts, embedding sharing, GQA and block-wise weight sharing matter more than in large models, improving 125M and 350M models."
+        code: facebookresearch/MobileLLM
+      - title: "SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model"
+        arxiv: "2502.02737"
+        note: "Trains a 1.7B model on about 11T tokens with staged mixing of web, maths, code and new curated datasets, releasing data and models to show what data work buys a small model."
+        code: huggingface/smollm
+      - title: "MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies"
+        arxiv: "2404.06395"
+        note: "Tunes hyperparameters with small-model experiments and introduces the warmup-stable-decay schedule, producing 1.2B and 2.4B models on par with 7B to 13B models."
+        code: OpenBMB/MiniCPM
+      - title: "Tiny Model, Big Logic: Diversity-Driven Optimization Elicits Large-Model Reasoning Ability in VibeThinker-1.5B"
+        arxiv: "2511.06221"
+        note: "Post-trains a 1.5B model with diversity-focused distillation and entropy-guided RL for about $7,800 and reports higher AIME and HMMT scores than DeepSeek-R1, a model 400 times larger."
+        code: WeiboAI/VibeThinker
+      - title: "Small Language Models are the Future of Agentic AI"
+        arxiv: "2506.02153"
+        note: "Argues from capability, cost and agent design that most agent calls are narrow, repetitive tasks small models handle well, and outlines how to replace LLM calls with fine-tuned SLMs."
+  - title: "Test-Time Compute"
+    description: "Spending inference compute instead of parameters."
+    items:
+      - title: "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters"
+        arxiv: "2408.03314"
+        note: "Shows that allocating test-time compute per prompt difficulty, via verifier search or revisions, lets a smaller model beat one 14x larger at matched FLOPs on problems it can partly solve."
+      - title: "Large Language Monkeys: Scaling Inference Compute with Repeated Sampling"
+        arxiv: "2407.21787"
+        note: "Finds coverage grows log-linearly with the number of samples across four orders of magnitude, so repeated sampling of a cheaper model with a verifier can beat single tries of stronger ones."
+        code: ScalingIntelligence/large_language_monkeys
+      - title: "Inference Scaling Laws: An Empirical Analysis of Compute-Optimal Inference for Problem-Solving with Language Models"
+        arxiv: "2408.00724"
+        note: "Compares model size against inference strategies at fixed compute and finds smaller models with tree search (their REBASE) often give the best cost-accuracy trade-off."
+        code: thu-wyz/inference_scaling
+      - title: "s1: Simple test-time scaling"
+        arxiv: "2501.19393"
+        note: "Fine-tunes a 32B model on 1,000 curated reasoning traces and controls thinking length with budget forcing, showing test-time scaling needs very little training data."
+        code: simplescaling/s1
+      - title: "Can 1B LLM Surpass 405B LLM? Rethinking Compute-Optimal Test-Time Scaling"
+        arxiv: "2502.06703"
+        note: "Shows that with compute-optimal test-time scaling and a reward model, a 1B model beats a 405B model on MATH-500 and the best strategy depends on the policy and reward models."
+        code: RyanLiu112/compute-optimal-tts
+      - title: "rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking"
+        arxiv: "2501.04519"
+        note: "Uses Monte Carlo tree search with a small process reward model so 1.5B to 7B models self-improve at maths, lifting Qwen2.5-Math-7B from 58.8% to 90.0% on MATH."
+        code: microsoft/rStar
+      - title: "Inverse Scaling in Test-Time Compute"
+        arxiv: "2507.14417"
+        note: "Builds tasks where longer reasoning lowers accuracy and catalogues failure modes such as distraction and overfitting to framing, a caution against assuming more thinking always helps."
+        code: safety-research/inverse-scaling-ttc
+      - title: "Let's Verify Step by Step"
+        arxiv: "2305.20050"
+        note: "Shows process supervision (rewarding each reasoning step) trains better verifiers than outcome supervision; the source of PRM800K and the MATH-500 split."
+  - title: "Data Quality"
+    items:
+      - title: "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale"
+        arxiv: "2406.17557"
+        note: "Releases a 15T-token filtered Common Crawl dataset and the 1.3T-token FineWeb-Edu subset, with ablations showing which filters and deduplication steps raise small-model scores."
+        code: huggingface/datatrove
+      - title: "DataComp-LM: In search of the next generation of training sets for language models"
+        arxiv: "2406.11794"
+        note: "A controlled benchmark for data curation that finds model-based quality filtering matters most; its 7B on 2.6T tokens reaches 64% MMLU with 6.6x less compute than Llama 3 8B."
+        code: mlfoundations/dclm

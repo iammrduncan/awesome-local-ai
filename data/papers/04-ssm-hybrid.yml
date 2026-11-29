@@ -1,0 +1,129 @@
+id: ssm-hybrid
+title: "State-Space, Linear-Attention & Hybrid Models"
+description: >-
+  Sequence layers with a fixed-size recurrent state instead of a growing KV cache, and hybrids that
+  keep a few attention layers for recall. They matter locally because decode memory stops growing
+  with context.
+sections:
+  - title: "State-Space Models"
+    items:
+      - title: "Efficiently Modeling Long Sequences with Structured State Spaces"
+        arxiv: "2111.00396"
+        note: "Makes state-space models practical for long sequences with a structured parameterisation that runs as a convolution in training and a recurrence at inference; the basis of later SSM language models."
+        code: state-spaces/s4
+      - title: "Mamba: Linear-Time Sequence Modeling with Selective State Spaces"
+        arxiv: "2312.00752"
+        note: "Makes SSM parameters input-dependent with a hardware-aware scan, giving linear-time training and constant-memory decoding; Mamba-3B matches transformers twice its size."
+        code: state-spaces/mamba
+      - title: "Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality"
+        arxiv: "2405.21060"
+        note: "Shows selective SSMs and linear attention are two views of structured semiseparable matrices, yielding a 2x to 8x faster layer that uses tensor cores; the form most hybrids now use."
+        code: state-spaces/mamba
+      - title: "Mamba-3: Improved Sequence Modeling using State Space Principles"
+        arxiv: "2603.15569"
+        note: "Adds a more expressive discretisation, complex-valued state updates for state tracking and a multi-input multi-output form, matching Mamba-2 perplexity with half the state size."
+      - title: "Hyena Hierarchy: Towards Larger Convolutional Language Models"
+        arxiv: "2302.10866"
+        note: "Replaces attention with implicit long convolutions and gating, matching transformer quality at 2K tokens with 20% less training compute and running 100x faster than attention at 64K."
+        code: HazyResearch/safari
+  - title: "Linear Attention and Modern RNNs"
+    items:
+      - title: "Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention"
+        arxiv: "2006.16236"
+        note: "Writes kernelised attention as a recurrence so autoregressive decoding needs constant memory per token; the starting point for most linear-attention and RNN-style language models."
+        code: idiap/fast-transformers
+      - title: "Retentive Network: A Successor to Transformer for Large Language Models"
+        arxiv: "2307.08621"
+        note: "Proposes retention, a decayed linear attention with parallel, recurrent and chunkwise forms, giving constant per-token decoding cost and lower memory than a similar-size transformer."
+        code: microsoft/torchscale
+      - title: "RWKV: Reinventing RNNs for the Transformer Era"
+        arxiv: "2305.13048"
+        note: "An RNN that trains in parallel like a transformer and runs as a recurrence at inference, scaled to 14B; its constant-memory decoding made it an early fit for CPUs and small devices."
+        code: BlinkDL/RWKV-LM
+      - title: "Eagle and Finch: RWKV with Matrix-Valued States and Dynamic Recurrence"
+        arxiv: "2404.05892"
+        note: "RWKV-5 and RWKV-6 add matrix-valued states and data-dependent token shift and decay, improving quality while keeping constant-memory inference."
+        code: BlinkDL/RWKV-LM
+      - title: "RWKV-7 \"Goose\" with Expressive Dynamic State Evolution"
+        arxiv: "2503.14456"
+        note: "Generalises the delta rule with vector-valued gating and in-context learning rates, so the RNN can track state and recognise all regular languages; models up to 2.9B trained on 3.1T tokens."
+        code: BlinkDL/RWKV-LM
+      - title: "Gated Linear Attention Transformers with Hardware-Efficient Training"
+        arxiv: "2312.06635"
+        note: "Adds data-dependent gates to linear attention with a chunkwise, I/O-aware training algorithm that runs faster than FlashAttention-2 even at 1K tokens."
+        code: berlino/gated_linear_attention
+      - title: "Parallelizing Linear Transformers with the Delta Rule over Sequence Length"
+        arxiv: "2406.06484"
+        note: "Makes delta-rule linear transformers trainable at scale with a hardware-efficient chunkwise algorithm, showing better associative recall than Mamba and GLA at 1.3B parameters."
+        code: fla-org/flash-linear-attention
+      - title: "Gated Delta Networks: Improving Mamba2 with Delta Rule"
+        arxiv: "2412.06464"
+        note: "Combines Mamba-2-style gating for fast forgetting with the delta rule for targeted overwrites and beats both; Qwen3-Next and Kimi Linear build on this layer."
+        code: NVlabs/GatedDeltaNet
+      - title: "Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention"
+        arxiv: "2605.22791"
+        note: "Splits Gated DeltaNet's single gate into separate channel-wise erase and write controls, improving in-context retrieval from the fixed-size state used in hybrid models."
+        code: NVlabs/GatedDeltaNet-2
+      - title: "xLSTM: Extended Long Short-Term Memory"
+        arxiv: "2405.04517"
+        note: "Revives the LSTM with exponential gating and a parallelisable matrix memory, competing with transformers and SSMs on language modelling in the paper's comparisons."
+        code: NX-AI/xlstm
+      - title: "Titans: Learning to Memorize at Test Time"
+        arxiv: "2501.00663"
+        note: "Adds a neural long-term memory that keeps learning from surprising inputs at test time, with attention as short-term memory, and scales past 2M tokens on needle-style tests."
+  - title: "Hybrid Models"
+    description: "Mostly recurrent layers with a minority of attention layers."
+    items:
+      - title: "Griffin: Mixing Gated Linear Recurrences with Local Attention for Efficient Language Models"
+        arxiv: "2402.19427"
+        note: "Mixes gated linear recurrences with local attention and matches Llama 2 while training on over 6x fewer tokens, with lower latency at long lengths; RecurrentGemma is built on it."
+        code: google-deepmind/recurrentgemma
+      - title: "Jamba: A Hybrid Transformer-Mamba Language Model"
+        arxiv: "2403.19887"
+        note: "Interleaves Mamba and attention layers at about 7:1 with MoE, fitting a 52B-total model with 256K context on one 80 GB GPU thanks to the small KV cache."
+      - title: "Samba: Simple Hybrid State Space Models for Efficient Unlimited Context Language Modeling"
+        arxiv: "2406.07522"
+        note: "Layers Mamba with sliding-window attention so a 3.8B model trained at 4K extrapolates to 256K with perfect passkey recall and higher long-prompt throughput than GQA transformers."
+        code: microsoft/Samba
+      - title: "MiniMax-01: Scaling Foundation Models with Lightning Attention"
+        arxiv: "2501.08313"
+        note: "Scales lightning (linear) attention with one softmax layer in every eight to a 456B-total MoE that trains at 1M tokens and extrapolates to 4M at inference."
+        code: MiniMax-AI/MiniMax-01
+      - title: "Nemotron-H: A Family of Accurate and Efficient Hybrid Mamba-Transformer Models"
+        arxiv: "2504.03624"
+        note: "Replaces most attention layers with Mamba-2 in 8B and 56B models that match Qwen2.5 and Llama 3.1 peers while running up to 3x faster at inference."
+      - title: "Nemotron 3 Nano: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning"
+        arxiv: "2512.20848"
+        note: "A 30B-total, about 3B-active MoE hybrid of Mamba-2 and attention with up to 1M context, reporting up to 3.3x the throughput of Qwen3-30B-A3B and gpt-oss-20b."
+        code: NVIDIA-NeMo/Nemotron
+      - title: "Falcon-H1: A Family of Hybrid-Head Language Models Redefining Efficiency and Performance"
+        arxiv: "2507.22448"
+        note: "Runs attention and Mamba-2 heads in parallel within each layer across 0.5B to 34B models; the 1.5B-Deep is reported to rival 7B to 10B models."
+        code: tiiuae/Falcon-H1
+      - title: "Kimi Linear: An Expressive, Efficient Attention Architecture"
+        arxiv: "2510.26692"
+        note: "Interleaves Kimi Delta Attention, a finer-gated delta-rule layer, with full MLA at 3:1, cutting the KV cache up to 75% and raising 1M-context decode throughput up to 6x."
+        code: MoonshotAI/Kimi-Linear
+      - title: "LFM2 Technical Report"
+        arxiv: "2511.23404"
+        note: "Uses hardware-in-the-loop search to pick gated short convolutions plus a few GQA blocks, giving 350M to 8.3B on-device models up to 2x faster CPU prefill and decode than similar sizes."
+      - title: "On the Design of Qwen3.8-Next Architecture: Evaluation, Efficiency, and Training Stability"
+        arxiv: "2608.30320"
+        note: "Documents the ablations behind a Gated DeltaNet and attention hybrid MoE (125B, 6B active) with off-accelerator n-gram embeddings, weighing each change against training, prefill and decode cost."
+      - title: "The Mamba in the Llama: Distilling and Accelerating Hybrid Models"
+        arxiv: "2408.15237"
+        note: "Distils pretrained transformers into hybrids by reusing attention weights in linear-RNN layers, keeping a quarter of the attention layers with little quality loss."
+        code: jxiw/MambaInLlama
+  - title: "Analyses and Trade-offs"
+    items:
+      - title: "Repeat After Me: Transformers are Better than State Space Models at Copying"
+        arxiv: "2402.01032"
+        note: "Proves and shows that fixed-state models such as Mamba cannot copy long strings that a small transformer copies easily, a main reason pure SSMs are paired with some attention."
+        code: sjelassi/transformers_ssm_copy
+      - title: "Simple linear attention language models balance the recall-throughput tradeoff"
+        arxiv: "2402.18668"
+        note: "Maps the trade-off between recurrent state size and recall and shows linear plus sliding-window attention reaches 24x the generation throughput of FlashAttention-2 at 1.3B."
+        code: HazyResearch/based
+      - title: "Hybrid Architectures for Language Models: Systematic Analysis and Design Insights"
+        arxiv: "2510.04800"
+        note: "Compares sequential and parallel attention-Mamba hybrids on quality, long context, scaling and efficiency, and distils design recipes for each fusion strategy."

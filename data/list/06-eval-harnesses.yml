@@ -1,0 +1,217 @@
+id: eval-harnesses
+title: Evaluation & Benchmarking Harnesses
+description: >-
+  Tools that measure how good a model is, on standard benchmarks, agent tasks or your own app, and
+  how fast your server runs it. Most point at a local OpenAI-compatible endpoint.
+sections:
+  - title: Quality Evaluation
+    description: General benchmark runners for base, chat, long-context and multimodal models.
+    items:
+      - name: lm-evaluation-harness
+        repo: EleutherAI/lm-evaluation-harness
+        description: >-
+          EleutherAI's few-shot benchmark runner with hundreds of tasks; evaluates Hugging Face,
+          vLLM, SGLang, GGUF and OpenAI-compatible local servers.
+      - name: lighteval
+        repo: huggingface/lighteval
+        description: >-
+          Hugging Face's evaluation toolkit; runs its task library on Transformers, vLLM, SGLang,
+          TGI or any LiteLLM-compatible endpoint and saves per-sample results.
+      - name: Inspect
+        repo: UKGovernmentBEIS/inspect_ai
+        description: >-
+          UK AI Security Institute framework for agentic and tool-use evals in sandboxes; providers
+          include vLLM, SGLang, Ollama, llama-cpp-python and Transformers.
+      - name: OpenCompass
+        repo: open-compass/opencompass
+        description: >-
+          Evaluation platform with a large benchmark catalogue; runs models through Transformers,
+          vLLM or LMDeploy, or against OpenAI-compatible APIs.
+      - name: EvalScope
+        repo: modelscope/evalscope
+        description: >-
+          ModelScope's evaluation framework for benchmarks and LLM-as-judge scoring, with a stress
+          test mode that measures OpenAI-compatible serving performance.
+      - name: HELM
+        repo: stanford-crfm/helm
+        description: >-
+          Stanford's holistic evaluation framework with reproducible scenarios and metrics beyond
+          accuracy; runs local Hugging Face and vLLM models.
+      - name: lmms-eval
+        repo: EvolvingLMMs-Lab/lmms-eval
+        description: >-
+          Evaluation harness for multimodal models across image, video and audio benchmarks; runs
+          local models through Transformers, vLLM or SGLang.
+      - name: VLMEvalKit
+        repo: open-compass/VLMEvalKit
+        description: >-
+          OpenCompass toolkit that evaluates vision-language models on many image and video
+          benchmarks with one command, for local or API models.
+      - name: RULER
+        repo: NVIDIA/RULER
+        description: >-
+          Synthetic long-context benchmark that measures how much of a model's advertised context
+          window is usable; runs on vLLM or Hugging Face.
+      - name: Arena-Hard-Auto
+        repo: Arena-OSS/arena-hard-auto
+        description: >-
+          LLM-as-judge benchmark built from hard Chatbot Arena prompts; evaluates any model behind
+          an OpenAI-compatible API, such as vLLM.
+      - name: LiveBench
+        repo: LiveBench/LiveBench
+        description: >-
+          Benchmark with regularly refreshed questions and objective scoring to limit
+          contamination; runs local models through an OpenAI-compatible API base.
+      - name: MTEB
+        repo: embeddings-benchmark/mteb
+        description: Benchmark suite and library for embedding and reranking models across retrieval, clustering and classification tasks in many languages.
+
+  - title: Coding & Agent Benchmarks
+    description: Harnesses for code generation, tool calling, terminal and computer-use tasks.
+    items:
+      - name: EvalPlus
+        repo: evalplus/evalplus
+        description: >-
+          HumanEval+ and MBPP+ with many more tests per problem; runs models through vLLM,
+          Transformers or OpenAI-compatible servers.
+      - name: bigcode-evaluation-harness
+        repo: bigcode-project/bigcode-evaluation-harness
+        description: >-
+          BigCode's harness for code-generation benchmarks such as HumanEval, MBPP and MultiPL-E;
+          evaluates Hugging Face models, with Docker images for code execution.
+      - name: LiveCodeBench
+        repo: LiveCodeBench/LiveCodeBench
+        description: >-
+          Code benchmark built from newly published LeetCode, AtCoder and Codeforces problems to
+          limit contamination; evaluates local models through vLLM.
+      - name: SWE-bench
+        repo: SWE-bench/SWE-bench
+        description: >-
+          Docker-based harness that checks whether patches resolve real GitHub issues; scores
+          predictions from any model or agent, local or hosted.
+      - name: τ³-bench
+        repo: sierra-research/tau2-bench
+        description: >-
+          Successor to τ-bench and τ²-bench: tool-agent-user conversations with simulated customers
+          in airline, retail, telecom and banking domains; models plug in via LiteLLM.
+      - name: Berkeley Function Calling Leaderboard (BFCL)
+        repo: ShishirPatil/gorilla
+        url: https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard
+        description: >-
+          Evaluation code behind BFCL for single, parallel, multi-turn and agentic tool calls;
+          includes handlers for models served locally with vLLM or SGLang.
+      - name: Terminal-Bench
+        repo: harbor-framework/terminal-bench
+        description: >-
+          Continuously updated benchmark of hard command-line tasks run in containers; scores any
+          agent and model, local or hosted, through Harbor.
+      - name: Harbor
+        repo: harbor-framework/harbor
+        description: >-
+          Framework from the Terminal-Bench team for running agent benchmarks in parallel sandboxes;
+          evaluates Claude Code, OpenHands, Codex CLI and custom agents.
+      - name: OSWorld
+        repo: xlang-ai/OSWorld
+        description: >-
+          Benchmark of real desktop tasks in Ubuntu, Windows and macOS virtual machines for
+          evaluating computer-use agents and GUI models.
+
+  - title: Application & Prompt Testing
+    description: Test, trace and red-team the app you built on a local model.
+    items:
+      - name: promptfoo
+        repo: promptfoo/promptfoo
+        description: >-
+          CLI and library for prompt, RAG and agent test suites plus red-teaming; providers include
+          Ollama, llama.cpp, vLLM and LocalAI.
+      - name: DeepEval
+        repo: confident-ai/deepeval
+        description: >-
+          Pytest-style framework for LLM app tests with RAG, agent and hallucination metrics; judge
+          models can run locally through Ollama.
+      - name: Ragas
+        repo: vibrantlabsai/ragas
+        description: >-
+          Metrics and test-set generation for RAG and agent pipelines; judge and embedding models
+          can be local through LangChain or LiteLLM.
+      - name: Opik
+        repo: comet-ml/opik
+        description: >-
+          Self-hostable platform for tracing, evaluating and monitoring LLM apps, with LLM-as-judge
+          metrics and integrations for Ollama and LiteLLM.
+      - name: Phoenix
+        repo: Arize-ai/phoenix
+        description: >-
+          Self-hostable tracing and evaluation workbench built on OpenTelemetry; records
+          local-model calls and scores them with LLM or code evaluators.
+      - name: Langfuse
+        repo: langfuse/langfuse
+        description: >-
+          Self-hostable LLM engineering platform for traces, prompt management, datasets and
+          evaluations; instruments any model, including Ollama and vLLM.
+      - name: garak
+        repo: NVIDIA/garak
+        description: >-
+          NVIDIA's LLM vulnerability scanner that probes for jailbreaks, prompt injection, data
+          leakage and toxicity; targets Ollama, Hugging Face or REST endpoints.
+
+  - title: Inference Performance Benchmarking
+    description: Throughput, latency and tokens-per-second measurement for your own server and hardware.
+    items:
+      - name: GuideLLM
+        repo: vllm-project/guidellm
+        description: >-
+          Load-testing tool for OpenAI-compatible servers that sweeps request rates and reports
+          throughput, time to first token and inter-token latency.
+      - name: vllm bench
+        url: https://docs.vllm.ai/en/latest/benchmarking/cli/
+        description: >-
+          vLLM's built-in serve, throughput and latency benchmark commands; the serve mode measures
+          any OpenAI-compatible server, not only vLLM.
+      - name: SGLang bench_serving
+        url: https://docs.sglang.io/docs/developer_guide/bench_serving
+        description: >-
+          SGLang's serving benchmark script; measures throughput and latency of SGLang, vLLM,
+          TensorRT-LLM or other OpenAI-compatible backends.
+      - name: llama-bench
+        url: https://github.com/ggml-org/llama.cpp/tree/master/tools/llama-bench
+        description: >-
+          llama.cpp's benchmark tool; reports prompt-processing and generation tokens per second for
+          GGUF models across thread, batch and offload settings.
+      - name: llama-benchy
+        repo: eugr/llama-benchy
+        description: >-
+          llama-bench-style prompt and generation speed tests for any OpenAI-compatible server,
+          including vLLM and SGLang, at increasing context depths.
+      - name: Inference Benchmarker
+        repo: huggingface/inference-benchmarker
+        description: >-
+          Hugging Face's load tester for OpenAI-compatible text-generation servers such as TGI and
+          vLLM; runs throughput and latency sweeps with a terminal UI.
+      - name: AIPerf
+        repo: ai-dynamo/aiperf
+        description: >-
+          NVIDIA's benchmarking CLI for generative AI serving, replacing GenAI-Perf; measures
+          latency and throughput of any OpenAI-compatible endpoint.
+      - name: LocalScore
+        repo: cjpais/LocalScore
+        url: https://www.localscore.ai
+        description: >-
+          Mozilla Builders benchmark that measures prompt and generation speed on your machine and
+          publishes results to a public database of local hardware.
+      - name: ollama-benchmark
+        repo: aidatatools/ollama-benchmark
+        description: >-
+          Python CLI that measures Ollama tokens per second across a set of models and records your
+          system's CPU, GPU and memory details.
+      - name: MLPerf Inference
+        repo: mlcommons/inference
+        description: >-
+          MLCommons reference implementations and rules for the MLPerf Inference datacenter and edge
+          benchmarks, including LLM workloads.
+      - name: MLPerf Client
+        repo: mlcommons/mlperf_client
+        url: https://mlcommons.org/benchmarks/client/
+        description: >-
+          MLCommons benchmark for LLM inference on Windows and macOS PCs, with ONNX Runtime, Windows
+          ML, OpenVINO and llama.cpp execution paths.

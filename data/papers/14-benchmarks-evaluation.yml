@@ -1,0 +1,288 @@
+id: benchmarks-evaluation
+title: Benchmarks & Evaluation
+description: >-
+  The benchmarks behind the numbers on model cards and leaderboards, and the papers on how to
+  measure model quality without fooling yourself, including after quantization.
+sections:
+  - title: Knowledge & Reasoning
+    items:
+      - title: "Measuring Massive Multitask Language Understanding"
+        arxiv: "2009.03300"
+        code: hendrycks/test
+        note: >-
+          Introduces MMLU, 57-subject multiple-choice questions that became the default knowledge
+          score on model cards; now saturated and partly contaminated, but still quoted in most quantization reports.
+      - title: "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark"
+        arxiv: "2406.01574"
+        code: TIGER-AI-Lab/MMLU-Pro
+        note: >-
+          Rebuilds MMLU with ten answer options and more reasoning-heavy questions, which widens the
+          gap between models and makes scores less sensitive to prompt wording.
+      - title: "Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge"
+        arxiv: "1803.05457"
+        note: >-
+          The ARC grade-school science question set; its Challenge split is still a standard
+          few-shot reasoning score for base and small models.
+      - title: "HellaSwag: Can a Machine Really Finish Your Sentence?"
+        arxiv: "1905.07830"
+        note: >-
+          Adversarially filtered commonsense sentence completion; cheap to run and supported by
+          llama.cpp's perplexity tool, so it is a common quick check on quantized GGUF models.
+      - title: "Challenging BIG-Bench Tasks and Whether Chain-of-Thought Can Solve Them"
+        arxiv: "2210.09261"
+        code: suzgunmirac/BIG-Bench-Hard
+        note: >-
+          Selects 23 hard BIG-Bench tasks (BBH) and shows chain-of-thought prompting is what lets
+          models pass them; still a standard reasoning score for base models.
+      - title: "GPQA: A Graduate-Level Google-Proof Q&A Benchmark"
+        arxiv: "2311.12022"
+        code: idavidrein/gpqa
+        note: >-
+          Expert-written biology, physics and chemistry questions that non-experts cannot answer with
+          web search; the Diamond subset is a headline score for reasoning models.
+      - title: "TruthfulQA: Measuring How Models Mimic Human Falsehoods"
+        arxiv: "2109.07958"
+        code: sylinrl/TruthfulQA
+        note: >-
+          Questions built around common misconceptions, showing that larger models can repeat
+          popular falsehoods more fluently; a long-running entry on open-model leaderboards.
+      - title: "Measuring short-form factuality in large language models"
+        arxiv: "2411.04368"
+        code: openai/simple-evals
+        note: >-
+          SimpleQA: short fact-seeking questions with single answers that measure hallucination and
+          calibration; small local models score low here, which shows what they cannot know without retrieval.
+      - title: "Humanity's Last Exam"
+        arxiv: "2501.14249"
+        code: centerforaisafety/hle
+        note: >-
+          Expert-written closed-ended questions across many subjects, built to stay unsolved after
+          MMLU and GPQA saturated; a common frontier reference point that open models are compared against.
+      - title: "On the Measure of Intelligence"
+        arxiv: "1911.01547"
+        code: fchollet/ARC-AGI
+        note: >-
+          Argues intelligence should be measured as skill-acquisition efficiency rather than task
+          skill, and introduces the ARC grid-puzzle benchmark that tests generalization to unseen tasks.
+      - title: "ARC-AGI-2: A New Challenge for Frontier AI Reasoning Systems"
+        arxiv: "2505.11831"
+        code: arcprize/ARC-AGI-2
+        note: >-
+          A harder, human-calibrated ARC task set that pure scaling and memorization do not solve;
+          its competition track caps compute, which keeps efficient approaches in play.
+  - title: Math
+    items:
+      - title: "Training Verifiers to Solve Math Word Problems"
+        arxiv: "2110.14168"
+        code: openai/grade-school-math
+        note: >-
+          Introduces GSM8K, grade-school math word problems that became the standard multi-step
+          arithmetic score, and an early case for verifiers that rank sampled solutions.
+      - title: "Measuring Mathematical Problem Solving With the MATH Dataset"
+        arxiv: "2103.03874"
+        code: hendrycks/math
+        note: >-
+          Competition mathematics problems with worked solutions; its MATH-500 subset is a standard
+          score for small reasoning and distilled models.
+      - title: "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models"
+        arxiv: "2410.05229"
+        code: apple-aiml-research/ml-gsm-symbolic
+        note: >-
+          Generates GSM8K variants with changed names, numbers and irrelevant clauses, and shows
+          accuracy drops and varies widely, a warning against trusting a single static math score.
+      - title: "MathArena: Evaluating LLMs on Uncontaminated Math Competitions"
+        arxiv: "2505.23281"
+        code: eth-sri/matharena
+        note: >-
+          Scores models on competitions such as AIME and HMMT right after they happen, so results
+          cannot come from training data; also grades proof-writing.
+  - title: Code & Agents
+    items:
+      - title: "Evaluating Large Language Models Trained on Code"
+        arxiv: "2107.03374"
+        code: openai/human-eval
+        note: >-
+          The Codex paper, which introduced HumanEval and the pass@k metric used to score code
+          generation by running unit tests on sampled completions.
+      - title: "Program Synthesis with Large Language Models"
+        arxiv: "2108.07732"
+        note: >-
+          Introduces MBPP, about a thousand short Python tasks with tests, which alongside HumanEval
+          became the standard quick code-generation check.
+      - title: "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation"
+        arxiv: "2305.01210"
+        code: evalplus/evalplus
+        note: >-
+          EvalPlus adds many more tests to HumanEval and MBPP (HumanEval+, MBPP+) and shows that
+          the original tests passed a large share of wrong programs.
+      - title: "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code"
+        arxiv: "2403.07974"
+        code: LiveCodeBench/LiveCodeBench
+        note: >-
+          Collects new contest problems over time and filters by release date, so you can score a
+          model only on problems published after its training cutoff.
+      - title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?"
+        arxiv: "2310.06770"
+        code: SWE-bench/SWE-bench
+        note: >-
+          Real GitHub issues from Python repositories, graded by the project's own tests; with its
+          Verified subset, the standard measure of coding agents, including ones driven by local models.
+      - title: "SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?"
+        arxiv: "2509.16941"
+        code: scaleapi/SWE-bench_Pro-os
+        note: >-
+          Multi-file tasks from 41 actively maintained repositories, with held-out and proprietary
+          splits to limit contamination, built because SWE-bench Verified is near saturation.
+      - title: "SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents"
+        arxiv: "2505.20411"
+        note: >-
+          Mines fresh executable GitHub tasks automatically and keeps a leaderboard of tasks newer than
+          each model, showing some SWE-bench Verified scores are inflated by contamination.
+      - title: "$τ$-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains"
+        arxiv: "2406.12045"
+        code: sierra-research/tau-bench
+        note: >-
+          Agents use tools and follow domain policies while talking with a simulated user; its pass^k
+          metric measures how reliably the same task succeeds across repeated runs.
+      - title: "$τ^2$-Bench: Evaluating Conversational Agents in a Dual-Control Environment"
+        arxiv: "2506.07982"
+        code: sierra-research/tau2-bench
+        note: >-
+          Extends tau-bench so the user can also act on the shared environment, testing whether an
+          agent can guide a person through troubleshooting; a common tool-calling score on open-model cards.
+      - title: "Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces"
+        arxiv: "2601.11868"
+        code: harbor-framework/terminal-bench-2
+        note: >-
+          Hard containerized shell tasks checked by tests on the final state; a standard score for
+          CLI coding agents, and the harness can drive any model behind an API.
+      - title: "GAIA: a benchmark for General AI Assistants"
+        arxiv: "2311.12983"
+        note: >-
+          Questions that are easy for people but need browsing, file handling and tool use from an
+          assistant; a common target for open agent frameworks.
+  - title: Instruction Following & Chat
+    items:
+      - title: "Instruction-Following Evaluation for Large Language Models"
+        arxiv: "2311.07911"
+        note: >-
+          IFEval: prompts with machine-checkable constraints such as word counts or required formats,
+          scored without a judge model, so it is cheap and reproducible to run locally.
+      - title: "Generalizing Verifiable Instruction Following"
+        arxiv: "2507.02833"
+        code: allenai/IFBench
+        note: >-
+          IFBench: 58 new verifiable constraints showing that models overfit the IFEval constraint
+          set, plus training recipes for constraint following that generalizes.
+      - title: "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena"
+        arxiv: "2306.05685"
+        code: lm-sys/FastChat
+        note: >-
+          Introduces MT-Bench and measures how well a strong model's judgments match human preferences,
+          documenting position, verbosity and self-preference biases in LLM judges.
+      - title: "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference"
+        arxiv: "2403.04132"
+        code: lm-sys/FastChat
+        note: >-
+          Describes the crowdsourced pairwise-vote leaderboard and its Bradley-Terry ranking
+          statistics, the best-known human-preference ranking for open and closed models.
+      - title: "From Crowdsourced Data to High-Quality Benchmarks: Arena-Hard and BenchBuilder Pipeline"
+        arxiv: "2406.11939"
+        code: Arena-OSS/arena-hard-auto
+        note: >-
+          Turns Arena prompts into Arena-Hard, a 500-prompt judge-scored benchmark that tracks Arena
+          rankings closely and can be run against your own endpoint.
+      - title: "Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators"
+        arxiv: "2404.04475"
+        code: tatsu-lab/alpaca_eval
+        note: >-
+          Uses a regression adjustment to remove the judge's preference for longer answers, which
+          makes AlpacaEval harder to game with verbosity and closer to Arena rankings.
+      - title: "The Leaderboard Illusion"
+        arxiv: "2504.20879"
+        note: >-
+          Shows how private variant testing, selective score disclosure and unequal data access
+          distort Chatbot Arena rankings, a reason to read arena positions with care.
+  - title: Evaluation Methodology
+    items:
+      - title: "Holistic Evaluation of Language Models"
+        arxiv: "2211.09110"
+        code: stanford-crfm/helm
+        note: >-
+          HELM scores many models on many scenarios and metrics beyond accuracy, such as calibration,
+          robustness and efficiency, under one standardized setup.
+      - title: "Lessons from the Trenches on Reproducible Evaluation of Language Models"
+        arxiv: "2405.14782"
+        code: EleutherAI/lm-evaluation-harness
+        note: >-
+          From the lm-evaluation-harness maintainers: how prompt format, answer extraction and
+          implementation details change scores, and how the harness makes runs comparable.
+      - title: "LiveBench: A Challenging, Contamination-Limited LLM Benchmark"
+        arxiv: "2406.19314"
+        code: LiveBench/LiveBench
+        note: >-
+          Releases new questions regularly and scores them against objective ground truth instead of
+          an LLM judge, limiting both contamination and judge bias.
+      - title: "Rethinking Benchmark and Contamination for Language Models with Rephrased Samples"
+        arxiv: "2311.04850"
+        code: lm-sys/llm-decontaminator
+        note: >-
+          Shows that paraphrased or translated test items slip past n-gram decontamination and let
+          a 13B model reach GPT-4-level benchmark scores; proposes an LLM-based detector.
+      - title: "Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations"
+        arxiv: "2411.00640"
+        note: >-
+          Practical statistics for evals: standard errors, clustered questions, paired comparisons
+          and sample-size planning, useful when deciding whether a quant or fine-tune really changed anything.
+      - title: "Signal and Noise: A Framework for Reducing Uncertainty in Language Model Evaluation"
+        arxiv: "2508.13144"
+        code: allenai/signal-and-noise
+        note: >-
+          Defines a benchmark's signal-to-noise ratio and shows that high-ratio benchmarks give more
+          reliable small-scale decisions; offers ways to cut noise such as checkpoint averaging.
+      - title: "tinyBenchmarks: evaluating LLMs with fewer examples"
+        arxiv: "2402.14992"
+        code: felipemaiapolo/tinyBenchmarks
+        note: >-
+          Estimates full-benchmark scores from about 100 curated items per benchmark, which makes
+          repeated evaluation of local quants and fine-tunes affordable on one GPU.
+      - title: "Establishing Best Practices for Building Rigorous Agentic Benchmarks"
+        arxiv: "2507.02825"
+        code: uiuc-kang-lab/agentic-benchmarks
+        note: >-
+          Finds task-setup and grading flaws in popular agent benchmarks that can misstate performance
+          by up to 100% in relative terms, and proposes a checklist for building them.
+      - title: "Measuring what Matters: Construct Validity in Large Language Model Benchmarks"
+        arxiv: "2511.04703"
+        note: >-
+          Reviews 445 LLM benchmarks and finds common weaknesses in how they define, sample and score
+          the abilities they claim to measure; ends with eight recommendations.
+  - title: Evaluating Quantized Models
+    description: Studies framed around how to measure quality loss from compression; quantization methods are in the Quantization section.
+    items:
+      - title: '"Give Me BF16 or Give Me Death"? Accuracy-Performance Trade-Offs in LLM Quantization'
+        arxiv: "2411.02355"
+        note: >-
+          Over 500,000 evaluations of the Llama 3.1 family find FP8 effectively lossless, tuned INT8
+          within a few points, and INT4 weight-only close to 8-bit, with vLLM speed numbers.
+      - title: "Accuracy is Not All You Need"
+        arxiv: "2407.09141"
+        note: >-
+          Shows compressed models with near-identical benchmark accuracy still flip many individual
+          answers, and argues for KL divergence and flip rate when judging a quant.
+      - title: "Quantization Hurts Reasoning? An Empirical Study on Quantized Reasoning Models"
+        arxiv: "2504.04823"
+        code: ruikangliu/Quantized-Reasoning-Models
+        note: >-
+          Tests weight, activation and KV-cache quantization on distilled reasoning models; mild
+          settings are near-lossless, but low bit widths hurt more on harder math and code tasks.
+      - title: "Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct"
+        arxiv: "2601.14277"
+        note: "Measures llama.cpp's 3- to 8-bit K-quants and legacy formats on one model for benchmark scores, perplexity, size and CPU prefill and decode speed."
+      - title: "Evaluating Quantized Large Language Models"
+        arxiv: "2402.18158"
+        note: "Evaluates weight, activation and KV-cache quantization across 11 model families and many task types, showing which tasks degrade first as bits drop."
+        code: thu-nics/qllm-eval
+      - title: "Exploring the Trade-Offs: Quantization Methods, Task Difficulty, and Model Size in Large Language Models From Edge to Giant"
+        arxiv: "2409.11055"
+        note: "Across 1B to 405B models, quantized models usually beat smaller FP16 ones, FP8 is the most robust choice, and small models lose most at 4-bit."

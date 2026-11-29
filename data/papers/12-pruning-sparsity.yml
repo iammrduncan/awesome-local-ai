@@ -1,0 +1,96 @@
+id: pruning-sparsity
+title: Pruning, Sparsity & Early Exit
+description: >-
+  Removing weights, layers, experts or whole sub-networks, exploiting activation sparsity at inference time, and letting tokens skip or exit layers early.
+items:
+  - title: "SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Shot"
+    arxiv: "2301.00774"
+    note: "Prunes GPT-scale models to 50-60% unstructured sparsity in one shot, without retraining, using an approximate second-order weight reconstruction."
+    code: IST-DASLab/sparsegpt
+  - title: "A Simple and Effective Pruning Approach for Large Language Models"
+    arxiv: "2306.11695"
+    note: "Prunes weights by magnitude times input activation norm, matching SparseGPT without any weight update and needing only a forward pass for calibration."
+    code: locuslab/wanda
+  - title: "LLM-Pruner: On the Structural Pruning of Large Language Models"
+    arxiv: "2305.11627"
+    note: "Removes coupled groups of structures such as heads and channels using gradient-based importance, then recovers quality with brief LoRA tuning."
+    code: horseee/LLM-Pruner
+  - title: "Sheared LLaMA: Accelerating Language Model Pre-training via Structured Pruning"
+    arxiv: "2310.06694"
+    note: "Prunes Llama 2 7B to 1.3B and 2.7B shapes with targeted structured pruning and continued pretraining, producing small models for a fraction of the cost of training from scratch."
+    code: princeton-nlp/LLM-Shearing
+  - title: "Deja Vu: Contextual Sparsity for Efficient LLMs at Inference Time"
+    arxiv: "2310.17157"
+    note: "Shows that each input activates a small, predictable subset of attention heads and MLP neurons and uses cheap predictors to skip the rest at inference time."
+    code: FMInference/DejaVu
+  - title: "ShortGPT: Layers in Large Language Models are More Redundant Than You Expect"
+    arxiv: "2403.03853"
+    note: "Scores layers by how little they change the hidden state and deletes the most redundant ones, finding that many layers can be removed with modest loss."
+  - title: "The Unreasonable Ineffectiveness of the Deeper Layers"
+    arxiv: "2403.17887"
+    note: "Finds that up to about half of the deeper layers of open models can be removed with little loss on knowledge benchmarks after a small QLoRA repair."
+  - title: "Compact Language Models via Pruning and Knowledge Distillation"
+    arxiv: "2407.14679"
+    note: "Prunes depth, width, attention heads and embedding channels of a 15B model and retrains with distillation to produce 8B and 4B models using up to 40x fewer training tokens than training from scratch."
+    code: NVlabs/Minitron
+  - title: "LLM Pruning and Distillation in Practice: The Minitron Approach"
+    arxiv: "2408.11796"
+    note: "Applies the prune-and-distill recipe to Llama 3.1 8B and Mistral NeMo 12B, adding a teacher-correction step for when the original training data is unavailable."
+  - title: "Training-Free Activation Sparsity in Large Language Models"
+    arxiv: "2408.14690"
+    note: "Applies magnitude-based activation sparsity to hidden states in every layer without training, reaching 40-50% sparsity and faster single-batch decoding."
+    code: FasterDecoding/TEAL
+  - title: "CATS: Contextually-Aware Thresholding for Sparsity in Large Language Models"
+    arxiv: "2404.08763"
+    note: "Thresholds MLP activations based on their distribution to create contextual sparsity in SwiGLU models, with a custom kernel that turns it into wall-clock speedups."
+    code: ScalingIntelligence/CATS
+  - title: "ReLU Strikes Back: Exploiting Activation Sparsity in Large Language Models"
+    arxiv: "2310.04564"
+    note: "Argues that ReLU activations cost little accuracy and make LLM activations highly sparse, which can be used to cut computation and weight transfer at inference."
+  - title: "Confident Adaptive Language Modeling"
+    arxiv: "2207.07061"
+    note: "Lets each token exit the decoder early once a confidence measure passes a calibrated threshold, speeding up generation while bounding quality loss."
+  - title: "SliceGPT: Compress Large Language Models by Deleting Rows and Columns"
+    arxiv: "2401.15024"
+    note: "Uses orthogonal transformations to delete whole rows and columns of weight matrices, shrinking the embedding dimension by up to 25% while keeping dense computation."
+    code: microsoft/TransformerCompression
+  - title: "Turbo Sparse: Achieving LLM SOTA Performance with Minimal Activated Parameters"
+    arxiv: "2406.05955"
+    note: "Proposes the dReLU activation and continued training to raise activation sparsity in Mistral and Mixtral models, which PowerInfer-2 uses for fast phone inference."
+  - title: "Q-Sparse: All Large Language Models can be Fully Sparsely-Activated"
+    arxiv: "2407.10969"
+    note: "Trains LLMs with top-K activation sparsification throughout, reporting scaling laws for sparsely activated models and compatibility with 1-bit BitNet models."
+  - title: "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models"
+    arxiv: "2404.02258"
+    note: "Routes only a fraction of tokens through each block and lets the rest skip it, keeping a static compute graph while cutting FLOPs per forward pass."
+  - title: "MaskLLM: Learnable Semi-Structured Sparsity for Large Language Models"
+    arxiv: "2409.17481"
+    note: "Learns 2:4 semi-structured sparsity masks end to end with Gumbel-softmax sampling, giving better accuracy than one-shot methods in a pattern GPUs can accelerate."
+    code: NVlabs/MaskLLM
+  - title: "Accelerating Sparse Deep Neural Networks"
+    arxiv: "2104.08378"
+    note: "Describes the 2:4 fine-grained structured sparsity supported by NVIDIA Ampere and later tensor cores and a recipe to train or fine-tune networks into it."
+  - title: "Puzzle: Distillation-Based NAS for Inference-Optimized LLMs"
+    arxiv: "2411.19146"
+    note: "Uses blockwise local distillation and architecture search to turn Llama 3.1 70B into a 51B model tuned for a single H100's throughput and memory."
+  - title: "REAP the Experts: Why Pruning Prevails for One-Shot MoE compression"
+    arxiv: "2510.13999"
+    note: "Shows that pruning whole experts with a router-weighted activation score preserves generative quality better than merging them, cutting MoE memory for deployment."
+    code: CerebrasResearch/reap
+  - title: "R-Sparse: Rank-Aware Activation Sparsity for Efficient LLM Inference"
+    arxiv: "2504.19449"
+    note: "Combines input-channel activation sparsity with low-rank components to reach about 50% model-level sparsity without training, speeding up decoding."
+    code: VITA-Group/R-Sparse
+  - title: "MatFormer: Nested Transformer for Elastic Inference"
+    arxiv: "2310.07707"
+    note: "Trains a nested Transformer whose FFN blocks contain smaller sub-models, so models of several sizes can be extracted from one set of weights; Gemma 3n's elastic sizes use it."
+  - title: "Nemotron Elastic: Towards Efficient Many-in-One Reasoning LLMs"
+    arxiv: "2511.16664"
+    note: "Trains a 12B reasoning model with nested 9B and 6B sub-models that can be extracted without extra training, so a whole model family costs one training run and one deployment footprint."
+  - title: "Not All Experts are Equal: Efficient Expert Pruning and Skipping for Mixture-of-Experts Large Language Models"
+    arxiv: "2402.14800"
+    note: "Prunes and dynamically skips experts in MoE models such as Mixtral after training, reducing memory and speeding up inference."
+    code: Lucky-Lance/Expert_Sparsity
+  - title: "Depth-Adaptive Transformer"
+    arxiv: "1910.10073"
+    note: "Trains a transformer to emit predictions at several depths and learns how many layers each token needs, an early-exit design that predates LayerSkip."

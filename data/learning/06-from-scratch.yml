@@ -1,0 +1,68 @@
+id: from-scratch
+title: From-Scratch Code
+description: >-
+  Small, readable implementations written to be studied: training loops, tokenizers, inference
+  engines and serving systems.
+items:
+  - name: nanoGPT
+    repo: karpathy/nanoGPT
+    kind: repo
+    author: Andrej Karpathy
+    description: Short PyTorch code for training and fine-tuning GPT-2 sized models, long the standard starting point for training experiments.
+    note: Deprecated by its author in favor of nanochat; still the simplest GPT-2 training reference.
+  - name: llm.c
+    repo: karpathy/llm.c
+    kind: repo
+    author: Andrej Karpathy
+    description: GPT-2 training in plain C and CUDA without PyTorch, showing every kernel a training step needs.
+    note: Little activity since mid-2025; still the reference for training a GPT in plain C and CUDA.
+  - name: llama2.c
+    repo: karpathy/llama2.c
+    kind: repo
+    author: Andrej Karpathy
+    description: Llama 2 inference in one C file, small enough to read in an evening and run on a CPU.
+    note: Unmaintained since 2024; kept as the reference minimal inference implementation.
+  - name: minbpe
+    repo: karpathy/minbpe
+    kind: repo
+    author: Andrej Karpathy
+    description: Minimal byte-level BPE tokenizer code matching the GPT-4 tokenizer, written alongside a lecture on tokenization.
+    note: Finished teaching code; the repository changes rarely.
+  - name: The Annotated Transformer
+    repo: harvardnlp/annotated-transformer
+    url: https://nlp.seas.harvard.edu/annotated-transformer/
+    kind: blog
+    author: Harvard NLP
+    description: The original transformer paper reimplemented line by line in PyTorch, with the paper text interleaved with code.
+    note: Not updated since 2024; still the classic annotated implementation.
+  - name: GPT in 60 Lines of NumPy
+    url: https://jaykmody.com/blog/gpt-from-scratch/
+    kind: blog
+    author: Jay Mody
+    description: Implements GPT-2 inference in about 60 lines of NumPy and loads the released OpenAI weights to generate text.
+  - name: Nano-vLLM
+    repo: GeeeekExplorer/nano-vllm
+    kind: repo
+    author: Xingkai Yu
+    description: vLLM-style inference engine in about 1,200 lines of Python with prefix caching, tensor parallelism and CUDA graphs.
+  - name: Mini-SGLang
+    repo: sgl-project/mini-sglang
+    kind: repo
+    author: SGLang team
+    description: About 5,000 lines of Python reimplementing the SGLang serving engine, with radix cache, chunked prefill, overlap scheduling and tensor parallelism.
+  - name: tiny-llm
+    repo: skyzh/tiny-llm
+    url: https://skyzh.github.io/tiny-llm/
+    kind: course
+    author: Alex Chi Z
+    description: Four-week course building a small vLLM-style serving system for Qwen3 on Apple Silicon with MLX, implementing kernels in Python, C++ or Metal.
+  - name: picotron
+    repo: huggingface/picotron
+    kind: repo
+    author: Hugging Face
+    description: Minimal training framework written to teach 4D parallelism (data, tensor, pipeline and context parallel), each in a few hundred lines.
+  - name: RAG Techniques
+    repo: NirDiamant/RAG_Techniques
+    kind: repo
+    author: Nir Diamant
+    description: Notebooks that implement and explain more than thirty RAG techniques, from chunking and reranking to graph and agentic retrieval.

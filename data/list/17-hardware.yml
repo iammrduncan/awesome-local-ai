@@ -1,0 +1,122 @@
+id: hardware
+title: Hardware, Monitoring & Sizing
+description: >-
+  Choosing hardware, estimating whether a model fits, comparing measured speeds, and watching GPUs
+  while they work.
+sections:
+  - title: Buying Guides & Sizing Calculators
+    items:
+      - name: Which GPU for Deep Learning
+        url: https://timdettmers.com/2023/01/30/which-gpu-for-deep-learning/
+        description: Tim Dettmers' guide to GPU choice, explaining why memory bandwidth, VRAM and tensor cores matter and how to value used cards.
+        note: Last updated in 2023; the reasoning still holds, the price tables do not.
+      - name: llmfit
+        repo: AlexsJones/llmfit
+        description: Terminal and web tool that detects CPU, RAM and GPUs, then ranks which models and quants will fit and how fast they should run.
+        hardware: [nvidia, amd, intel, apple, cpu]
+      - name: Model Memory Calculator
+        url: https://huggingface.co/spaces/hf-accelerate/model-memory-usage
+        hf: spaces/hf-accelerate/model-memory-usage
+        description: Hugging Face Accelerate Space that reads a Hub model and reports memory needed for inference and training at each precision.
+      - name: Accurate GGUF VRAM Calculator
+        url: https://huggingface.co/spaces/oobabooga/accurate-gguf-vram-calculator
+        hf: spaces/oobabooga/accurate-gguf-vram-calculator
+        description: Estimates memory for a specific GGUF file from its metadata, context length and offloaded layers; made by the text-generation-webui author.
+      - name: LLM Memory Calculator
+        url: https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/
+        description: Sebastian Raschka's calculator that splits memory into weights and KV cache per architecture, context length and batch size.
+      - name: TechPowerUp GPU Database
+        url: https://www.techpowerup.com/gpu-specs/
+        description: Specification lookup for consumer and datacenter GPUs, including memory size, bus width and bandwidth that bound decode speed.
+  - title: Benchmark Tables
+    description: Crowd-sourced llama-bench results; compare rows only when the model, quant and build match.
+    items:
+      - name: llama.cpp on Apple Silicon
+        url: https://github.com/ggml-org/llama.cpp/discussions/4167
+        description: Long-running thread of prompt and generation speeds for every M-series chip, the standard reference for Mac buyers.
+        hardware: [apple]
+      - name: llama.cpp on NVIDIA CUDA
+        url: https://github.com/ggml-org/llama.cpp/discussions/15013
+        description: Scoreboard of llama-bench results across NVIDIA cards from Pascal-era Tesla P40s to current RTX and datacenter GPUs.
+        hardware: [nvidia]
+      - name: llama.cpp with Vulkan
+        url: https://github.com/ggml-org/llama.cpp/discussions/10879
+        description: Vulkan backend results for AMD, Intel, NVIDIA and integrated GPUs, useful for cards without CUDA or ROCm support.
+        hardware: [vulkan, amd, intel]
+      - name: llama.cpp on AMD ROCm
+        url: https://github.com/ggml-org/llama.cpp/discussions/15021
+        description: HIP backend results for Radeon and Instinct cards, including older gfx906 boards such as the MI50 and Radeon VII.
+        hardware: [amd]
+      - name: llama.cpp on DGX Spark
+        url: https://github.com/ggml-org/llama.cpp/discussions/16578
+        description: Measured prompt and generation speeds on NVIDIA's GB10 DGX Spark for dense and MoE models at several context depths.
+        hardware: [nvidia]
+      - name: GPU Benchmarks on LLM Inference
+        repo: XiongjieDai/GPU-Benchmarks-on-LLM-Inference
+        description: Side-by-side llama.cpp tokens-per-second tables for consumer and datacenter NVIDIA GPUs and Apple Silicon Macs, including multi-GPU setups.
+        note: Not updated since 2024; still a common reference for older cards.
+        hardware: [nvidia, apple]
+  - title: GPU Monitoring
+    items:
+      - name: nvtop
+        repo: Syllo/nvtop
+        description: htop-style terminal monitor for GPU load, memory and processes on NVIDIA, AMD, Intel, Apple, Qualcomm and Huawei hardware.
+        hardware: [nvidia, amd, intel, apple]
+      - name: nvitop
+        repo: XuehaiPan/nvitop
+        description: Interactive NVIDIA process viewer with per-process GPU memory, tree view and a Python API for logging metrics.
+        hardware: [nvidia]
+      - name: btop
+        repo: aristocratos/btop
+        description: Terminal resource monitor for CPU, memory, disks and network that also graphs NVIDIA, AMD and Intel GPU usage.
+        hardware: [nvidia, amd, intel]
+      - name: gpustat
+        repo: wookayin/gpustat
+        description: One-line-per-GPU NVIDIA status summary with users and processes, handy in watch loops and scripts.
+        hardware: [nvidia]
+      - name: amdgpu_top
+        repo: Umio-Yasuno/amdgpu_top
+        description: AMD GPU monitor showing usage, VRAM, power, clocks and per-process stats, with TUI, GUI and JSON output.
+        hardware: [amd]
+      - name: AMD SMI
+        url: https://rocm.docs.amd.com/projects/amdsmi/en/latest/
+        description: AMD's official CLI and library for monitoring and configuring Instinct and Radeon GPUs, replacing rocm-smi.
+        hardware: [amd]
+      - name: macmon
+        repo: vladkens/macmon
+        description: Sudoless Apple Silicon monitor for CPU, GPU and ANE power, frequency and memory, with TUI, JSON and Prometheus output.
+        hardware: [apple]
+      - name: mactop
+        repo: metaspartan/mactop
+        description: Terminal monitor for Apple Silicon showing CPU and GPU usage, power draw, memory and thermals.
+        hardware: [apple]
+      - name: all-smi
+        repo: lablup/all-smi
+        description: One CLI for NVIDIA, AMD, Intel, Apple Silicon and other accelerators, with cluster views of remote nodes over HTTP or SSH.
+        hardware: [nvidia, amd, intel, apple]
+      - name: NVIDIA GPU Exporter
+        repo: utkuozdemir/nvidia_gpu_exporter
+        description: Prometheus exporter that reads nvidia-smi or NVML, a light option for consumer GPUs in a Grafana homelab.
+        hardware: [nvidia]
+      - name: DCGM Exporter
+        repo: NVIDIA/dcgm-exporter
+        description: NVIDIA's Prometheus exporter built on DCGM, exposing utilization, memory, power, thermals and errors for datacenter GPUs.
+        hardware: [nvidia]
+      - name: Zeus
+        repo: ml-energy/zeus
+        description: Library and CLI that measures GPU and CPU energy per inference or training step and can tune power limits.
+        hardware: [nvidia, amd, apple]
+  - title: Power, Clocks & Stress Testing
+    items:
+      - name: LACT
+        repo: ilya-zlobintsev/LACT
+        description: Linux GUI and daemon to set power limits, clocks, voltage offsets and fan curves on AMD, NVIDIA and Intel GPUs.
+        hardware: [amd, nvidia, intel]
+      - name: nvidia-pstated
+        repo: sasha0552/nvidia-pstated
+        description: Daemon that moves idle NVIDIA GPUs into low performance states, commonly used to cut idle power on Tesla P40 and P100 rigs.
+        hardware: [nvidia]
+      - name: gpu-burn
+        repo: wilicc/gpu-burn
+        description: Multi-GPU CUDA stress test for checking used cards, risers and power delivery before a rig goes into service.
+        hardware: [nvidia]

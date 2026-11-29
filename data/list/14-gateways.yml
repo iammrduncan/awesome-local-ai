@@ -1,0 +1,115 @@
+id: gateways
+title: Model Management, Routing & Gateways
+description: >-
+  Tools that sit in front of or around inference servers: they swap models in and out of memory,
+  route and load-balance requests, schedule GPUs across machines, and fetch or package model files.
+sections:
+  - title: Model Swapping & Local Proxies
+    items:
+      - name: llama-swap
+        repo: mostlygeek/llama-swap
+        url: https://llama-swap.ai
+        description: Go proxy that starts and stops OpenAI- or Anthropic-compatible servers such as llama.cpp and vLLM on demand, hot-swapping models per request.
+      - name: Olla
+        repo: thushan/olla
+        description: Proxy and load balancer that routes requests across Ollama, LM Studio, llama.cpp, vLLM, SGLang and Lemonade endpoints with health checks and failover.
+      - name: Paddler
+        repo: intentee/paddler
+        url: https://paddler.intentee.com
+        description: Load balancer and serving platform with a built-in llama.cpp engine, dynamic model swapping, request buffering and a web admin panel.
+      - name: Harbor
+        repo: av/harbor
+        description: CLI and companion app that brings up a local stack of backends, frontends and services, such as Ollama, vLLM and Open WebUI, in one command.
+      - name: Gollama
+        repo: sammcj/gollama
+        description: Terminal UI for listing, inspecting, copying, unloading and deleting Ollama models, with sorting and filtering.
+        note: Maintenance slowed in December 2025.
+      - name: Claude Code Router
+        repo: musistudio/claude-code-router
+        description: Local gateway that points Claude Code, Codex, OpenCode and other coding agents at providers you choose, including local servers, with routing and fallbacks.
+  - title: API Gateways & Routers
+    items:
+      - name: LiteLLM
+        repo: BerriAI/litellm
+        url: https://docs.litellm.ai/docs/
+        description: Proxy server and Python SDK that put 100+ model APIs, local and hosted, behind one OpenAI-format endpoint with keys, budgets and fallbacks.
+      - name: Bifrost
+        repo: maximhq/bifrost
+        description: Go AI gateway that serves 20+ providers, Ollama included, behind one OpenAI-compatible API with failover, load balancing and semantic caching.
+      - name: Portkey Gateway
+        repo: Portkey-AI/gateway
+        description: Open-source AI gateway that routes requests to hosted and self-hosted models with retries, fallbacks, load balancing and guardrails.
+      - name: Plano
+        repo: katanemo/plano
+        url: https://planoai.dev
+        description: Proxy and data plane for agent apps that routes requests by model name, alias or a small routing model, and traces them.
+        note: Formerly Arch Gateway.
+      - name: Agent Router
+        repo: theagentrouter/agent-router
+        url: https://theagentrouter.ai
+        description: Envoy-based control plane for LLM and agent traffic with provider routing, token-based rate limits and Kubernetes Gateway API integration.
+        note: Formerly Envoy AI Gateway.
+      - name: vLLM Semantic Router
+        repo: vllm-project/semantic-router
+        url: https://vllm-sr.ai
+        description: Routing layer that selects or combines models for each request by classifying it and applying policy across local, private and cloud backends.
+      - name: Shepherd Model Gateway
+        repo: smg-project/smg
+        description: Rust gateway that does cache-aware routing across vLLM, SGLang, TensorRT-LLM and MLX workers, with OpenAI and Anthropic APIs.
+  - title: Cluster & GPU Managers
+    items:
+      - name: GPUStack
+        repo: gpustack/gpustack
+        url: https://gpustack.ai
+        description: GPU cluster manager that deploys models with vLLM, SGLang or TensorRT-LLM across servers, Kubernetes and clouds, with GPU slicing and an OpenAI-compatible API.
+      - name: Xinference
+        repo: xorbitsai/inference
+        url: https://inference.readthedocs.io
+        description: Inference platform that downloads and serves 300+ language, embedding, reranking, image and audio models, from one machine up to a cluster.
+      - name: KubeAI
+        repo: kubeai-project/kubeai
+        url: https://www.kubeai.org
+        description: Kubernetes operator that runs vLLM, Ollama, FasterWhisper and Infinity behind an OpenAI-compatible API, with scale-from-zero and prefix-aware load balancing.
+      - name: KServe
+        repo: kserve/kserve
+        url: https://kserve.github.io/website/
+        description: CNCF Kubernetes platform for serving predictive and generative models, with LLM inference resources, autoscaling to zero and OpenAI-compatible endpoints.
+      - name: OME
+        repo: ome-projects/ome
+        description: Kubernetes operator that treats models as resources, picks a runtime such as SGLang for each, and bin-packs GPU deployments including prefill-decode splits.
+      - name: Gateway API Inference Extension
+        repo: kubernetes-sigs/gateway-api-inference-extension
+        url: https://gateway-api-inference-extension.sigs.k8s.io/
+        description: Kubernetes SIG project that adds model-aware routing to Gateway API, sending requests to self-hosted model server pools by KV-cache and queue load.
+      - name: HAMi
+        repo: Project-HAMi/HAMi
+        url: https://project-hami.io
+        description: CNCF device plugin and scheduler that lets Kubernetes pods share NVIDIA and other accelerators with memory and compute limits.
+      - name: KAI Scheduler
+        repo: kai-scheduler/KAI-Scheduler
+        description: Kubernetes scheduler for AI workloads, open-sourced from NVIDIA Run:ai, with GPU sharing, gang scheduling, queues and fair-share quotas.
+      - name: SkyPilot
+        repo: skypilot-org/skypilot
+        url: https://skypilot.ai
+        description: Runs training jobs and model services on your Kubernetes clusters and many clouds from one YAML file, finding free GPUs and recovering from failures.
+      - name: dstack
+        repo: dstackai/dstack
+        url: https://dstack.ai/docs
+        description: Orchestrates GPU dev environments, training jobs and model services across on-prem fleets, Kubernetes and clouds without needing Slurm.
+  - title: Model Hubs & Downloads
+    items:
+      - name: huggingface_hub (hf CLI)
+        repo: huggingface/huggingface_hub
+        url: https://huggingface.co/docs/huggingface_hub
+        description: Official Python client and `hf` CLI for downloading, uploading and caching models and datasets, with Xet-based chunked transfers.
+      - name: ModelScope
+        repo: modelscope/modelscope
+        url: https://www.modelscope.cn/
+        description: Library and CLI for downloading and running models from ModelScope, Alibaba's model hub and a common source for Chinese open-weight releases.
+      - name: HuggingFace Model Downloader
+        repo: bodaay/HuggingFaceModelDownloader
+        description: Go CLI and web UI for parallel, resumable Hugging Face downloads, with a GGUF quant analyzer, proxy support and mirror sync.
+      - name: KitOps
+        repo: kitops-ml/kitops
+        url: https://kitops.org
+        description: CNCF tool that packages models, datasets and code as versioned OCI artifacts called ModelKits, stored in any container registry.

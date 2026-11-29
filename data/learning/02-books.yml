@@ -1,0 +1,56 @@
+id: books
+title: Books
+description: >-
+  Free or open-source books, from deep learning foundations to building, scaling and serving LLMs.
+items:
+  - name: Build a Large Language Model (From Scratch)
+    repo: rasbt/LLMs-from-scratch
+    kind: book
+    author: Sebastian Raschka
+    description: Book and notebooks that implement a GPT-style model in PyTorch, then pretrain, fine-tune and load open weights into it.
+  - name: Build a Reasoning Model (From Scratch)
+    repo: rasbt/reasoning-from-scratch
+    kind: book
+    author: Sebastian Raschka
+    description: Follow-up book and code that add inference-time scaling and reinforcement learning for reasoning to a small pretrained LLM.
+  - name: Hands-On Large Language Models
+    repo: HandsOnLLM/Hands-On-Large-Language-Models
+    kind: book
+    author: Jay Alammar and Maarten Grootendorst
+    description: Illustrated book with notebooks covering tokens, embeddings, transformers, retrieval, fine-tuning and running models.
+  - name: Dive into Deep Learning
+    repo: d2l-ai/d2l-en
+    url: https://d2l.ai/
+    kind: book
+    author: Aston Zhang, Zachary C. Lipton, Mu Li and Alexander J. Smola
+    description: Interactive deep learning textbook where every chapter runs as code, from linear models through attention and transformers.
+    note: The repository changes rarely; the book remains a standard free reference.
+  - name: Understanding Deep Learning
+    repo: udlbook/udlbook
+    url: https://udlbook.github.io/udlbook/
+    kind: book
+    author: Simon J.D. Prince
+    description: Free textbook with clear figures and notebooks on deep learning theory, transformers, diffusion models and training behavior.
+  - name: How to Scale Your Model
+    repo: jax-ml/scaling-book
+    url: https://jax-ml.github.io/scaling-book/
+    kind: book
+    author: Google DeepMind
+    description: Roofline-based guide to how transformers use accelerator compute, memory and bandwidth, with chapters on training and inference arithmetic.
+  - name: The Ultra-Scale Playbook
+    url: https://huggingface.co/spaces/nanotron/ultrascale-playbook
+    hf: spaces/nanotron/ultrascale-playbook
+    kind: book
+    author: Hugging Face
+    description: Long-form guide to data, tensor, pipeline and context parallelism for training LLMs on GPU clusters, backed by thousands of benchmark runs.
+  - name: The Smol Training Playbook
+    url: https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook
+    hf: spaces/HuggingFaceTB/smol-training-playbook
+    kind: book
+    author: Hugging Face
+    description: Account of training the SmolLM3 small model, covering architecture choices, data mixtures, ablations, post-training and infrastructure.
+  - name: Machine Learning Engineering Open Book
+    repo: stas00/ml-engineering
+    kind: book
+    author: Stas Bekman
+    description: Practical notes on GPUs, networking, storage, debugging, training and inference for people who run large models on real hardware.

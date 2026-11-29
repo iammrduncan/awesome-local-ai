@@ -1,0 +1,89 @@
+id: communities
+title: Communities & News
+description: >-
+  Where people running models at home trade benchmarks, builds and settings, and the newsletters
+  that follow open-weight releases closely.
+sections:
+  - title: Subreddits
+    items:
+      - name: r/LocalLLaMA
+        url: https://www.reddit.com/r/LocalLLaMA/
+        description: The largest community for running language models on your own hardware, with release threads, benchmarks and rig builds.
+      - name: r/LocalLLM
+        url: https://www.reddit.com/r/LocalLLM/
+        description: Smaller subreddit for local model setup questions, hardware advice and tool recommendations, friendlier to beginners.
+      - name: r/LocalAIServers
+        url: https://www.reddit.com/r/LocalAIServers/
+        description: Multi-GPU server builds from used datacenter cards, risers, power and cooling, including MI50, P40 and 3090 rigs.
+      - name: r/ollama
+        url: https://www.reddit.com/r/ollama/
+        description: User community for Ollama setup, model choices, integrations and troubleshooting.
+      - name: r/StableDiffusion
+        url: https://www.reddit.com/r/StableDiffusion/
+        description: The main subreddit for open image and video generation models, workflows and local hardware tips.
+      - name: r/comfyui
+        url: https://www.reddit.com/r/comfyui/
+        description: ComfyUI workflows, custom nodes and VRAM-saving tips for local image, video and audio generation.
+      - name: r/SillyTavernAI
+        url: https://www.reddit.com/r/SillyTavernAI/
+        description: Roleplay and creative-writing community comparing local models, samplers and presets for SillyTavern.
+  - title: Discord Servers
+    items:
+      - name: Unsloth Discord
+        url: https://discord.gg/unsloth
+        description: Unsloth's server for fine-tuning help, GGUF release announcements and run settings for new models.
+      - name: GPU MODE
+        url: https://discord.gg/gpumode
+        description: Community for GPU kernel programming, CUDA, Triton and inference performance work, with weekly lectures and competitions.
+      - name: Nous Research Discord
+        url: https://discord.gg/nousresearch
+        description: Nous Research's server on open models, Hermes fine-tunes, distributed training and model behaviour research.
+      - name: KoboldAI Discord
+        url: https://koboldai.org/discord
+        description: Home of the KoboldCpp and KoboldAI communities, focused on local text generation and interactive fiction.
+      - name: Hugging Face Discord
+        url: https://hf.co/join/discord
+        description: Official Hugging Face server with channels for the Hub, transformers, GGUF and model releases.
+      - name: Ollama Discord
+        url: https://discord.gg/ollama
+        description: Official Ollama server for help with running models, the API and integrations.
+      - name: LM Studio Discord
+        url: https://discord.gg/lmstudio
+        description: Official LM Studio server for app support, model recommendations and MLX or GGUF runtime issues.
+      - name: EleutherAI Discord
+        url: https://discord.gg/eleutherai
+        description: Open research community behind GPT-NeoX, Pythia and lm-evaluation-harness, with channels on interpretability and evaluation.
+  - title: Forums
+    items:
+      - name: llama.cpp Discussions
+        url: https://github.com/ggml-org/llama.cpp/discussions
+        description: GitHub forum where llama.cpp maintainers post guides and users share benchmarks, backend reports and hardware results.
+      - name: Hugging Face Forums
+        url: https://discuss.huggingface.co/
+        description: Official forum for questions on transformers, the Hub, datasets, Spaces and model deployment.
+      - name: Level1Techs Machine Learning, LLMs & AI
+        url: https://forum.level1techs.com/c/high-performance-computing/deep-machine-learning-ai/155
+        description: Hardware-focused forum category on workstation and homelab AI builds, AMD and Intel GPU support, and server-grade parts.
+  - title: Newsletters & Blogs
+    items:
+      - name: Simon Willison's Weblog
+        url: https://simonwillison.net/
+        description: Near-daily notes on new models, local tooling and his llm CLI, with hands-on tests of open-weight releases on a Mac.
+      - name: Interconnects
+        url: https://www.interconnects.ai/
+        description: Nathan Lambert's newsletter on open models, post-training and the state of open-weight labs, from an Ai2 researcher.
+      - name: Latent Space
+        url: https://www.latent.space/
+        description: AI engineering newsletter and podcast with interviews with model and inference builders.
+      - name: AINews
+        url: https://latent.space/news/
+        description: Weekday AI news digest from Latent Space that grew out of automated summaries of Discord, Reddit and X discussions.
+      - name: Ahead of AI
+        url: https://magazine.sebastianraschka.com/
+        description: Sebastian Raschka's newsletter comparing new open-weight architectures, training methods and research papers in depth.
+      - name: Hugging Face Blog
+        url: https://huggingface.co/blog
+        description: Release posts and technical write-ups on new open models, quantization, inference libraries and on-device runtimes.
+      - name: The Kaitchup
+        url: https://kaitchup.substack.com/
+        description: Benjamin Marie's newsletter testing quantization, fine-tuning and serving of open models on consumer GPUs.

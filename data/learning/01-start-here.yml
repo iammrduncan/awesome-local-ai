@@ -1,0 +1,38 @@
+id: start-here
+title: Start Here
+description: >-
+  Visual and spoken introductions to how a transformer turns tokens into text, before you read
+  engine code or papers.
+items:
+  - name: The Illustrated Transformer
+    url: https://jalammar.github.io/illustrated-transformer/
+    kind: blog
+    author: Jay Alammar
+    description: Diagram-by-diagram walk through self-attention, multi-head attention and the encoder-decoder transformer.
+  - name: 3Blue1Brown Neural Networks
+    url: https://www.3blue1brown.com/topics/neural-networks
+    kind: video
+    author: Grant Sanderson
+    description: Animated series from backpropagation to how GPT-style transformers use attention and MLP layers to store facts.
+  - name: Deep Dive into LLMs like ChatGPT
+    url: https://www.youtube.com/watch?v=7xTGNNLPyMI
+    kind: video
+    author: Andrej Karpathy
+    description: Three-hour lecture on the full LLM pipeline, from pretraining data and tokenization to fine-tuning, RL and inference.
+  - name: A Hacker's Guide to Language Models
+    url: https://www.youtube.com/watch?v=jkrNMKz9pWU
+    kind: video
+    author: Jeremy Howard
+    description: Code-first talk on how language models work and how to run, prompt and fine-tune open models on your own GPU.
+  - name: Transformer Explainer
+    repo: poloclub/transformer-explainer
+    url: https://poloclub.github.io/transformer-explainer/
+    kind: docs
+    author: Polo Club of Data Science, Georgia Tech
+    description: Interactive in-browser visualization of GPT-2 running live, showing embeddings, attention and sampling for your own prompt.
+  - name: LLM Visualization
+    repo: bbycroft/llm-viz
+    url: https://bbycroft.net/llm
+    kind: docs
+    author: Brendan Bycroft
+    description: Interactive 3D walk through every matrix multiply in small GPT models, step by step through one forward pass.

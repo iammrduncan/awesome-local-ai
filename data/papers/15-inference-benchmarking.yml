@@ -1,0 +1,131 @@
+id: inference-benchmarking
+title: Inference Performance & Benchmarking
+description: >-
+  How to measure speed, memory and energy of LLM inference, from MLPerf and roofline analysis to
+  serving simulators and measurement studies on GPUs, Apple Silicon, phones and edge boards.
+sections:
+  - title: Benchmarks, Metrics & Simulators
+    items:
+      - title: "MLPerf Inference Benchmark"
+        arxiv: "1911.02549"
+        code: mlcommons/inference
+        note: >-
+          Defines the MLPerf Inference rules and scenarios (single-stream, server, offline) that
+          hardware vendors report against; the reference for how to run a fair inference benchmark.
+      - title: "LLM Inference Unveiled: Survey and Roofline Model Insights"
+        arxiv: "2402.16363"
+        code: hahnyuan/LLM-Viewer
+        note: >-
+          Uses the roofline model to explain why decoding is memory-bound and how quantization,
+          batching and hardware choice move a model on that roofline; LLM-Viewer estimates it per layer.
+      - title: "Etalon: Holistic Performance Evaluation Framework for LLM Inference Systems"
+        arxiv: "2407.07000"
+        code: project-etalon/etalon
+        note: >-
+          Shows how TTFT, TBT and TPOT averages hide stalls in streamed output, and proposes the
+          fluidity-index metric for user-facing smoothness of token generation (first released as Metron).
+      - title: "Vidur: A Large-Scale Simulation Framework For LLM Inference"
+        arxiv: "2405.05465"
+        code: microsoft/vidur
+        note: >-
+          Simulates serving performance from profiled operator costs, so batching, parallelism and
+          scheduler settings can be explored without running every configuration on real GPUs.
+      - title: "LLM-Inference-Bench: Inference Benchmarking of Large Language Models on AI Accelerators"
+        arxiv: "2411.00136"
+        code: argonne-lcf/LLM-Inference-Bench
+        note: >-
+          Compares LLaMA, Mistral and Qwen inference across NVIDIA and AMD GPUs, Intel Gaudi and
+          SambaNova with several frameworks, and publishes an interactive dashboard of the results.
+      - title: "Mind the Memory Gap: Unveiling GPU Bottlenecks in Large-Batch LLM Inference"
+        arxiv: "2503.08311"
+        code: FerranAgulloLopez/vLLMBatchingMemoryGap
+        note: >-
+          GPU-level profiling shows large-batch decoding stays memory-bound because DRAM bandwidth
+          saturates, so bigger batches stop helping small models sooner than the compute-bound story predicts.
+      - title: "BurstGPT: A Real-world Workload Dataset to Optimize LLM Serving Systems"
+        arxiv: "2401.17644"
+        code: HPMLL/BurstGPT
+        note: >-
+          Releases millions of real request traces from Azure OpenAI services, giving serving
+          benchmarks realistic arrival bursts and prompt and response lengths instead of synthetic loads.
+      - title: "Dissecting the Runtime Performance of the Training, Fine-tuning, and Inference of Large Language Models"
+        arxiv: "2311.03687"
+        note: >-
+          Benchmarks 7B to 70B models on 8-GPU A800, RTX 4090 and RTX 3090 servers and breaks runtime
+          down by operator, showing where time goes in pre-training, fine-tuning and serving.
+      - title: "Efficiently Scaling Transformer Inference"
+        arxiv: "2211.05102"
+        note: "Derives the latency and cost model for partitioning inference across chips, including multi-query attention and the memory-bound decode regime, used to reason about any deployment."
+      - title: "LLMServingSim: A HW/SW Co-Simulation Infrastructure for LLM Inference Serving at Scale"
+        arxiv: "2408.05499"
+        note: "Simulates hardware and serving software together so batching, parallelism and accelerator choices can be compared before buying hardware."
+  - title: Energy
+    items:
+      - title: "From Words to Watts: Benchmarking the Energy Costs of Large Language Model Inference"
+        arxiv: "2310.03003"
+        note: >-
+          Measures the energy of LLaMA inference on V100 and A100 GPUs across model sizes and up to
+          32 sharded GPUs; an early baseline for reasoning about energy per token.
+      - title: "Power Hungry Processing: Watts Driving the Cost of AI Deployment?"
+        arxiv: "2311.16863"
+        note: >-
+          Measures inference energy across many tasks and model types and finds generative,
+          multi-purpose models cost far more per query than task-specific ones.
+      - title: "The ML.ENERGY Benchmark: Toward Automated Inference Energy Measurement and Optimization"
+        arxiv: "2505.06371"
+        code: ml-energy/benchmark
+        note: >-
+          A benchmark suite and leaderboard that measure GPU inference energy under realistic serving,
+          with case studies where configuration changes alone save more than 40% energy.
+      - title: "Understanding Efficiency: Quantization, Batching, and Serving Strategies in LLM Energy Use"
+        arxiv: "2601.22362"
+        note: >-
+          On H100 GPUs, lower precision saves energy only in compute-bound phases, while batching and
+          serving configuration can change energy per request by orders of magnitude.
+      - title: "Measuring the Inference Energy Efficiency of Open-Weight LLMs across Benchmarks, Reasoning Modes, and Hardware"
+        arxiv: "2610.14389"
+        note: >-
+          Measures 86 open-weight checkpoints on six platforms from a consumer GPU to an 8-GPU server,
+          finding thinking modes raise energy about 3.7x and token counts misorder energy.
+  - title: Consumer, Apple Silicon & Edge Hardware
+    items:
+      - title: "MELTing point: Mobile Evaluation of Language Transformers"
+        arxiv: "2403.12844"
+        code: brave-experiments/MELT-public
+        note: >-
+          An automation harness for benchmarking LLMs on Android, iOS and Jetson devices; finds
+          on-device inference memory-bound and limited by energy and heat during sustained use.
+      - title: "Understanding Large Language Models in Your Pockets: Performance Study on COTS Mobile Devices"
+        arxiv: "2410.03613"
+        note: >-
+          A measurement study of LLM inference on commercial phones covering throughput, latency,
+          resource use and battery drain, with comparisons across mobile chips from major vendors.
+      - title: "A Systematic Evaluation of On-Device LLMs: Quantization, Performance, and Resources"
+        arxiv: "2505.15030"
+        note: >-
+          Evaluates 0.5B to 14B models under seven post-training quantization methods on commodity
+          hardware and finds heavily quantized larger models beat smaller high-precision ones above about 3.5 bits per weight.
+      - title: "Production-Grade Local LLM Inference on Apple Silicon: A Comparative Study of MLX, MLC-LLM, Ollama, llama.cpp, and PyTorch MPS"
+        arxiv: "2511.05502"
+        note: >-
+          Compares five local runtimes on an M2 Ultra across prompt lengths up to 100K tokens; MLX
+          leads sustained decode throughput while MLC-LLM has lower time to first token.
+      - title: "Evaluating the Applicability of LLM Inference Optimizations on Apple Silicon"
+        arxiv: "2610.31479"
+        note: >-
+          Tests KV-cache pruning, speculative decoding, ported kernels and quantization on Macs
+          against an RTX 4090, finding speculative decoding reduced single-request throughput on Apple.
+      - title: "Private LLM Inference on Consumer Blackwell GPUs: A Practical Guide for Cost-Effective Local Deployment in SMEs"
+        arxiv: "2601.09527"
+        note: >-
+          Benchmarks RTX 5060 Ti, 5070 Ti and 5090 cards with BF16, W4A16, NVFP4 and MXFP4 models
+          across RAG, agent and API workloads, with throughput-per-dollar comparisons.
+      - title: "Does Mixture-of-Experts Actually Help Inference on Consumer and Edge Hardware? An Empirical Study"
+        arxiv: "2606.21428"
+        code: Analytics-Everywhere-Lab/edge-moe
+        note: >-
+          Runs OLMoE against dense models through llama.cpp on an M2 Pro and a Jetson Orin Nano and
+          finds the active-parameter advantage only partly survives on real hardware.
+      - title: "Native LLM and MLLM Inference at Scale on Apple Silicon"
+        arxiv: "2601.19139"
+        note: "Presents vllm-mlx, an MLX-native engine that measured 21-87% more throughput than llama.cpp on an M4 Max and 4.3x aggregate throughput at 16 concurrent requests."

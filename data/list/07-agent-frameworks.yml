@@ -1,0 +1,229 @@
+id: agent-frameworks
+title: Agent Frameworks, Tool Calling & Structured Output
+description: >-
+  Libraries for building agents on your own models, getting valid JSON out of them, and giving them
+  tools through MCP. Every entry here has first-class support for local backends.
+sections:
+  - title: Agent Frameworks
+    description: Agent libraries with native Ollama, vLLM, llama.cpp or OpenAI-compatible model clients.
+    items:
+      - name: smolagents
+        repo: huggingface/smolagents
+        description: >-
+          Hugging Face's small agent library where agents write Python code as actions; model
+          classes for Transformers, vLLM, MLX, Ollama via LiteLLM and OpenAI-compatible servers.
+      - name: PydanticAI
+        repo: pydantic/pydantic-ai
+        description: >-
+          Type-safe Python agent framework with validated structured outputs and tool calls; Ollama
+          and OpenAI-compatible providers cover local servers.
+      - name: DSPy
+        repo: stanfordnlp/dspy
+        description: >-
+          Framework for programming LLM pipelines as modules and optimizing their prompts or
+          weights; runs on local models through LiteLLM, Ollama or SGLang.
+      - name: LangGraph
+        repo: langchain-ai/langgraph
+        description: >-
+          Graph-based runtime for stateful, long-running agents with checkpoints and human review;
+          uses local models through LangChain's Ollama and OpenAI-compatible integrations.
+      - name: LangChain
+        repo: langchain-ai/langchain
+        description: >-
+          Agent and LLM application framework with the widest set of integrations, including Ollama,
+          llama.cpp, vLLM and local embedding models.
+      - name: LlamaIndex
+        repo: run-llama/llama_index
+        description: >-
+          Framework for agents and workflows over your data; integrations for Ollama, llama.cpp,
+          vLLM and local embedding and reranking models.
+      - name: CrewAI
+        repo: crewAIInc/crewAI
+        description: >-
+          Framework for role-based multi-agent crews and event-driven flows; connects to Ollama and
+          other local servers through LiteLLM.
+      - name: Agno
+        repo: agno-agi/agno
+        description: >-
+          Python framework and runtime for agents, teams and workflows with memory and knowledge;
+          model classes for Ollama, LM Studio, llama.cpp and vLLM.
+      - name: Haystack
+        repo: deepset-ai/haystack
+        description: >-
+          deepset's framework for pipelines and agents with explicit components; integrations for
+          Ollama, llama.cpp, vLLM and Hugging Face local models.
+      - name: OpenAI Agents SDK
+        repo: openai/openai-agents-python
+        description: >-
+          Lightweight multi-agent framework with handoffs, guardrails and tracing; set a custom
+          OpenAI-compatible client or LiteLLM to run on local models.
+      - name: Agent Development Kit (ADK)
+        repo: google/adk-python
+        description: >-
+          Google's code-first framework for building and deploying agents; LiteLLM model wrappers
+          connect it to Ollama, vLLM and other local servers.
+      - name: Strands Agents
+        repo: strands-agents/harness-sdk
+        description: >-
+          Model-driven agent SDK for Python and TypeScript from AWS; providers include Ollama,
+          llama.cpp and OpenAI-compatible endpoints.
+      - name: Letta
+        repo: letta-ai/letta
+        description: >-
+          Server and SDK for stateful agents with editable long-term memory, formerly MemGPT; runs
+          on Ollama, vLLM or LM Studio models.
+      - name: Mem0
+        repo: mem0ai/mem0
+        description: >-
+          Memory layer that extracts and retrieves long-term facts for agents; can use Ollama for
+          both the LLM and embeddings with a local vector store.
+      - name: CAMEL
+        repo: camel-ai/camel
+        description: >-
+          Multi-agent framework for role-playing agents, simulations and synthetic data; model
+          platforms include Ollama, vLLM and SGLang.
+      - name: AgentScope
+        repo: agentscope-ai/agentscope
+        description: >-
+          Alibaba's framework for building and running observable multi-agent applications with
+          tools and memory; supports Ollama alongside hosted providers.
+      - name: AG2
+        repo: ag2ai/ag2
+        description: >-
+          Community continuation of AutoGen for conversational multi-agent systems; install the
+          ollama extra or point it at any OpenAI-compatible server.
+      - name: Qwen-Agent
+        repo: QwenLM/Qwen-Agent
+        description: >-
+          Qwen team's framework for function calling, code interpreter, RAG and MCP tools; runs
+          against Qwen models served by vLLM, Ollama or other OpenAI-compatible servers.
+      - name: Mastra
+        repo: mastra-ai/mastra
+        description: >-
+          TypeScript framework for agents, workflows, memory and evals; uses local models through
+          AI SDK providers for Ollama and OpenAI-compatible servers.
+      - name: LangChain4j
+        repo: langchain4j/langchain4j
+        description: >-
+          Java library for LLM apps, agents and RAG; model integrations include Ollama, LocalAI,
+          Jlama and OpenAI-compatible servers.
+
+  - title: Structured Output & Constrained Decoding
+    description: Grammars and libraries that force a model's output into JSON, a schema or a regex.
+    items:
+      - name: Outlines
+        repo: dottxt-ai/outlines
+        description: >-
+          Structured generation from JSON Schema, Pydantic types, regex or grammars; backends
+          include Transformers, llama.cpp, vLLM, MLX and Ollama.
+      - name: XGrammar
+        repo: mlc-ai/xgrammar
+        description: >-
+          Grammar-constrained decoding engine with near-zero overhead; the default structured-output
+          backend in vLLM, SGLang, TensorRT-LLM and MLC LLM.
+      - name: llguidance
+        repo: guidance-ai/llguidance
+        description: >-
+          Rust library for fast constrained decoding with Lark grammars and JSON Schema; used as a
+          structured-output backend in llama.cpp and vLLM.
+      - name: Guidance
+        repo: guidance-ai/guidance
+        description: >-
+          Python language for interleaving prompts, generation and constraints such as regex, JSON
+          and grammars; runs on Transformers and llama.cpp models.
+      - name: LM Format Enforcer
+        repo: noamgat/lm-format-enforcer
+        description: >-
+          Token filter that enforces JSON Schema or regex output; integrates with vLLM,
+          Transformers, llama-cpp-python and ExLlamaV2.
+      - name: Instructor
+        repo: 567-labs/instructor
+        description: >-
+          Pydantic-based structured extraction with validation and automatic retries; works with
+          Ollama, llama-cpp-python and other OpenAI-compatible servers.
+      - name: BAML
+        repo: BoundaryML/baml
+        description: >-
+          Language for typed LLM functions with schema-aligned parsing that tolerates loose JSON;
+          clients for Ollama and any OpenAI-compatible server.
+      - name: GBNF grammars
+        url: https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md
+        description: >-
+          llama.cpp's grammar format for constraining output, with example grammars and a JSON
+          Schema converter used by llama-server and many GGUF apps.
+      - name: json_repair
+        repo: mangiucugna/json_repair
+        description: >-
+          Python library that repairs malformed JSON from LLM output, such as missing quotes,
+          brackets or trailing text, before you parse it.
+
+  - title: MCP & Tool Servers
+    description: The Model Context Protocol, clients that bring it to local models, and tool servers.
+    items:
+      - name: MCP reference servers
+        repo: modelcontextprotocol/servers
+        description: >-
+          Official reference MCP servers for filesystem, git, fetch, memory and more, plus an index
+          of community servers.
+      - name: MCP Python SDK
+        repo: modelcontextprotocol/python-sdk
+        description: >-
+          Official Python SDK for writing MCP servers and clients over stdio or streamable HTTP.
+      - name: MCP TypeScript SDK
+        repo: modelcontextprotocol/typescript-sdk
+        description: >-
+          Official TypeScript SDK for writing MCP servers and clients over stdio or streamable HTTP.
+      - name: FastMCP
+        repo: PrefectHQ/fastmcp
+        description: >-
+          Python framework for building MCP servers and clients from decorated functions, with
+          auth, composition and proxying.
+      - name: mcpo
+        repo: open-webui/mcpo
+        description: >-
+          Proxy that exposes MCP servers as OpenAPI tool servers, so Open WebUI and other
+          OpenAPI-aware clients can use them with local models.
+      - name: ollmcp
+        repo: jonigl/mcp-client-for-ollama
+        description: >-
+          Terminal MCP client that connects Ollama models to multiple MCP servers, with tool
+          approval, model switching and hot reload.
+      - name: fast-agent
+        repo: evalstate/fast-agent
+        description: >-
+          MCP-native agent framework and CLI with skills, ACP and A2A support; a generic provider
+          targets Ollama, llama.cpp and other OpenAI-compatible servers.
+      - name: Docker MCP Gateway
+        repo: docker/mcp-gateway
+        description: >-
+          Docker's gateway that runs MCP servers in isolated containers and exposes them to any
+          client through one endpoint.
+      - name: Playwright MCP
+        repo: microsoft/playwright-mcp
+        description: >-
+          MCP server for browser automation through accessibility snapshots instead of screenshots,
+          so text-only local models can browse.
+      - name: Serena
+        repo: oraios/serena
+        description: >-
+          MCP server that gives coding agents symbol-level code search and editing through language
+          servers; works with any MCP client.
+      - name: SearXNG MCP
+        repo: ihor-sokoliuk/mcp-searxng
+        description: >-
+          MCP server for web search through a self-hosted SearXNG instance, giving local agents
+          search without third-party API keys.
+
+  - title: Visual Workflow Builders
+    description: Self-hosted canvases for wiring models, tools and retrieval into workflows without writing an agent loop by hand.
+    items:
+      - name: Dify
+        repo: langgenius/dify
+        description: Self-hosted platform for agent workflows and RAG apps on a visual canvas, with Ollama, LocalAI, Xinference and OpenAI-compatible model providers.
+      - name: Langflow
+        repo: langflow-ai/langflow
+        description: Visual builder for agent and RAG flows with Ollama and OpenAI-compatible model components; serves each flow as an API or an MCP server.
+      - name: n8n
+        repo: n8n-io/n8n
+        description: Self-hostable workflow automation with AI agent nodes that call Ollama or any OpenAI-compatible endpoint, alongside 400+ app integrations.
+        note: Fair-code licence (Sustainable Use License); source-available, with limits on offering it as a service.

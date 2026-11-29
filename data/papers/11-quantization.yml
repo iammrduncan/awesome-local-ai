@@ -1,0 +1,125 @@
+id: quantization
+title: Quantization
+description: >-
+  Storing and computing with fewer bits: weight-only and weight-activation post-training quantization, rotations and codebooks, KV-cache quantization, low-bit formats such as FP8, MX and NVFP4, quantization-aware training, and ternary and binary models.
+items:
+  - title: "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"
+    arxiv: "2208.07339"
+    note: "Finds that a few outlier feature dimensions break naive 8-bit quantization at scale and keeps them in 16-bit while the rest runs in int8, halving inference memory without quality loss."
+    code: bitsandbytes-foundation/bitsandbytes
+  - title: "The case for 4-bit precision: k-bit Inference Scaling Laws"
+    arxiv: "2212.09720"
+    note: "Runs over 35,000 zero-shot experiments to show that 4-bit weights give the best accuracy for a given model size in bits, which is why 4-bit became the default for local models."
+  - title: "ZeroQuant: Efficient and Affordable Post-Training Quantization for Large-Scale Transformers"
+    arxiv: "2206.01861"
+    note: "Combines fine-grained group-wise weight and token-wise activation quantization with layer-by-layer distillation to quantize Transformers to INT8 and below after training."
+    code: deepspeedai/DeepSpeed
+  - title: "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"
+    arxiv: "2210.17323"
+    note: "Quantizes weights one column at a time using approximate second-order information to compensate the error, bringing 175B models to 3-4 bits in a few GPU hours; most later weight-only methods build on it."
+    code: IST-DASLab/gptq
+  - title: "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models"
+    arxiv: "2211.10438"
+    note: "Moves quantization difficulty from activation outliers into the weights with a per-channel scaling, making accurate W8A8 inference possible."
+    code: mit-han-lab/smoothquant
+  - title: "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"
+    arxiv: "2306.00978"
+    note: "Protects the small fraction of weight channels that matter most by scaling them according to activation magnitude, giving accurate 4-bit weight-only models that run well on edge GPUs."
+    code: mit-han-lab/llm-awq
+  - title: "SqueezeLLM: Dense-and-Sparse Quantization"
+    arxiv: "2306.07629"
+    note: "Uses sensitivity-weighted non-uniform quantization plus a small sparse set of full-precision outlier weights for accurate 3-4 bit models."
+    code: SqueezeAILab/SqueezeLLM
+  - title: "SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression"
+    arxiv: "2306.03078"
+    note: "Isolates outlier weights in a sparse high-precision matrix and stores the rest at 3-4 bits in small groups, reaching near-lossless compression."
+    code: Vahe1994/SpQR
+  - title: "OmniQuant: Omnidirectionally Calibrated Quantization for Large Language Models"
+    arxiv: "2308.13137"
+    note: "Learns weight clipping and activation equivalent transformations by block-wise calibration, covering both weight-only and weight-activation quantization at low bit widths."
+    code: OpenGVLab/OmniQuant
+  - title: "QuIP: 2-Bit Quantization of Large Language Models With Guarantees"
+    arxiv: "2307.13304"
+    note: "Introduces incoherence processing, random orthogonal transforms that spread out weight outliers, giving the first usable 2-bit quantization of large LLMs."
+    code: Cornell-RelaxML/QuIP
+  - title: "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks"
+    arxiv: "2402.04396"
+    note: "Combines Hadamard incoherence processing with E8 lattice codebooks and fine-tuning to improve 2-4 bit weight quantization while keeping decoding fast."
+    code: Cornell-RelaxML/quip-sharp
+  - title: "Extreme Compression of Large Language Models via Additive Quantization"
+    arxiv: "2401.06118"
+    note: "Adapts additive multi-codebook quantization to LLM weights, keeping accuracy usable at around 2 bits per parameter."
+    code: Vahe1994/AQLM
+  - title: "QTIP: Quantization with Trellises and Incoherence Processing"
+    arxiv: "2406.11235"
+    note: "Uses trellis-coded quantization with incoherence processing for very high-dimensional quantization with fast hardware-friendly decoding; ExLlamaV3's EXL3 format is based on it."
+    code: Cornell-RelaxML/qtip
+  - title: "QuaRot: Outlier-Free 4-Bit Inference in Rotated LLMs"
+    arxiv: "2404.00456"
+    note: "Rotates weights, activations and KV cache with Hadamard transforms to remove outliers, making end-to-end 4-bit inference accurate."
+    code: spcl/QuaRot
+  - title: "SpinQuant: LLM quantization with learned rotations"
+    arxiv: "2405.16406"
+    note: "Learns the rotation matrices instead of using random ones, narrowing the accuracy gap of W4A4KV4 quantization; Meta used it for its quantized Llama 3.2 releases."
+    code: facebookresearch/SpinQuant
+  - title: "FP8 Formats for Deep Learning"
+    arxiv: "2209.05433"
+    note: "Proposes the E4M3 and E5M2 8-bit floating-point formats that Hopper, Ada and later GPUs support for training and inference."
+  - title: "Microscaling Data Formats for Deep Learning"
+    arxiv: "2310.10537"
+    note: "Defines microscaling formats in which blocks of 32 values share an 8-bit scale, the basis of the MXFP8, MXFP6, MXFP4 and MXINT8 types in recent hardware."
+  - title: "BitNet: Scaling 1-bit Transformers for Large Language Models"
+    arxiv: "2310.11453"
+    note: "Trains Transformers from scratch with 1-bit weights through a drop-in BitLinear layer and shows scaling behaviour close to full-precision models."
+  - title: "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits"
+    arxiv: "2402.17764"
+    note: "Trains models with ternary weights (-1, 0, 1) that match full-precision baselines of the same size from 3B parameters up while using far less memory and energy."
+  - title: "1-bit AI Infra: Part 1.1, Fast and Lossless BitNet b1.58 Inference on CPUs"
+    arxiv: "2410.16144"
+    note: "Describes the bitnet.cpp CPU kernels for ternary models, with large speed and energy gains on x86 and ARM and a 100B BitNet model running on one CPU at reading speed."
+    code: microsoft/BitNet
+  - title: "BitNet b1.58 2B4T Technical Report"
+    arxiv: "2504.12285"
+    note: "Releases an open-weight 2B ternary model trained on 4T tokens that performs comparably to similar-size full-precision models at a fraction of their memory and latency."
+    code: microsoft/BitNet
+  - title: "Scaling Laws for Precision"
+    arxiv: "2411.04330"
+    note: "Extends scaling laws to training and inference precision and predicts that post-training quantization hurts models more the longer they were trained."
+  - title: "ParetoQ: Improving Scaling Laws in Extremely Low-bit LLM Quantization"
+    arxiv: "2502.02631"
+    note: "Compares 1-, 1.58-, 2-, 3- and 4-bit quantization-aware training in one framework and finds that ternary, 2-bit and 3-bit models often beat 4-bit ones at the same memory size."
+    code: facebookresearch/ParetoQ
+  - title: "LLM-QAT: Data-Free Quantization Aware Training for Large Language Models"
+    arxiv: "2305.17888"
+    note: "Performs quantization-aware training on data generated by the model itself, making 4-bit weights, activations and KV cache accurate without the original training data."
+    code: facebookresearch/LLM-QAT
+  - title: "Pretraining Large Language Models with NVFP4"
+    arxiv: "2509.25149"
+    note: "Shows how a 12B model was pretrained on 10T tokens in the 4-bit NVFP4 format using random Hadamard transforms, 2D scaling and stochastic rounding while matching an FP8 baseline."
+    code: NVIDIA/TransformerEngine
+  - title: "Bridging the Gap Between Promise and Performance for Microscaling FP4 Quantization"
+    arxiv: "2509.23202"
+    note: "Studies post-training quantization to MXFP4 and NVFP4 and introduces Micro-Rotated-GPTQ with matching kernels, narrowing the accuracy gap of FP4 formats on Blackwell GPUs."
+    code: IST-DASLab/FP-Quant
+  - title: "T-MAC: CPU Renaissance via Table Lookup for Low-Bit LLM Deployment on Edge"
+    arxiv: "2407.00088"
+    note: "Replaces dequantize-then-multiply with table lookups for low-bit weights on CPUs, speeding up 1-4 bit inference on laptops, phones and edge boards."
+    code: microsoft/T-MAC
+  - title: "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache"
+    arxiv: "2402.02750"
+    note: "Shows that keys should be quantized per channel and values per token, giving tuning-free 2-bit KV-cache quantization that allows larger batches and longer contexts in the same memory."
+    code: jy-yuan/KIVI
+  - title: "KVQuant: Towards 10 Million Context Length LLM Inference with KV Cache Quantization"
+    arxiv: "2401.18079"
+    note: "Combines per-channel key quantization before RoPE, non-uniform data types and dense-and-sparse outlier handling to quantize KV caches to 3 bits or less, enabling multi-million-token contexts."
+    code: SqueezeAILab/KVQuant
+  - title: "TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate"
+    arxiv: "2504.19874"
+    note: "Gives a data-oblivious vector quantizer that randomly rotates vectors and quantizes each coordinate, plus a 1-bit residual correction, reporting no measured quality loss on KV caches at 3.5 bits per channel."
+  - title: "QMoE: Practical Sub-1-Bit Compression of Trillion-Parameter Models"
+    arxiv: "2310.16795"
+    note: "Compresses the 1.6T-parameter SwitchTransformer to under 1 bit per parameter with a custom format and kernels, showing how far MoE experts can be squeezed."
+    code: IST-DASLab/qmoe
+  - title: "Why Gated DeltaNet Survives 4-Bit Quantization: NVFP4 W4A4 for the Recurrent Half of a Hybrid 27B LLM"
+    arxiv: "2609.04098"
+    note: "Tests the habit of leaving linear-attention layers in 8 or 16 bits when quantizing hybrid models, and finds Gated DeltaNet layers tolerate NVFP4 W4A4."

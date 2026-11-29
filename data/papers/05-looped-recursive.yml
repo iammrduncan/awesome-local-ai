@@ -1,0 +1,144 @@
+id: looped-recursive
+title: "Looped, Recursive & Latent-Reasoning Models"
+description: >-
+  Models that reuse the same layers several times per token, or think in hidden states instead of
+  text, trading extra compute for fewer stored parameters. Relevant locally because memory, not
+  compute, is usually the limit.
+sections:
+  - title: "Adaptive Computation and Parameter Sharing"
+    items:
+      - title: "Adaptive Computation Time for Recurrent Neural Networks"
+        arxiv: "1603.08983"
+        note: "Adds a learned halting unit so a recurrent network decides how many internal steps to spend on each input, with a ponder cost; the root idea behind adaptive-depth looped models."
+      - title: "Universal Transformers"
+        arxiv: "1807.03819"
+        note: "Applies one shared transformer block repeatedly over depth with per-position adaptive halting and generalises better on algorithmic tasks; the template for weight-tied looped transformers."
+        code: tensorflow/tensor2tensor
+      - title: "PonderNet: Learning to Ponder"
+        arxiv: "2107.05407"
+        note: "Recasts halting as a probability distribution over steps trained with an unbiased objective, making adaptive computation more stable than ACT and letting compute track problem difficulty."
+      - title: "Deep Equilibrium Models"
+        arxiv: "1909.01377"
+        note: "Treats a weight-tied layer as infinitely deep and solves for its fixed point directly, training with constant memory through implicit differentiation; HRM's one-step gradient builds on this view."
+        code: locuslab/deq
+      - title: "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations"
+        arxiv: "1909.11942"
+        note: "Shares parameters across all transformer layers and factorises the embedding, reaching BERT-level quality with far fewer parameters and showing cross-layer sharing works at pretraining scale."
+        code: google-research/albert
+      - title: "Lessons on Parameter Sharing across Layers in Transformers"
+        arxiv: "2104.06022"
+        note: "Compares sequence, cycle and cycle-reverse schemes for sharing parameters across transformer layers and finds ones that beat vanilla models at equal parameter count with less training time."
+        code: takase/share_layer_params
+      - title: "MoEUT: Mixture-of-Experts Universal Transformers"
+        arxiv: "2405.16039"
+        note: "Makes weight-shared universal transformers competitive at language modelling by using MoE in both attention and feed-forward layers, slightly beating standard transformers with less compute and memory."
+        code: RobertCsordas/moeut
+      - title: "Relaxed Recursive Transformers: Effective Parameter Sharing with Layer-wise LoRA"
+        arxiv: "2410.20672"
+        note: "Converts pretrained models into looped ones by tying layers and adding per-loop LoRA, so a recursive Gemma 1B beats TinyLlama 1.1B and Pythia 1B and recovers most of Gemma 2B."
+      - title: "Mixture-of-Recursions: Learning Dynamic Recursive Depths for Adaptive Token-Level Computation"
+        arxiv: "2507.10524"
+        note: "Pairs a shared recursive layer stack with a router that gives each token its own recursion depth and caches KV only for active tokens, improving perplexity and throughput from 135M to 1.7B."
+        code: raymin0223/mixture_of_recursions
+  - title: "Looped Transformers: Theory and Algorithms"
+    items:
+      - title: "Looped Transformers as Programmable Computers"
+        arxiv: "2301.13196"
+        note: "Shows a 13-layer looped transformer can emulate a simple instruction-set computer and run programs such as a calculator, establishing that looping gives transformers algorithmic depth."
+      - title: "Looped Transformers are Better at Learning Learning Algorithms"
+        arxiv: "2311.12424"
+        note: "Finds a looped transformer matches a standard transformer on in-context learning of linear regression and similar function classes with under 10% of the parameters."
+        code: Leiay/looped_transformer
+      - title: "Looped Transformers for Length Generalization"
+        arxiv: "2409.15647"
+        note: "Trains looped transformers with an adaptive number of steps on algorithmic tasks and shows they generalise to much longer inputs than fixed-depth models."
+        code: UW-Madison-Lee-Lab/looped-tf
+      - title: "Reasoning with Latent Thoughts: On the Power of Looped Transformers"
+        arxiv: "2502.17416"
+        note: "Shows a k-layer block looped L times nearly matches a kL-layer model on reasoning tasks and downstream reasoning benchmarks, arguing that depth, not parameter count, drives much of reasoning."
+      - title: "End-to-end Algorithm Synthesis with Recurrent Networks: Logical Extrapolation Without Overthinking"
+        arxiv: "2202.05826"
+        note: "Recurrent networks trained on small puzzles keep improving with more iterations at test time on far larger instances once input recall and a progressive loss stop them overthinking."
+        code: aks2203/deep-thinking
+  - title: "Recurrent-Depth and Latent-Reasoning Language Models"
+    items:
+      - title: "Training Large Language Models to Reason in a Continuous Latent Space"
+        arxiv: "2412.06769"
+        note: "Feeds the last hidden state back as the next input embedding instead of decoding a token, letting the model reason in continuous space with fewer generated tokens on planning tasks."
+        code: facebookresearch/coconut
+      - title: "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach"
+        arxiv: "2502.05171"
+        note: "Pretrains a 3.5B model on 800B tokens with a recurrent block that can be unrolled at test time, improving reasoning up to compute equivalent to a 50B model without longer outputs."
+        code: seal-rg/recurrent-pretraining
+      - title: "Scaling Latent Reasoning via Looped Language Models"
+        arxiv: "2510.25741"
+        note: "Pretrains 1.4B and 2.6B looped models (Ouro) on 7.7T tokens with learned exit depth, matching up to 12B models on many benchmarks, attributed to better knowledge manipulation rather than more knowledge."
+      - title: "Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence"
+        arxiv: "2511.07384"
+        note: "Converts existing pretrained models into depth-recurrent ones with a curriculum over recurrence count and beats plain post-training of the original model at equal compute on maths."
+        code: mcleish7/retrofitting-recurrence
+      - title: "Parallel Loop Transformer for Efficient Test-Time Computation Scaling"
+        arxiv: "2510.24824"
+        note: "Removes the latency cost of looping by running different loops for different tokens in one pass and sharing the first loop's KV cache, keeping looped accuracy near non-looped speed."
+      - title: "Think-at-Hard: Dynamic Looped Transformers for Improved Reasoning"
+        arxiv: "2511.08577"
+        note: "Finds most tokens are already right after one pass and extra loops sometimes break them, so it loops only on tokens a small decider flags as hard, improving reasoning at fixed size."
+        code: thu-nics/TaH
+      - title: "Parcae: Scaling Laws For Stable Looped Language Models"
+        arxiv: "2604.12946"
+        note: "Traces looped-model training instability to large spectral norms in the input-injection weights, constrains them, and fits scaling laws for stable looped language models."
+        code: sandyresearch/parcae
+      - title: "How Much Is One Recurrence Worth? Iso-Depth Scaling Laws for Looped Language Models"
+        arxiv: "2604.21106"
+        note: "Measures what a recurrence is worth: a 4-loop 410M model matches a 580M non-looped one, so looping trades compute for memory rather than coming free at matched training compute."
+        code: kschwethelm/looped-lm-scaling
+      - title: "LoopFormer: Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation"
+        arxiv: "2602.11451"
+        note: "Trains looped transformers on variable-length trajectories with a shortcut-consistency loss so a single model can run fewer or more loops to fit a compute budget."
+        code: armenjeddi/loopformer
+      - title: "SMELT: Scaling Laws for Compute-Matched MoE Looped Transformers"
+        arxiv: "2609.01343"
+        note: "Loops the middle half of an MoE's layers twice while matching FLOPs, parameters and KV cache to the baseline, saving 7% to 18% of training compute at the compute-optimal frontier up to 54B."
+      - title: "Memory-Efficient Looped Transformer: Decoupling Compute from Memory in Looped Language Models"
+        arxiv: "2605.07721"
+        note: "Keeps one learned, updated KV cache per layer shared across loops, so memory no longer grows with reasoning depth as it does in Ouro-style looped models."
+      - title: "Nanbeige4.2-3B: Unlocking Agentic Capabilities in a Compact Model"
+        arxiv: "2607.22083"
+        note: "A 3B agentic model pretrained on 28T tokens as a looped transformer, reporting wins over Qwen3.5-9B and Gemma 4 12B on agent benchmarks and pitched as a local assistant."
+      - title: "Dory1.0-4B: A Looped Normalized-GPT"
+        arxiv: "2611.03998"
+        note: "A 4B looped nGPT with elastic depth that keeps keys and values from the last loop only, so the KV cache does not grow with loop count; released with GGUF and NVFP4 checkpoints."
+      - title: "Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching"
+        arxiv: "2608.09444"
+        note: "Batches tokens that leave a looped model at different depths by re-forming batches between loop steps, making depth-adaptive inference work in a vLLM-style server for Ouro and Huginn."
+        code: kschwethelm/continuous-depth-batching
+  - title: "Recursive Reasoning Models"
+    description: "Tiny networks that refine a latent answer many times, evaluated on puzzles such as Sudoku, mazes and ARC-AGI."
+    items:
+      - title: "Hierarchical Reasoning Model"
+        arxiv: "2506.21734"
+        note: "A 27M-parameter model with slow and fast recurrent modules, trained on about 1,000 examples without pretraining, solves hard Sudoku and mazes and scores 40% on ARC-AGI-1."
+        code: sapientinc/HRM
+      - title: "Less is More: Recursive Reasoning with Tiny Networks"
+        arxiv: "2510.04871"
+        note: "Simplifies HRM to a single 2-layer network that recursively refines a latent and an answer, and with 7M parameters reaches 45% on ARC-AGI-1 and 8% on ARC-AGI-2."
+        code: SamsungSAILMontreal/TinyRecursiveModels
+      - title: "Universal Reasoning Model"
+        arxiv: "2512.14693"
+        note: "Finds the ARC-AGI gains of these models come mainly from recurrence and strong nonlinearity, then adds short convolutions and truncated backpropagation to a universal transformer to reach 53.8% on ARC-AGI-1."
+        code: UbiquantAI/URM
+  - title: "Analyses and Critiques"
+    items:
+      - title: "Hierarchical Reasoning Models: Perspectives and Misconceptions"
+        arxiv: "2510.00355"
+        note: "Re-examines HRM's design choices with ablations and alternative variants and clarifies common misreadings of what drives its puzzle results."
+      - title: "Are Your Reasoning Models Reasoning or Guessing? A Mechanistic Analysis of Hierarchical Reasoning Models"
+        arxiv: "2601.10679"
+        note: "Finds HRM can fail on puzzles with a single unknown cell, jumps to answers abruptly, and gets stuck at wrong fixed points, suggesting it often guesses rather than reasons step by step."
+      - title: "Tiny Recursive Models on ARC-AGI-1: Inductive Biases, Identity Conditioning, and Test-Time Compute"
+        arxiv: "2512.11847"
+        note: "Shows test-time augmentation and 1,000-sample voting add about 11 points to TRM's ARC-AGI-1 score and that it depends on puzzle-identity inputs, tempering claims about tiny recursive models."
+      - title: "Latent Chain-of-Thought? Decoding the Depth-Recurrent Transformer"
+        arxiv: "2507.02199"
+        note: "Probes Huginn-3.5B and finds little interpretable latent chain-of-thought and only marginal gains from more recurrence on arithmetic, well short of explicit chain-of-thought."
+        code: wenquanlu/huginn-latent-cot

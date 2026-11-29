@@ -1,0 +1,255 @@
+id: image-video
+title: Image & Video Generation
+description: >-
+  Apps, engines, trainers and open-weight models for generating and editing images and video on
+  your own GPU or Mac.
+sections:
+  - title: UIs & Apps
+    items:
+      - name: ComfyUI
+        repo: Comfy-Org/ComfyUI
+        url: https://www.comfy.org
+        description: Node-graph UI, API and backend for image, video, audio and 3D diffusion models, usually the first tool to support new open models.
+        hardware: [nvidia, amd, intel, apple, cpu]
+      - name: Stable Diffusion web UI (AUTOMATIC1111)
+        repo: AUTOMATIC1111/stable-diffusion-webui
+        description: Gradio web UI for Stable Diffusion 1.x and SDXL with txt2img, img2img, inpainting and a large extension ecosystem.
+        hardware: [nvidia, amd, intel, apple, cpu]
+        note: No commits on the main branch since July 2024; newer model families need Forge, SD.Next or ComfyUI.
+      - name: Stable Diffusion WebUI Forge
+        repo: lllyasviel/stable-diffusion-webui-forge
+        description: A1111-compatible web UI rebuilt for lower VRAM use and faster loading, with FLUX and GGUF model support.
+        hardware: [nvidia, amd, apple]
+        note: Updates slowed after mid-2025; community forks such as Forge Neo and reForge carry it forward.
+      - name: InvokeAI
+        repo: invoke-ai/InvokeAI
+        description: Image generation studio with a layered canvas, node workflows and a model manager for SD, SDXL, FLUX and newer models.
+        hardware: [nvidia, amd, apple]
+      - name: SD.Next
+        repo: vladmandic/sdnext
+        description: All-in-one web UI for image and video generation that supports many model families and backends, including ROCm, ZLUDA, OpenVINO and Apple.
+        hardware: [nvidia, amd, intel, apple, cpu]
+      - name: Fooocus
+        repo: lllyasviel/Fooocus
+        description: Prompt-first SDXL generator with style presets and few settings, built to be usable without tuning samplers or pipelines.
+        hardware: [nvidia, amd, apple]
+        note: In limited long-term support with bug fixes only; SDXL models only.
+      - name: SwarmUI
+        repo: mcmonkeyprojects/SwarmUI
+        description: Web UI with a simple generate tab on top of a ComfyUI backend, full node access, and job distribution across several GPUs.
+        hardware: [nvidia, amd, apple]
+      - name: Krita AI Diffusion
+        repo: Acly/krita-ai-diffusion
+        description: Krita plugin for inpainting, outpainting, live painting and upscaling, driving a local or remote ComfyUI server.
+        hardware: [nvidia, amd, apple, cpu]
+      - name: Draw Things
+        repo: drawthingsai/draw-things-community
+        url: https://drawthings.ai
+        description: Free macOS and iOS app that runs SD, FLUX, Wan, Qwen-Image and other models locally through its own Metal implementations.
+        hardware: [apple, mobile]
+        closed: true
+        note: The app is closed source; the repo publishes its model, sampler, trainer and gRPC server code.
+      - name: Stability Matrix
+        repo: LykosAI/StabilityMatrix
+        description: Desktop package manager that installs and updates ComfyUI, Forge, SD.Next and other UIs with one shared model library.
+        hardware: [nvidia, amd, apple]
+      - name: WanGP
+        repo: deepbeepmeep/WanGP
+        description: Low-VRAM web app for Wan, HunyuanVideo, LTX and other video models, with some models running in 4 to 8 GB of VRAM.
+        hardware: [nvidia]
+        note: GitHub labels it a fork of Wan2.1; it is a separate app that runs many model families.
+
+  - title: Engines, Libraries & Trainers
+    items:
+      - name: Diffusers
+        repo: huggingface/diffusers
+        description: Python library of pipelines for image, video and audio diffusion models, with CPU offload, quantization backends and LoRA loading.
+        hardware: [nvidia, amd, apple, intel, cpu]
+      - name: stable-diffusion.cpp
+        repo: leejet/stable-diffusion.cpp
+        description: C/C++ inference for SD, FLUX, Wan, Qwen-Image, Z-Image and other diffusion models with GGUF quants, in the style of llama.cpp.
+        strengths: No Python stack, quantized weights, and CUDA, Vulkan, Metal, SYCL, OpenCL and CPU backends.
+        hardware: [nvidia, amd, intel, apple, cpu, vulkan]
+      - name: MFLUX
+        repo: mflux-community/mflux
+        description: MLX ports of FLUX, FLUX.2, Qwen-Image, Z-Image and other image models for Apple silicon, with quantization and LoRA support.
+        hardware: [apple]
+      - name: Nunchaku
+        repo: nunchux-ai/nunchaku
+        description: Inference engine for 4-bit SVDQuant diffusion models such as FLUX, Qwen-Image and Z-Image, with ComfyUI nodes and LoRA support.
+        strengths: 4-bit weights and activations shrink FLUX-class models about 3.5x versus BF16; INT4 kernels plus NVFP4 on RTX 50-series.
+        hardware: [nvidia]
+      - name: ComfyUI-Manager
+        repo: Comfy-Org/ComfyUI-Manager
+        description: ComfyUI extension that installs, updates and disables custom nodes and downloads models from inside the UI.
+      - name: ComfyUI-GGUF
+        repo: city96/ComfyUI-GGUF
+        description: ComfyUI loader nodes for GGUF-quantized diffusion models and text encoders, used to fit FLUX, Wan and similar models into less VRAM.
+      - name: SageAttention
+        repo: thu-ml/SageAttention
+        description: Quantized attention kernels that speed up video and image diffusion inference on NVIDIA GPUs as a drop-in replacement for SDPA.
+        hardware: [nvidia]
+      - name: LightX2V
+        repo: ModelTC/LightX2V
+        description: Inference framework for Wan, Qwen-Image and other image and video models with step distillation, quantization and offloading for consumer GPUs.
+        hardware: [nvidia]
+      - name: DiffSynth-Studio
+        repo: modelscope/DiffSynth-Studio
+        description: ModelScope's diffusion engine and trainer for Qwen-Image, Wan, FLUX and Z-Image, with layer-by-layer offload for low-VRAM inference.
+        hardware: [nvidia]
+      - name: sd-scripts
+        repo: kohya-ss/sd-scripts
+        description: Kohya's training scripts for LoRA, DreamBooth and full fine-tunes of SD 1.x, SDXL, SD3 and FLUX.1 image models.
+        hardware: [nvidia]
+      - name: Musubi Tuner
+        repo: kohya-ss/musubi-tuner
+        description: LoRA training scripts for HunyuanVideo, Wan, FramePack, FLUX.2, Qwen-Image, Z-Image and MiniMax H3, with memory-saving options.
+        hardware: [nvidia]
+      - name: OneTrainer
+        repo: Nerogar/OneTrainer
+        description: Training app with GUI and CLI for LoRA and full fine-tunes of many image and video diffusion models.
+        hardware: [nvidia, amd]
+      - name: AI Toolkit
+        repo: ostris/ai-toolkit
+        description: LoRA and fine-tuning toolkit with a web UI for FLUX, FLUX.2, Qwen-Image, Wan and other diffusion models on consumer GPUs.
+        hardware: [nvidia]
+      - name: cache-dit
+        repo: vipshop/cache-dit
+        description: PyTorch inference engine for diffusion transformers that combines step caching, parallelism, quantization and CPU offload, with Diffusers integration.
+        hardware: [nvidia]
+
+  - title: Open Video Models
+    description: Official repositories of open-weight video models; most also run in ComfyUI or Diffusers.
+    items:
+      - name: Wan 2.2
+        repo: Wan-Video/Wan2.2
+        description: Alibaba's Apache-2.0 video models, from a 5B text/image-to-video model for 24 GB cards to 14B MoE models with animation and speech-to-video.
+        hardware: [nvidia]
+      - name: HunyuanVideo 1.5
+        repo: Tencent-Hunyuan/HunyuanVideo-1.5
+        description: Tencent's 8.3B text- and image-to-video model, needing about 14 GB of VRAM with offloading.
+        hardware: [nvidia]
+      - name: LTX-2
+        repo: Lightricks/LTX-2
+        description: Inference and LoRA training package for Lightricks' LTX-2.x models, which generate video with synchronized audio, with FP8 and offload options.
+        hardware: [nvidia]
+        note: Earlier LTX-Video 0.9 models live in Lightricks/LTX-Video.
+      - name: MiniMax H3
+        repo: MiniMax-AI/MiniMax-H3
+        hf: MiniMaxAI/MiniMax-H3
+        description: Open-weight 33B omni-modal model that makes up to 15-second clips with stereo audio from text, image, video and audio inputs.
+        hardware: [nvidia]
+        note: MiniMax H3 Community License; read its terms before use.
+      - name: FramePack
+        repo: lllyasviel/FramePack
+        description: Next-frame-section video diffusion that makes minute-long image-to-video clips with a 13B model on GPUs with 6 GB of VRAM.
+        hardware: [nvidia]
+      - name: LongCat-Video
+        repo: meituan-longcat/LongCat-Video
+        description: Meituan's 13.6B model for text-to-video, image-to-video and video continuation, aimed at minutes-long output.
+        hardware: [nvidia]
+      - name: SkyReels V2
+        repo: SkyworkAI/SkyReels-V2
+        description: Diffusion-forcing video models at 1.3B and 14B for unbounded-length generation; the 1.3B needs about 15 GB of VRAM at 540p.
+        hardware: [nvidia]
+      - name: CogVideoX
+        repo: zai-org/CogVideo
+        description: Zhipu's CogVideoX text- and image-to-video models; the 5B version runs in Diffusers from about 10 GB of VRAM, or 7 GB with INT8.
+        hardware: [nvidia]
+      - name: Mochi 1
+        repo: genmoai/mochi
+        description: Genmo's 10B Apache-2.0 text-to-video model; the reference code wants about 60 GB on one GPU, while ComfyUI fits it under 20 GB.
+        hardware: [nvidia]
+      - name: InfiniteTalk
+        repo: MeiGen-AI/InfiniteTalk
+        description: Audio-driven model that dubs a video or animates a still image into a talking, gesturing person at any length, with a low-VRAM mode.
+        hardware: [nvidia]
+
+  - title: Open Image Models
+    description: Official repositories of open-weight image generation and editing models.
+    items:
+      - name: FLUX.1
+        repo: black-forest-labs/flux
+        hf: black-forest-labs/FLUX.1-dev
+        description: Reference inference code for Black Forest Labs' 12B FLUX.1 [dev], [schnell] and Kontext generation and editing models.
+        hardware: [nvidia]
+      - name: FLUX.2
+        repo: black-forest-labs/flux2
+        hf: black-forest-labs/FLUX.2-dev
+        description: Inference code for FLUX.2, the 32B [dev] model and the 4B and 9B [klein] models for generation and multi-reference editing.
+        hardware: [nvidia]
+        note: Only the 4B [klein] models are Apache-2.0; the others use a non-commercial license.
+      - name: FLUX 3 Image Klein
+        repo: black-forest-labs/flux-3-image-klein
+        hf: black-forest-labs/flux-3-image-klein
+        description: Black Forest Labs' 5.6B open-weight model for generation and editing with up to ten references, up to 4K; int8 files fit 8 GB GPUs.
+        hardware: [nvidia]
+        note: Released October 2026 under the FLUX Kommunity License.
+      - name: Stable Diffusion XL (generative-models)
+        repo: Stability-AI/generative-models
+        hf: stabilityai/stable-diffusion-xl-base-1.0
+        description: Stability AI's reference code for SDXL and Stable Video Diffusion; SDXL remains the base of many community fine-tunes.
+        hardware: [nvidia]
+      - name: Qwen-Image
+        repo: QwenLM/Qwen-Image
+        hf: Qwen/Qwen-Image
+        description: Alibaba's 20B Apache-2.0 image generation and editing model, strong at rendering text; DiffSynth offload runs it in about 4 GB of VRAM.
+        hardware: [nvidia]
+      - name: Qwen-Image 2.1
+        repo: QwenLM/Qwen-Image-2.1
+        hf: Qwen/Qwen-Image-2.1
+        description: Unified text-to-image and editing model with a 7B visual generator and an 8-step Turbo checkpoint.
+        hardware: [nvidia]
+        note: Qwen Research License; not for commercial use.
+      - name: Z-Image
+        repo: Tongyi-MAI/Z-Image
+        hf: Tongyi-MAI/Z-Image-Turbo
+        description: Alibaba Tongyi's 6B Apache-2.0 image models; the 8-step Turbo variant fits on 16 GB consumer GPUs and runs in stable-diffusion.cpp.
+        hardware: [nvidia, amd, apple]
+      - name: HiDream-I1
+        repo: HiDream-ai/HiDream-I1
+        description: MIT-licensed 17B text-to-image model that uses Llama 3.1 8B among its text encoders.
+        hardware: [nvidia]
+      - name: HunyuanImage 3.0
+        repo: Tencent-Hunyuan/HunyuanImage-3.0
+        description: Tencent's 80B MoE (13B active) native multimodal image model; the reference setup asks for three or more 80 GB GPUs.
+        hardware: [nvidia]
+      - name: Ideogram 4
+        repo: ideogram-oss/ideogram4
+        description: Ideogram's 9.3B open-weight image model for text-heavy designs and layouts, shipped as nf4 and fp8 quantized weights.
+        hardware: [nvidia]
+        note: Non-commercial license.
+      - name: MOSS-Image
+        repo: OpenMOSS/MOSS-Image
+        description: OpenMOSS's 5B Apache-2.0 diffusion transformer with a Qwen3.5-9B text encoder, aimed at text rendering, layouts and easy fine-tuning.
+        hardware: [nvidia, apple]
+      - name: SANA
+        repo: NVlabs/Sana
+        description: NVIDIA's linear-attention image and video models (SANA, SANA-Sprint, SANA-Video) built for fast high-resolution generation on modest GPUs.
+        hardware: [nvidia]
+      - name: OmniGen2
+        repo: VectorSpaceLab/OmniGen2
+        description: Unified model for text-to-image, instruction editing and subject-driven generation; sequential CPU offload brings VRAM under 3 GB.
+        hardware: [nvidia]
+      - name: Chroma
+        url: https://huggingface.co/lodestones/Chroma1-HD
+        hf: lodestones/Chroma1-HD
+        description: Apache-2.0 8.9B community model pruned from FLUX.1 [schnell] and heavily retrained, released as an open base for fine-tuning.
+        hardware: [nvidia]
+
+  - title: 3D Generation
+    description: Open models that turn an image or a prompt into a textured 3D mesh.
+    items:
+      - name: Hunyuan3D 2
+        repo: Tencent-Hunyuan/Hunyuan3D-2
+        description: Tencent's image-to-3D model that generates a shape, then a texture; shape alone needs about 6 GB of VRAM, both about 16 GB.
+        hardware: [nvidia]
+        note: Hunyuan3D 2.1 (Tencent-Hunyuan/Hunyuan3D-2.1) adds PBR materials and training code.
+      - name: TRELLIS
+        repo: microsoft/TRELLIS
+        description: Microsoft's structured-latent model for image- and text-to-3D that outputs meshes, Gaussians or radiance fields; needs a 16 GB NVIDIA GPU.
+        hardware: [nvidia]
+      - name: TRELLIS.2
+        repo: microsoft/TRELLIS.2
+        description: 4B-parameter successor to TRELLIS using sparse voxels for higher-resolution image-to-3D meshes with PBR materials; needs a 24 GB NVIDIA GPU.
+        hardware: [nvidia]
