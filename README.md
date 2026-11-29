@@ -4,7 +4,7 @@
 
 > A curated list for running AI on your own hardware: inference engines and what each is best at, recipes for specific models and machines, the tools and harnesses around them, and the research behind it.
 
-**735** projects and guides · **458** [papers](papers/README.md) · **59** [learning resources](papers/learning.md) · numbers refreshed **2026-11-29**
+**736** projects and guides · **458** [papers](papers/README.md) · **59** [learning resources](papers/learning.md) · numbers refreshed **2026-11-29**
 
 Each section is ordered by GitHub stars (⭐), then Hugging Face likes (❤️); links with neither come last, alphabetically. Stars measure attention, not quality: read the strengths before you pick. `closed source` marks software you cannot inspect; `archived` marks an upstream that no longer takes changes.
 
@@ -145,6 +145,7 @@ Per-model commands, sampling settings and quant choices, usually updated on rele
 - [gpt-oss in the OpenAI Cookbook](https://developers.openai.com/cookbook/topic/gpt-oss) - OpenAI's articles on running gpt-oss with Ollama, LM Studio, vLLM and Transformers, fine-tuning it, and handling its raw chain of thought.
 - [ik_llama.cpp Quick-Start Guide](https://github.com/ikawrakow/ik_llama.cpp/discussions/258) - Community guide to building ik_llama.cpp and running large MoE models with its quant types and hybrid CPU-GPU offload. *Runs on:* NVIDIA, CPU.
 - [KTransformers Tutorials](https://github.com/kvcache-ai/ktransformers/tree/main/doc/en) - Per-model guides for running DeepSeek, Kimi, Qwen and MiniMax MoE models with experts on CPU and attention on GPU. *Runs on:* NVIDIA, CPU.
+- [Mia's AI Lab Recipes](https://github.com/MiaAI-Lab?tab=repositories) - Per-model recipe repos with launch scripts, patches and dated benchmark results for DGX Spark clusters and consumer NVIDIA cards, on vLLM, SGLang, TensorFold and EXL3. *Quantized weights for several recipes are on Hugging Face under Mia-AiLab.*
 - [Qwen Documentation](https://qwen.readthedocs.io/en/latest/) - Official Qwen docs with run-locally pages for llama.cpp, Ollama, MLX and LM Studio, plus quantization and vLLM or SGLang deployment.
 - [Running gpt-oss with llama.cpp](https://github.com/ggml-org/llama.cpp/discussions/15396) - Live maintainer guide to running gpt-oss-20b and 120b with llama.cpp on a wide range of hardware, with recommended flags and speeds.
 - [SGLang Cookbook](https://docs.sglang.io/cookbook/intro) - Community-maintained SGLang recipes for language, diffusion and action models, grouped by model, hardware and use case. *Runs on:* NVIDIA, AMD.

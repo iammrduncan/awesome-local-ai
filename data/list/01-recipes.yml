@@ -39,6 +39,10 @@ sections:
         url: https://github.com/ikawrakow/ik_llama.cpp/discussions/258
         description: Community guide to building ik_llama.cpp and running large MoE models with its quant types and hybrid CPU-GPU offload.
         hardware: [nvidia, cpu]
+      - name: Mia's AI Lab Recipes
+        url: https://github.com/MiaAI-Lab?tab=repositories
+        description: "Per-model recipe repos with launch scripts, patches and dated benchmark results for DGX Spark clusters and consumer NVIDIA cards, on vLLM, SGLang, TensorFold and EXL3."
+        note: Quantized weights for several recipes are on Hugging Face under Mia-AiLab.
   - title: Hardware Playbooks
     items:
       - name: DGX Spark Playbooks
