@@ -4,7 +4,7 @@
 
 > A curated list for running AI on your own hardware: inference engines and what each is best at, recipes for specific models and machines, the tools and harnesses around them, and the research behind it.
 
-**736** projects and guides · **458** [papers](papers/README.md) · **59** [learning resources](papers/learning.md) · numbers refreshed **2026-11-29**
+**737** projects and guides · **458** [papers](papers/README.md) · **59** [learning resources](papers/learning.md) · numbers refreshed **2026-11-29**
 
 Each section is ordered by GitHub stars (⭐), then Hugging Face likes (❤️); links with neither come last, alphabetically. Stars measure attention, not quality: read the strengths before you pick. `closed source` marks software you cannot inspect; `archived` marks an upstream that no longer takes changes.
 
@@ -261,6 +261,7 @@ Engines from 2026 that support a short list of current open models and tune each
 | [Lucebox](https://www.lucebox.com) | ⭐ 3k | Inference engine for AMD Radeon AI PRO R9700 and Ryzen AI MAX+ (Strix Halo), alone or paired in one machine. | HIP kernels tuned for RDNA4 and RDNA3.5; attention and hot experts on the R9700 with other experts on Strix Halo; per-model speculative decoding; paged attention and batching. | AMD, NVIDIA |
 | [TensorFold](https://tensorfold.dev) | ⭐ 2.5k | Zig inference server for Apple Silicon (Metal) and NVIDIA (CUDA) that serves a qualified list of checkpoints without Python. *First released in June 2026; it serves only the model families it implements natively, listed in its supported-models table.* | Native MLX 4-bit, NVFP4 and EXL3 loading; MTP and DFlash drafts; tensor parallel across linked Macs or GB10s; OpenAI, Responses and Anthropic APIs. | Apple, NVIDIA |
 | [tensorless](https://github.com/iammrduncan/tensorless) | ⭐ 7 | Launcher and llama.cpp-based engine for the 16 GB Tesla P100 that serves models quantized for that card, with kernels written for Pascal. | Runs 27B-class models on a card that costs about $100 used; each recipe ships its measured decode and prefill speeds; one command pulls, verifies and serves an OpenAI-compatible API. | NVIDIA |
+| [Inkwell](https://github.com/ash-eriga/inkwell) | ⭐ 0 | Rust and CUDA engine for Inkling-2 MoE models in EXL3 and GGUF, with an OpenAI-compatible server and terminal chat. *Serves only Inkling-2 models; Linux x86_64 with CUDA 12.* | INT8 dp4a kernels tuned for Pascal (GTX 1060 6 GB, Tesla P100); Tensor Core paths on Turing and newer; quantized KV cache fits 64K context in 6 GB. | NVIDIA |
 
 ### Vendor Runtimes
 

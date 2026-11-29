@@ -7295,6 +7295,15 @@
    "pushed_at": "2026-05-18T06:50:45Z",
    "stars": 8288
   },
+  "ash-eriga/inkwell": {
+   "archived": false,
+   "canonical": "ash-eriga/inkwell",
+   "description": "Standalone Rust + CUDA EXL3 inference engine for Inkling-2 MoE models on consumer GPUs (Pascal SM61 tuned, SM75+ experimental)",
+   "fetched": "2026-11-29T22:39:55Z",
+   "fork": false,
+   "pushed_at": "2026-11-29T02:00:09Z",
+   "stars": 0
+  },
   "ashhart/tensorfold": {
    "archived": false,
    "canonical": "ashhart/TensorFold",
