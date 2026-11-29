@@ -4,6 +4,12 @@ description: >-
   Where people running models at home trade benchmarks, builds and settings, and the newsletters
   that follow open-weight releases closely.
 sections:
+  - title: This List's Community
+    description: Where this list is maintained. Suggestions and corrections are welcome there or as a GitHub issue.
+    items:
+      - name: Hackers in the Loop
+        url: https://discord.gg/3Qs2uejUf9
+        description: Discord community of this list's maintainer, for building local AI together, from tensorless P100 results to Thermite autoresearch runs and fxbot.
   - title: Subreddits
     items:
       - name: r/LocalLLaMA

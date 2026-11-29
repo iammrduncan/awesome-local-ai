@@ -4,7 +4,7 @@
 
 > A curated list for running AI on your own hardware: inference engines and what each is best at, recipes for specific models and machines, the tools and harnesses around them, and the research behind it.
 
-**734** projects and guides · **458** [papers](papers/README.md) · **59** [learning resources](papers/learning.md) · numbers refreshed **2026-11-29**
+**735** projects and guides · **458** [papers](papers/README.md) · **59** [learning resources](papers/learning.md) · numbers refreshed **2026-11-29**
 
 Each section is ordered by GitHub stars (⭐), then Hugging Face likes (❤️); links with neither come last, alphabetically. Stars measure attention, not quality: read the strengths before you pick. `closed source` marks software you cannot inspect; `archived` marks an upstream that no longer takes changes.
 
@@ -119,6 +119,7 @@ Each section is ordered by GitHub stars (⭐), then Hugging Face likes (❤️);
   - [Speech, Vision & Embeddings](#speech-vision--embeddings)
   - [Hardware & Throughput](#hardware--throughput)
 - [Communities & News](#communities--news)
+  - [This List's Community](#this-lists-community)
   - [Subreddits](#subreddits)
   - [Discord Servers](#discord-servers)
   - [Forums](#forums)
@@ -1327,6 +1328,12 @@ Sites that rank models by quality, speed or price, useful for choosing which ope
 ## Communities & News
 
 Where people running models at home trade benchmarks, builds and settings, and the newsletters that follow open-weight releases closely.
+
+### This List's Community
+
+Where this list is maintained. Suggestions and corrections are welcome there or as a GitHub issue.
+
+- [Hackers in the Loop](https://discord.gg/3Qs2uejUf9) - Discord community of this list's maintainer, for building local AI together, from tensorless P100 results to Thermite autoresearch runs and fxbot.
 
 ### Subreddits
 
