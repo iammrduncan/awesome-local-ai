@@ -4,7 +4,7 @@
 
 > A curated list for running AI on your own hardware: inference engines and what each is best at, recipes for specific models and machines, the tools and harnesses around them, and the research behind it.
 
-**736** projects and guides · **458** [papers](papers/README.md) · **59** [learning resources](papers/learning.md) · numbers refreshed **2026-11-29**
+**736** projects and guides · **458** [papers](papers/README.md) · **59** [learning resources](papers/learning.md) · numbers refreshed **2026-11-30**
 
 Each section is ordered by GitHub stars (⭐), then Hugging Face likes (❤️); links with neither come last, alphabetically. Stars measure attention, not quality: read the strengths before you pick. `closed source` marks software you cannot inspect; `archived` marks an upstream that no longer takes changes.
 
@@ -204,7 +204,7 @@ Engines that run many model families on the hardware most people own.
 
 | Project | Stars | What it is | Strengths | Runs on |
 | --- | --- | --- | --- | --- |
-| [llama.cpp](https://github.com/ggml-org/llama.cpp) | ⭐ 136.5k | C/C++ inference for GGUF models on nearly every CPU and GPU, with a built-in OpenAI-compatible server and chat UI. | GGUF K- and I-quants from 1.5 to 8 bits; partial GPU offload and tensor overrides that keep MoE experts in RAM; CUDA, HIP, Metal, Vulkan and SYCL backends; speculative decoding. | NVIDIA, AMD, Apple, Intel, CPU, Vulkan |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | ⭐ 136.8k | C/C++ inference for GGUF models on nearly every CPU and GPU, with a built-in OpenAI-compatible server and chat UI. | GGUF K- and I-quants from 1.5 to 8 bits; partial GPU offload and tensor overrides that keep MoE experts in RAM; CUDA, HIP, Metal, Vulkan and SYCL backends; speculative decoding. | NVIDIA, AMD, Apple, Intel, CPU, Vulkan |
 | [MLC LLM](https://github.com/mlc-ai/mlc-llm) | ⭐ 23.4k | Compiles models with Apache TVM into one engine for desktop GPUs, iOS and Android, with an OpenAI-compatible server. | One compiled model library across CUDA, ROCm, Metal, Vulkan and mobile GPUs; the Vulkan path covers AMD and Intel cards without vendor stacks; WebLLM reuses it in browsers. | NVIDIA, AMD, Apple, Intel, Vulkan, Mobile |
 | [mistral.rs](https://github.com/EricLBuehler/mistral.rs) | ⭐ 7.9k | Rust inference engine and server for text, vision and audio models, with Python and Rust SDKs. | Loads GGUF, GPTQ, AWQ, UQFF and safetensors; in-situ quantization (ISQ) of full-precision weights at load time; paged attention and prefix caching; OpenAI and Anthropic APIs. | NVIDIA, Apple, CPU |
 | [ExLlamaV3](https://github.com/turboderp-org/exllamav3) | ⭐ 1.9k | Inference library for consumer NVIDIA GPUs built around EXL3, a QTIP-based quantization format, with dynamic batching and speculative decoding. *ExLlamaV2 is archived; ExLlamaV3 is where development continues.* | EXL3 quants at fractional bitrates such as 2.5 or 4.0 bpw; 2-8-bit KV cache; tensor and expert parallel across mismatched GPUs; CPU offload for MoE; served through TabbyAPI. | NVIDIA |
@@ -215,7 +215,7 @@ Batched servers for many concurrent users or agents on one or more GPUs.
 
 | Project | Stars | What it is | Strengths | Runs on |
 | --- | --- | --- | --- | --- |
-| [vLLM](https://github.com/vllm-project/vllm) | ⭐ 97.8k | Serving engine with PagedAttention and continuous batching, the common default for multi-user OpenAI-compatible APIs. | Broad model and quant coverage (GPTQ, AWQ, FP8, NVFP4, MXFP4, GGUF); prefix caching; tensor, pipeline and expert parallel; plugins for Ascend, Apple Silicon and TPU. | NVIDIA, AMD, Intel, CPU, TPU |
+| [vLLM](https://github.com/vllm-project/vllm) | ⭐ 97.9k | Serving engine with PagedAttention and continuous batching, the common default for multi-user OpenAI-compatible APIs. | Broad model and quant coverage (GPTQ, AWQ, FP8, NVFP4, MXFP4, GGUF); prefix caching; tensor, pipeline and expert parallel; plugins for Ascend, Apple Silicon and TPU. | NVIDIA, AMD, Intel, CPU, TPU |
 | [SGLang](https://github.com/sgl-project/sglang) | ⭐ 39.2k | Serving framework for LLMs and VLMs with RadixAttention prefix caching, an overlap scheduler and fast structured output. | Reuses shared prefixes across agent and multi-turn requests; EAGLE and MTP speculation; prefill/decode disaggregation and wide expert parallel for DeepSeek-class MoE. | NVIDIA, AMD, Intel, Apple, CPU, TPU, NPU |
 | [MAX](https://docs.modular.com/max/) | ⭐ 30.2k | Modular's inference framework and server, built on Mojo kernels, serving Hugging Face models through an OpenAI-compatible endpoint. | Same container and kernel stack on NVIDIA and AMD datacenter GPUs; CPU serving; Apple Silicon GPUs run a subset of models. | NVIDIA, AMD, Apple, CPU |
 | [TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) | ⭐ 15.2k | NVIDIA's library for optimized LLM inference on NVIDIA GPUs, with a PyTorch-based API and in-flight batching. | Tuned for Hopper and Blackwell; NVFP4, FP8 and INT4 AWQ kernels; speculative decoding; serves through trtllm-serve, Triton or Dynamo. NVIDIA only. | NVIDIA |
@@ -231,7 +231,7 @@ Engines that use the unified memory and Metal GPU of M-series Macs.
 | --- | --- | --- | --- | --- |
 | [MLX](https://github.com/ml-explore/mlx) | ⭐ 29.3k | Apple's array framework for machine learning on Apple Silicon, with Python, Swift and C++ APIs. | Arrays live in shared CPU/GPU memory with no copies; lazy evaluation; distributed backends for multi-Mac setups; a CUDA backend also exists. | Apple, NVIDIA |
 | [mlx-lm](https://github.com/ml-explore/mlx-lm) | ⭐ 7.8k | MLX package to run, quantize and fine-tune LLMs on a Mac, with an OpenAI-compatible server. | Converts Hugging Face models to 2-8-bit MLX weights; thousands of ready conversions under mlx-community; LoRA fine-tuning; batched generation and prompt caching. | Apple |
-| [Splash](https://github.com/incoai/splash) | ⭐ 3k | Local inference engine and desktop app for Apple Silicon, serving GGUF models through OpenAI- and Anthropic-compatible APIs. | DFlash 2 speculative decoding with matched drafts, custom Metal kernels, automatic memory planning, prefix reuse and request batching. Needs an M3 or newer and macOS 26.4+. | Apple |
+| [Splash](https://github.com/incoai/splash) | ⭐ 3.1k | Local inference engine and desktop app for Apple Silicon, serving GGUF models through OpenAI- and Anthropic-compatible APIs. | DFlash 2 speculative decoding with matched drafts, custom Metal kernels, automatic memory planning, prefix reuse and request batching. Needs an M3 or newer and macOS 26.4+. | Apple |
 | [vLLM Metal](https://docs.vllm.ai/projects/vllm-metal/en/latest/) | ⭐ 2k | vLLM hardware plugin that runs vLLM on Apple Silicon with MLX as the compute backend. | vLLM's scheduler, paged attention and OpenAI server on a Mac; continuous batching for concurrent requests; speculative decoding; vLLM-Omni models. | Apple |
 | [ANEMLL](https://github.com/Anemll/Anemll) | ⭐ 1.7k | Converts LLMs to Core ML and runs them on the Apple Neural Engine, with Swift and Python reference apps. | Uses the Neural Engine instead of the GPU for low-power inference on Macs and iPhones; chunked models, weight deduplication and in-model argmax. | Apple, NPU, Mobile |
 
@@ -241,12 +241,12 @@ Engines that split a model across GPU, system RAM and sometimes SSD, mostly for 
 
 | Project | Stars | What it is | Strengths | Runs on |
 | --- | --- | --- | --- | --- |
-| [colibri](https://justvugg.github.io/colibri) | ⭐ 53.9k | Pure C engine that keeps the active part of a MoE model in RAM and reads experts from SSD on demand. | Runs MoE models with hundreds of billions of parameters (GLM-5.x, Kimi K3, DeepSeek V4 Flash) from published GGUF files, starting at 8 GB of RAM; CPU, Vulkan and CUDA. | CPU, Vulkan, NVIDIA |
-| [AirLLM](https://github.com/lyogavin/airllm) | ⭐ 43.6k | Python library that runs large models on small GPUs by loading one layer, or one routed expert, at a time from disk. | Lowest VRAM floor (70B in about 4 GB) without quantization; every forward pass streams weights from disk, so it suits offline and batch jobs, not chat. | NVIDIA, Apple, CPU |
-| [bitnet.cpp](https://github.com/microsoft/BitNet) | ⭐ 42.5k | Microsoft's inference framework for 1.58-bit ternary BitNet models, with lookup-table CPU kernels and a GPU kernel. | Lossless ternary I2_S and TL kernels on x86 and ARM CPUs; runs BitNet b1.58 2B4T and other ternary models with low memory and energy per token. | CPU, NVIDIA |
+| [colibri](https://justvugg.github.io/colibri) | ⭐ 54.1k | Pure C engine that keeps the active part of a MoE model in RAM and reads experts from SSD on demand. | Runs MoE models with hundreds of billions of parameters (GLM-5.x, Kimi K3, DeepSeek V4 Flash) from published GGUF files, starting at 8 GB of RAM; CPU, Vulkan and CUDA. | CPU, Vulkan, NVIDIA |
+| [AirLLM](https://github.com/lyogavin/airllm) | ⭐ 43.7k | Python library that runs large models on small GPUs by loading one layer, or one routed expert, at a time from disk. | Lowest VRAM floor (70B in about 4 GB) without quantization; every forward pass streams weights from disk, so it suits offline and batch jobs, not chat. | NVIDIA, Apple, CPU |
+| [bitnet.cpp](https://github.com/microsoft/BitNet) | ⭐ 42.6k | Microsoft's inference framework for 1.58-bit ternary BitNet models, with lookup-table CPU kernels and a GPU kernel. | Lossless ternary I2_S and TL kernels on x86 and ARM CPUs; runs BitNet b1.58 2B4T and other ternary models with low memory and energy per token. | CPU, NVIDIA |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) | ⭐ 19.7k | CPU-GPU heterogeneous inference and fine-tuning for large MoE models, with attention and hot experts on the GPU and the rest on CPU. | AMX, AVX-512 and AVX2 expert kernels (kt-kernel) that plug into SGLang; runs DeepSeek, Kimi, GLM and Qwen MoE models on one consumer GPU plus large system RAM. | NVIDIA, CPU |
 | [PowerInfer](https://github.com/Tiiny-AI/PowerInfer) | ⭐ 9.9k | CPU/GPU hybrid engine that keeps frequently activated neurons on the GPU and computes the rest on the CPU. | Exploits activation sparsity, so it needs sparsity-trained (ReLU) models such as TurboSparse, ProSparse or SmallThinker; built on llama.cpp; consumer NVIDIA and AMD GPUs. | NVIDIA, AMD, CPU |
-| [Magnitude](https://magnitude.dev) | ⭐ 9.2k | Rust inference engine with installers that tiers MoE experts across VRAM, RAM and NVMe SSD so large models run on everyday PCs. | Configures itself for the machine; per-model kernels; shared prefix caches for concurrent agents; Apple Silicon, NVIDIA, AMD, Intel or CPU only. | Apple, NVIDIA, AMD, Intel, CPU |
+| [Magnitude](https://magnitude.dev) | ⭐ 9.3k | Rust inference engine with installers that tiers MoE experts across VRAM, RAM and NVMe SSD so large models run on everyday PCs. | Configures itself for the machine; per-model kernels; shared prefix caches for concurrent agents; Apple Silicon, NVIDIA, AMD, Intel or CPU only. | Apple, NVIDIA, AMD, Intel, CPU |
 | [FastLLM](https://github.com/ztxz16/fastllm) | ⭐ 5.1k | C++ engine without a PyTorch dependency for dense and MoE models, with GPU, CPU, NUMA and disk hybrid placement. | --auto plans devices, expert cache and context; loads safetensors, AWQ, GGUF and EXL3; NUMA-aware CPU experts for DeepSeek-class models; OpenAI and Anthropic APIs. | NVIDIA, CPU |
 | [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) | ⭐ 3.4k | llama.cpp fork focused on CPU and hybrid CPU/CUDA speed, with extra quant types and features that often land before upstream. *Only the CPU and CUDA backends are fully maintained.* | IQK and trellis quants, row-interleaved repacking, MLA and FlashMLA for DeepSeek, fused MoE, graph-split multi-GPU; strong for big MoE models with experts in RAM. | CPU, NVIDIA |
 
@@ -256,7 +256,7 @@ Engines from 2026 that support a short list of current open models and tune each
 
 | Project | Stars | What it is | Strengths | Runs on |
 | --- | --- | --- | --- | --- |
-| [Strata](https://github.com/Niko1221/Strata) | ⭐ 49k | Hybrid engine with desktop and terminal apps for large MoE models such as Qwen3.8-Flash-Next on consumer PCs. | Busiest experts cached in VRAM and the rest computed on CPU from RAM at the same time; MTP drafts; CUDA, HIP, Intel Arc and Apple Silicon builds. | NVIDIA, AMD, Intel, Apple |
+| [Strata](https://github.com/Niko1221/Strata) | ⭐ 49.5k | Hybrid engine with desktop and terminal apps for large MoE models such as Qwen3.8-Flash-Next on consumer PCs. | Busiest experts cached in VRAM and the rest computed on CPU from RAM at the same time; MTP drafts; CUDA, HIP, Intel Arc and Apple Silicon builds. | NVIDIA, AMD, Intel, Apple |
 | [DwarfStar (ds4)](https://github.com/antirez/ds4) | ⭐ 24.5k | Small native engine for a few large MoE models (DeepSeek V4 Flash and PRO, GLM 5.x, Qwen3.8 Flash Next) using its own GGUF files. | SSD streaming for models larger than RAM; multi-GPU serving of DeepSeek V4 Flash on Ada cards; tensor parallel across two RDMA-linked Macs; Metal, CUDA and ROCm on Strix Halo. | Apple, NVIDIA, AMD |
 | [Lucebox](https://www.lucebox.com) | ⭐ 3k | Inference engine for AMD Radeon AI PRO R9700 and Ryzen AI MAX+ (Strix Halo), alone or paired in one machine. | HIP kernels tuned for RDNA4 and RDNA3.5; attention and hot experts on the R9700 with other experts on Strix Halo; per-model speculative decoding; paged attention and batching. | AMD, NVIDIA |
 | [TensorFold](https://tensorfold.dev) | ⭐ 2.5k | Zig inference server for Apple Silicon (Metal) and NVIDIA (CUDA) that serves a qualified list of checkpoints without Python. *First released in June 2026; it serves only the model families it implements natively, listed in its supported-models table.* | Native MLX 4-bit, NVFP4 and EXL3 loading; MTP and DFlash drafts; tensor parallel across linked Macs or GB10s; OpenAI, Responses and Anthropic APIs. | Apple, NVIDIA |
@@ -268,8 +268,8 @@ Runtimes maintained by hardware and platform vendors for their own devices.
 
 | Project | Stars | What it is | Strengths | Runs on |
 | --- | --- | --- | --- | --- |
-| [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) | ⭐ 631 | Intel's generative AI pipelines (LLM, VLM, speech, image) on the OpenVINO runtime, with C++, Python and Node.js APIs. | Main route to Intel NPUs and integrated GPUs on Core Ultra laptops; INT4/INT8 weight compression through NNCF; continuous batching; OpenVINO Model Server adds an OpenAI-compatible API. | Intel, CPU, NPU |
-| [LLM Scaler](https://github.com/intel/llm-scaler) | ⭐ 592 | Intel's container images of vLLM and ComfyUI tuned for Arc Pro B60 and B70 workstation GPUs. | Multi-GPU Arc Pro serving with FP8/INT4 online quantization, FP8 KV cache, MTP and LoRA; Intel's maintained LLM path since IPEX-LLM was archived. | Intel |
+| [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) | ⭐ 633 | Intel's generative AI pipelines (LLM, VLM, speech, image) on the OpenVINO runtime, with C++, Python and Node.js APIs. | Main route to Intel NPUs and integrated GPUs on Core Ultra laptops; INT4/INT8 weight compression through NNCF; continuous batching; OpenVINO Model Server adds an OpenAI-compatible API. | Intel, CPU, NPU |
+| [LLM Scaler](https://github.com/intel/llm-scaler) | ⭐ 593 | Intel's container images of vLLM and ComfyUI tuned for Arc Pro B60 and B70 workstation GPUs. | Multi-GPU Arc Pro serving with FP8/INT4 online quantization, FP8 KV cache, MTP and LoRA; Intel's maintained LLM path since IPEX-LLM was archived. | Intel |
 | [ONNX Runtime GenAI](https://onnxruntime.ai/docs/genai/) | — | Microsoft's generate() API on ONNX Runtime, handling tokenization, sampling and KV cache for ONNX-exported LLMs. | CPU, CUDA, DirectML and Windows ML execution providers, which reach NPUs on Copilot+ PCs; INT4 ONNX models from the model builder; C, C#, Python and Java APIs. | NVIDIA, AMD, Intel, CPU, NPU |
 
 ### Libraries & Minimal Engines
@@ -278,10 +278,10 @@ Frameworks other engines build on, and small engines that are easy to read.
 
 | Project | Stars | What it is | Strengths | Runs on |
 | --- | --- | --- | --- | --- |
-| [Transformers](https://github.com/huggingface/transformers) | ⭐ 169.3k | Hugging Face's reference model definitions for text, vision and audio models, which most engines port from. | First place new architectures appear; runs on CUDA, ROCm, MPS, XPU or CPU through PyTorch; transformers serve for quick tests. Slower than dedicated engines. | NVIDIA, AMD, Apple, Intel, CPU |
+| [Transformers](https://github.com/huggingface/transformers) | ⭐ 169.4k | Hugging Face's reference model definitions for text, vision and audio models, which most engines port from. | First place new architectures appear; runs on CUDA, ROCm, MPS, XPU or CPU through PyTorch; transformers serve for quick tests. Slower than dedicated engines. | NVIDIA, AMD, Apple, Intel, CPU |
 | [tinygrad](https://github.com/tinygrad/tinygrad) | ⭐ 34k | Small deep-learning framework with a JIT compiler and its own GPU drivers, used to run and train models. | Userspace drivers for AMD and NVIDIA GPUs without ROCm or CUDA runtimes; Metal, OpenCL, WebGPU and CPU backends; LLaMA-family examples. | NVIDIA, AMD, Apple, CPU |
-| [Candle](https://github.com/huggingface/candle) | ⭐ 21.4k | Minimal machine-learning framework in Rust from Hugging Face, with examples for LLMs, Whisper and diffusion models. | Small binaries without Python; CUDA, Metal, CPU and WebAssembly backends; GGUF loading; used by several Rust engines. | NVIDIA, Apple, CPU, Browser |
-| [ggml](https://github.com/ggml-org/ggml) | ⭐ 16.2k | Tensor library in C behind llama.cpp, whisper.cpp and stable-diffusion.cpp, with quantized types and many hardware backends. | Base for new local engines: GGUF format, integer quant kernels, CPU SIMD and CUDA, HIP, Metal, Vulkan and SYCL backends, no third-party dependencies. | NVIDIA, AMD, Apple, Intel, CPU, Vulkan |
+| [Candle](https://github.com/huggingface/candle) | ⭐ 21.5k | Minimal machine-learning framework in Rust from Hugging Face, with examples for LLMs, Whisper and diffusion models. | Small binaries without Python; CUDA, Metal, CPU and WebAssembly backends; GGUF loading; used by several Rust engines. | NVIDIA, Apple, CPU, Browser |
+| [ggml](https://github.com/ggml-org/ggml) | ⭐ 16.3k | Tensor library in C behind llama.cpp, whisper.cpp and stable-diffusion.cpp, with quantized types and many hardware backends. | Base for new local engines: GGUF format, integer quant kernels, CPU SIMD and CUDA, HIP, Metal, Vulkan and SYCL backends, no third-party dependencies. | NVIDIA, AMD, Apple, Intel, CPU, Vulkan |
 | [CTranslate2](https://github.com/OpenNMT/CTranslate2) | ⭐ 4.8k | C++ and Python inference engine for Transformer models, used by faster-whisper and many translation tools. | INT8, INT16 and FP16 weights; fast CPU inference through oneDNN, MKL and ARM backends; batch reordering; backward-compatibility guarantees. | NVIDIA, CPU |
 
 **[⬆ back to top](#contents)**
@@ -303,14 +303,14 @@ One-command runners and desktop apps that bundle an inference engine with model 
 
 | Project | Stars | What it is | Strengths | Runs on |
 | --- | --- | --- | --- | --- |
-| [Ollama](https://ollama.com) | ⭐ 188.4k | Pulls and runs open models from its own library or Hugging Face behind a CLI and a local OpenAI- and Anthropic-compatible API. | Largest integration ecosystem; automatic GPU/CPU split, tagged model library, Modelfiles, and `ollama launch` to wire up coding agents. | NVIDIA, AMD, Apple, CPU, Vulkan |
+| [Ollama](https://ollama.com) | ⭐ 188.6k | Pulls and runs open models from its own library or Hugging Face behind a CLI and a local OpenAI- and Anthropic-compatible API. | Largest integration ecosystem; automatic GPU/CPU split, tagged model library, Modelfiles, and `ollama launch` to wire up coding agents. | NVIDIA, AMD, Apple, CPU, Vulkan |
 | [LocalAI](https://localai.io) | ⭐ 50.6k | Self-hosted OpenAI- and Anthropic-compatible server that runs text, image, speech and video models through pluggable backends such as llama.cpp, vLLM and MLX. | Widest modality coverage behind one API; model gallery, per-vendor GPU container images, built-in MCP client and server. | NVIDIA, AMD, Intel, Apple, CPU, Vulkan |
-| [llamafile](https://github.com/mozilla-ai/llamafile) | ⭐ 26.7k | Packs llama.cpp and model weights into one executable that runs on most operating systems and CPU architectures without installation. | One portable file per model via Cosmopolitan Libc; includes whisperfile for speech-to-text; strong CPU-only performance. | NVIDIA, AMD, Apple, CPU |
+| [llamafile](https://github.com/mozilla-ai/llamafile) | ⭐ 26.8k | Packs llama.cpp and model weights into one executable that runs on most operating systems and CPU architectures without installation. | One portable file per model via Cosmopolitan Libc; includes whisperfile for speech-to-text; strong CPU-only performance. | NVIDIA, AMD, Apple, CPU |
 | [KoboldCpp](https://github.com/LostRuins/koboldcpp) | ⭐ 12.4k | Single-file llama.cpp build with the KoboldAI web UI and KoboldAI-, OpenAI- and Ollama-compatible APIs. *Began as a llama.cpp fork, which is why GitHub labels it one; it is maintained as its own project.* | No install; bundles image generation, Whisper speech-to-text and TTS; context shifting for long chats; popular for fiction and roleplay. | NVIDIA, AMD, Apple, CPU, Vulkan |
 | [RamaLama](https://ramalama.ai) | ⭐ 3.1k | Runs and serves models inside OCI containers matched to the detected GPU, pulling from Hugging Face, Ollama or OCI registries. | Container isolation by default; llama.cpp, vLLM and MLX runtimes; Podman or Docker; images for CUDA, ROCm, Intel and Asahi. | NVIDIA, AMD, Intel, Apple, CPU, Vulkan |
 | [LlamaEdge](https://github.com/LlamaEdge/LlamaEdge) | ⭐ 1.7k | Runs GGUF models as portable WebAssembly apps on the WasmEdge runtime, including an OpenAI-compatible API server. | One cross-platform Wasm binary for every OS and GPU backend; small footprint suited to edge devices. | NVIDIA, Apple, CPU |
 | [TabbyAPI](https://github.com/theroyallab/tabbyAPI) | ⭐ 1.5k | OpenAI-compatible API server for the ExLlamaV2 and ExLlamaV3 engines, with model loading, switching and downloading over the API. | The standard way to serve EXL2 and EXL3 quants; speculative decoding, tool calling and LoRA loading on NVIDIA GPUs. | NVIDIA, AMD |
-| [Docker Model Runner](https://docs.docker.com/ai/model-runner/) | ⭐ 670 | Docker's built-in runner that pulls models as OCI artifacts and serves them through an OpenAI-compatible API from Docker Desktop or Engine. | Fits existing Docker and Compose workflows; llama.cpp, vLLM and SGLang backends; models published under Docker Hub's ai namespace. | NVIDIA, AMD, Apple, CPU, Vulkan |
+| [Docker Model Runner](https://docs.docker.com/ai/model-runner/) | ⭐ 669 | Docker's built-in runner that pulls models as OCI artifacts and serves them through an OpenAI-compatible API from Docker Desktop or Engine. | Fits existing Docker and Compose workflows; llama.cpp, vLLM and SGLang backends; models published under Docker Hub's ai namespace. | NVIDIA, AMD, Apple, CPU, Vulkan |
 | [Podman AI Lab](https://github.com/containers/podman-desktop-extension-ai-lab) | ⭐ 304 | Podman Desktop extension with a model catalog, playground and sample recipe apps, running inference servers as local containers. | GUI over containerized llama.cpp servers; ready-made sample applications to start from; no host Python setup. | NVIDIA, Apple, CPU |
 
 ### Desktop Apps
@@ -319,8 +319,8 @@ One-command runners and desktop apps that bundle an inference engine with model 
 | --- | --- | --- | --- | --- |
 | [GPT4All](https://www.nomic.ai/gpt4all) | ⭐ 77.3k | Desktop chat app and Python SDK from Nomic for running GGUF models on everyday PCs, with LocalDocs chat over local files. *No release since February 2025 and no commits since May 2025.* | Simple installer; Vulkan backend works on any GPU vendor; built-in document chat. | NVIDIA, AMD, Apple, CPU, Vulkan |
 | [Jan](https://jan.ai) | ⭐ 46.3k | Open-source desktop assistant that downloads and runs GGUF models through a bundled llama.cpp engine and serves them on a local OpenAI-compatible API. | Open-source alternative to LM Studio; MCP tools, optional cloud providers, CUDA, ROCm, Vulkan and Metal builds. | NVIDIA, AMD, Apple, CPU, Vulkan |
-| [Pinokio](https://pinokio.co) | ⭐ 8.4k | Desktop launcher that installs and runs open-source AI apps, such as ComfyUI and LLM servers, from one-click community scripts. | Sets up Python, CUDA and dependencies per app in isolated environments; large script catalog for image, audio and LLM tools. | NVIDIA, AMD, Apple, CPU |
-| [Atomic Chat](https://atomic.chat) | ⭐ 2.1k | Desktop app that runs GGUF and MLX models through bundled llama.cpp and MLX engines and exposes them on a local OpenAI-compatible server. | Ships recent decoding features early, such as MTP, EAGLE-3 and TurboQuant KV cache; can use Foundry Local or GenieX on Snapdragon. | NVIDIA, Apple, CPU, Vulkan |
+| [Pinokio](https://pinokio.co) | ⭐ 8.5k | Desktop launcher that installs and runs open-source AI apps, such as ComfyUI and LLM servers, from one-click community scripts. | Sets up Python, CUDA and dependencies per app in isolated environments; large script catalog for image, audio and LLM tools. | NVIDIA, AMD, Apple, CPU |
+| [Atomic Chat](https://atomic.chat) | ⭐ 2.2k | Desktop app that runs GGUF and MLX models through bundled llama.cpp and MLX engines and exposes them on a local OpenAI-compatible server. | Ships recent decoding features early, such as MTP, EAGLE-3 and TurboQuant KV cache; can use Foundry Local or GenieX on Snapdragon. | NVIDIA, Apple, CPU, Vulkan |
 | [LM Studio](https://lmstudio.ai) `closed source` | — | Free desktop app for finding, downloading and running GGUF and MLX models, with a chat UI, the `lms` CLI and an OpenAI-compatible server. | Model browser with hardware-fit hints; llama.cpp and MLX engines; headless llmster daemon for servers; parallel requests. | NVIDIA, AMD, Apple, CPU, Vulkan |
 | [Msty Studio](https://msty.ai) `closed source` | — | Freemium desktop AI workspace that installs and manages Ollama, llama.cpp or MLX services and mixes local and hosted models. | Side-by-side split chats across models; knowledge stacks for RAG; manages the local engine for you. | NVIDIA, AMD, Apple, CPU |
 
@@ -360,11 +360,11 @@ Web, desktop, mobile, browser and terminal chat front ends that talk to a model 
 
 Self-hosted web apps, usually run in Docker, that one or many users open in a browser.
 
-- [Open WebUI](https://github.com/open-webui/open-webui) ⭐ 159.8k - Self-hosted multi-user web UI for Ollama and OpenAI-compatible servers, with RAG, web search, tools, MCP, voice and model management. *Open WebUI License is BSD-3 plus a branding clause for deployments over 50 users.*
+- [Open WebUI](https://github.com/open-webui/open-webui) ⭐ 159.9k - Self-hosted multi-user web UI for Ollama and OpenAI-compatible servers, with RAG, web search, tools, MCP, voice and model management. *Open WebUI License is BSD-3 plus a branding clause for deployments over 50 users.*
 - [NextChat](https://github.com/ChatGPTNextWeb/NextChat) ⭐ 89k - Lightweight chat client as a web app or small Tauri desktop app, with MCP support; points at LocalAI, Ollama or any OpenAI-compatible server.
-- [LobeHub (LobeChat)](https://github.com/lobehub/lobehub) ⭐ 86.2k - Self-hosted chat and agent workspace, formerly LobeChat, with plugins, knowledge bases and MCP; supports Ollama and many hosted providers.
+- [LobeHub (LobeChat)](https://github.com/lobehub/lobehub) ⭐ 86.3k - Self-hosted chat and agent workspace, formerly LobeChat, with plugins, knowledge bases and MCP; supports Ollama and many hosted providers.
 - [TextGen (text-generation-webui)](https://github.com/oobabooga/textgen) ⭐ 47.8k - Gradio web UI with its own backends (llama.cpp, ik_llama.cpp, ExLlamaV3, Transformers) for chat and notebook modes, plus an OpenAI-compatible API. *Runs on:* NVIDIA, AMD, Apple, Vulkan, CPU.
-- [LibreChat](https://github.com/LibreChat-AI/LibreChat) ⭐ 47.6k - Multi-user ChatGPT-style web app with agents, MCP, code interpreter and file chat; connects to Ollama and other OpenAI-compatible endpoints alongside cloud providers.
+- [LibreChat](https://github.com/LibreChat-AI/LibreChat) ⭐ 47.7k - Multi-user ChatGPT-style web app with agents, MCP, code interpreter and file chat; connects to Ollama and other OpenAI-compatible endpoints alongside cloud providers.
 - [Hugging Face Chat UI](https://github.com/huggingface/chat-ui) ⭐ 11.1k - SvelteKit app behind HuggingChat that can be self-hosted against llama.cpp, Ollama or any OpenAI-compatible endpoint, with MCP tools.
 - [big-AGI](https://github.com/enricoros/big-AGI) ⭐ 7.2k - Web workspace for comparing models side by side ("Beam"), with personas and diagrams; connects to Ollama, LocalAI, LM Studio and cloud APIs.
 - [ClaraVerse](https://github.com/claraverse-space/ClaraVerse) ⭐ 3.9k - Self-hosted AI workspace with chat, multi-agent crews and a visual workflow builder; detects running Ollama and LM Studio models automatically.
@@ -376,14 +376,14 @@ Self-hosted web apps, usually run in Docker, that one or many users open in a br
 
 Native apps that keep chats on the device and connect to a local or remote model server.
 
-- [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) ⭐ 68.7k - Desktop app and Docker server for chatting with documents in workspaces, with agents and MCP; uses Ollama, LM Studio, llama.cpp or its built-in runtime.
+- [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) ⭐ 68.8k - Desktop app and Docker server for chatting with documents in workspaces, with agents and MCP; uses Ollama, LM Studio, llama.cpp or its built-in runtime.
 - [Cherry Studio](https://github.com/CherryHQ/cherry-studio) ⭐ 54k - Desktop client for Windows, macOS and Linux with assistants, knowledge bases, agents and MCP; works with Ollama, LM Studio and many cloud providers.
 - [Chatbox](https://github.com/chatboxai/chatbox) ⭐ 42.6k - Desktop and mobile chat client for Ollama and cloud APIs, with file and image input; this repo is the GPLv3 Community Edition.
 - [DeepChat](https://github.com/ThinkInAIXYZ/deepchat) ⭐ 6.4k - Local-first desktop agent client with MCP, skills and ACP support; connects to Ollama, LM Studio and cloud models.
 - [Enchanted](https://github.com/gluonfield/enchanted) ⭐ 6k - Native app for macOS, iOS and visionOS that chats with models served by Ollama on your own machine or network.
 - [5ire](https://github.com/nanbingxyz/5ire) ⭐ 5.4k - Cross-platform desktop assistant and MCP client with a local knowledge base; works with Ollama and the major hosted providers.
-- [Thunderbolt](https://github.com/thunderbird/thunderbolt) ⭐ 4.8k - Thunderbird team's cross-platform AI client for web, desktop and mobile that can be self-hosted and pointed at local or on-prem models.
 - [Kelivo](https://github.com/Chevey339/kelivo) ⭐ 4.8k - Flutter LLM client for Android, iOS, macOS, Windows and Linux with MCP, web search and workspaces; supports Ollama and OpenAI-compatible servers.
+- [Thunderbolt](https://github.com/thunderbird/thunderbolt) ⭐ 4.8k - Thunderbird team's cross-platform AI client for web, desktop and mobile that can be self-hosted and pointed at local or on-prem models.
 - [Open WebUI Desktop](https://github.com/open-webui/desktop) ⭐ 3.3k - Desktop app that installs, updates and starts Open WebUI on your computer and opens it in its own window.
 - [Conduit](https://github.com/cogwheel0/conduit) ⭐ 2.5k - Native iOS and Android client for an Open WebUI server, also able to talk directly to Ollama and OpenAI-compatible endpoints. *Runs on:* Mobile.
 - [Witsy](https://github.com/Kochava-Studios/witsy) ⭐ 2k - Desktop assistant and MCP client with prompt shortcuts, voice and document chat; bring your own keys or use Ollama and LM Studio locally.
@@ -395,8 +395,8 @@ Native apps that keep chats on the device and connect to a local or remote model
 
 Front ends built around characters, lorebooks, long-form stories and text editing.
 
-- [SillyTavern](https://github.com/SillyTavern/SillyTavern) ⭐ 36.2k - Roleplay-focused frontend with character cards, lorebooks, group chats and extensions; connects to KoboldCpp, llama.cpp, Ollama, TabbyAPI and cloud APIs.
-- [Writing Tools](https://github.com/theJayTea/WritingTools) ⭐ 2.5k - System-wide hotkey assistant for proofreading and rewriting selected text in any app, using Ollama, MLX or OpenAI-compatible local servers.
+- [SillyTavern](https://github.com/SillyTavern/SillyTavern) ⭐ 36.3k - Roleplay-focused frontend with character cards, lorebooks, group chats and extensions; connects to KoboldCpp, llama.cpp, Ollama, TabbyAPI and cloud APIs.
+- [Writing Tools](https://github.com/theJayTea/WritingTools) ⭐ 2.6k - System-wide hotkey assistant for proofreading and rewriting selected text in any app, using Ollama, MLX or OpenAI-compatible local servers.
 - [RisuAI](https://github.com/kwaroran/Risuai) ⭐ 1.9k - Cross-platform roleplay app with lorebooks, emotion images, regex scripts, plugins and translators; connects to text-generation-webui and many hosted APIs.
 - [Agnai](https://github.com/agnaistic/agnai) ⭐ 796 - Multi-user, multi-character roleplay chat web app with memory books; works with KoboldCpp and other Kobold-API servers, AI Horde and hosted APIs.
 - [mikupad](https://github.com/lmg-anon/mikupad) ⭐ 757 - Single-HTML-file text completion editor for writing with base models, with token probabilities; talks to llama.cpp, KoboldCpp, text-generation-webui or OpenAI-compatible servers.
@@ -418,15 +418,15 @@ Coding agents, editor assistants and general computer-use agents that you can po
 
 ### CLI Coding Agents
 
-- [OpenCode](https://github.com/anomalyco/opencode) ⭐ 229.8k - Terminal, desktop and IDE coding agent; local models through Ollama, LM Studio, llama.cpp or any OpenAI-compatible provider set in opencode.json.
-- [Claude Code](https://code.claude.com/docs/en/overview) ⭐ 157.4k `closed source` - Anthropic's terminal coding agent; reaches local models by setting ANTHROPIC_BASE_URL to the Anthropic-compatible API in Ollama or llama-server. *Its long system prompt makes first responses slow on local hardware.*
-- [Codex CLI](https://github.com/openai/codex) ⭐ 136.7k - OpenAI's terminal coding agent; the --oss flag runs it on Ollama or LM Studio, and custom model_providers reach other OpenAI-compatible servers.
-- [Pi](https://github.com/earendil-works/pi) ⭐ 124.5k - Minimal terminal coding agent with a small system prompt and extension API; built-in llama.cpp router support, plus models.json entries for Ollama, LM Studio or vLLM.
+- [OpenCode](https://github.com/anomalyco/opencode) ⭐ 230.2k - Terminal, desktop and IDE coding agent; local models through Ollama, LM Studio, llama.cpp or any OpenAI-compatible provider set in opencode.json.
+- [Claude Code](https://code.claude.com/docs/en/overview) ⭐ 157.6k `closed source` - Anthropic's terminal coding agent; reaches local models by setting ANTHROPIC_BASE_URL to the Anthropic-compatible API in Ollama or llama-server. *Its long system prompt makes first responses slow on local hardware.*
+- [Codex CLI](https://github.com/openai/codex) ⭐ 136.9k - OpenAI's terminal coding agent; the --oss flag runs it on Ollama or LM Studio, and custom model_providers reach other OpenAI-compatible servers.
+- [Pi](https://github.com/earendil-works/pi) ⭐ 124.9k - Minimal terminal coding agent with a small system prompt and extension API; built-in llama.cpp router support, plus models.json entries for Ollama, LM Studio or vLLM.
 - [Open Interpreter](https://github.com/openinterpreter/openinterpreter) ⭐ 69k - Terminal coding agent aimed at open-weight models; runs against any OpenAI-compatible provider through Chat Completions, including local servers.
-- [Goose](https://github.com/aaif-goose/goose) ⭐ 57.1k - Extensible on-machine agent with CLI and desktop app, built around MCP extensions; loads local models in-process or connects to Ollama and OpenAI-compatible servers.
+- [Goose](https://github.com/aaif-goose/goose) ⭐ 57.2k - Extensible on-machine agent with CLI and desktop app, built around MCP extensions; loads local models in-process or connects to Ollama and OpenAI-compatible servers.
 - [Aider](https://github.com/Aider-AI/aider) ⭐ 50.3k - Terminal pair programmer that edits files in your git repo and commits changes; uses Ollama, LM Studio or any OpenAI-compatible server through LiteLLM.
 - [Codewhale](https://github.com/codewhale-hq/Codewhale) ⭐ 41.2k - Rust terminal coding agent with sub-agents, MCP and OS sandboxing; local runtimes through Ollama, vLLM or SGLang, or any OpenAI-compatible endpoint.
-- [Qwen Code](https://github.com/QwenLM/qwen-code) ⭐ 31k - Terminal coding agent tuned for Qwen coder models; points at Ollama, vLLM or any OpenAI-compatible endpoint and can switch providers at runtime.
+- [Qwen Code](https://github.com/QwenLM/qwen-code) ⭐ 31.1k - Terminal coding agent tuned for Qwen coder models; points at Ollama, vLLM or any OpenAI-compatible endpoint and can switch providers at runtime.
 - [Crush](https://github.com/charmbracelet/crush) ⭐ 29.2k - Charm's terminal coding agent with LSP and MCP support; lists models automatically from llama.cpp, Ollama, LM Studio or LiteLLM providers. *Source-available under FSL-1.1-MIT, which converts to MIT after two years.*
 - [MiMo Code](https://github.com/XiaomiMiMo/MiMo-Code) ⭐ 13.8k - Xiaomi's terminal coding agent, tuned for MiMo models; any OpenAI-compatible endpoint can be added as a custom provider.
 - [ZCode](https://github.com/zai-org/ZCode) ⭐ 9k - Z.ai's coding workbench with desktop, browser and terminal agents, tuned for GLM; custom providers take any OpenAI-compatible base URL. *Documentation is mostly in Chinese.*
@@ -438,10 +438,10 @@ Coding agents, editor assistants and general computer-use agents that you can po
 
 ### IDE Extensions & Editors
 
-- [Zed](https://github.com/zed-industries/zed) ⭐ 95.9k - Rust code editor with a built-in agent panel and inline assist; configure Ollama, LM Studio or OpenAI-compatible providers for local models.
+- [Zed](https://github.com/zed-industries/zed) ⭐ 96.1k - Rust code editor with a built-in agent panel and inline assist; configure Ollama, LM Studio or OpenAI-compatible providers for local models.
 - [Cline](https://github.com/cline/cline) ⭐ 72k - Agentic coding extension for VS Code, with a CLI and JetBrains plugin; connects to Ollama, LM Studio or any OpenAI-compatible server.
 - [Continue](https://github.com/continuedev/continue) ⭐ 36.6k - VS Code and JetBrains extension plus CLI for chat, edits and tab autocomplete; widely used with Ollama, LM Studio and llama.cpp. *No longer maintained; the 2.0.0 release was the last.*
-- [Tabby](https://github.com/TabbyML/tabby) ⭐ 34k - Self-hosted coding assistant server with its own llama.cpp-based engine; serves completion and chat to VS Code, JetBrains and Vim plugins.
+- [Tabby](https://github.com/TabbyML/tabby) ⭐ 33.9k - Self-hosted coding assistant server with its own llama.cpp-based engine; serves completion and chat to VS Code, JetBrains and Vim plugins.
 - [Kilo Code](https://github.com/Kilo-Org/kilocode) ⭐ 28.2k - Coding agent for VS Code, JetBrains and the terminal; supports Ollama, LM Studio and OpenAI-compatible providers alongside hosted models.
 - [avante.nvim](https://github.com/avante-corp/avante.nvim) ⭐ 18.2k - Neovim plugin for Cursor-style AI edits, chat and agent mode; supports Ollama and OpenAI-compatible providers as well as ACP agents.
 - [CodeCompanion.nvim](https://github.com/olimorris/codecompanion.nvim) ⭐ 7k - Neovim plugin for chat, inline edits and agentic workflows; adapters cover Ollama, OpenAI-compatible servers and ACP coding agents.
@@ -451,29 +451,29 @@ Coding agents, editor assistants and general computer-use agents that you can po
 
 ### Autonomous Software-Engineering Agents
 
-- [OpenHands](https://github.com/OpenHands/OpenHands) ⭐ 94.5k - Platform for autonomous coding agents in a Docker sandbox, with web UI, CLI and SDK; reaches local models through LiteLLM (Ollama, vLLM, LM Studio).
+- [OpenHands](https://github.com/OpenHands/OpenHands) ⭐ 94.6k - Platform for autonomous coding agents in a Docker sandbox, with web UI, CLI and SDK; reaches local models through LiteLLM (Ollama, vLLM, LM Studio).
 - [SWE-agent](https://github.com/SWE-agent/SWE-agent) ⭐ 20.9k - Research agent that fixes GitHub issues inside a container using an agent-computer interface; any LiteLLM model, including local vLLM or Ollama.
-- [PR-Agent](https://github.com/The-PR-Agent/pr-agent) ⭐ 16.7k - Pull-request reviewer that writes descriptions, reviews and code suggestions; runs against Ollama or other local models through LiteLLM.
+- [PR-Agent](https://github.com/The-PR-Agent/pr-agent) ⭐ 16.8k - Pull-request reviewer that writes descriptions, reviews and code suggestions; runs against Ollama or other local models through LiteLLM.
 - [Trae Agent](https://github.com/bytedance/trae-agent) ⭐ 12.2k - ByteDance's CLI agent for software-engineering tasks with a research-friendly design; providers include Ollama and OpenRouter alongside hosted APIs.
 - [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) ⭐ 10.2k - Roughly 100-line agent that solves SWE-bench tasks using only bash; a simple baseline for testing local models through LiteLLM.
 - [Thermite](https://github.com/iammrduncan/thermite) ⭐ 113 - Autoresearch harness where agents on any OpenAI-compatible model hill-climb a metric such as tokens per second, while a separate judge keeps only verified wins. *Under heavy development; pin a tagged release.*
 
 ### General & Computer-Use Agents
 
-- [OpenClaw](https://github.com/openclaw/openclaw) ⭐ 395.4k - Self-hosted personal assistant that runs agents behind WhatsApp, Telegram, Slack and other chat apps; local models through its Ollama provider.
-- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) ⭐ 288.5k - DeepSeek's plugin-based agent harness with a local web UI that edits code and runs commands; a custom model API points it at self-hosted servers. *Developer preview; its README warns of breaking changes.*
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent) ⭐ 266.8k - Nous Research's self-improving agent with persistent memory, skills and messaging gateways; connects to Ollama, llama.cpp or vLLM as a custom endpoint.
-- [Browser Use](https://github.com/browser-use/browser-use) ⭐ 122.3k - Python library that lets an LLM drive a real browser; works with Ollama and OpenAI-compatible endpoints as well as hosted models.
+- [OpenClaw](https://github.com/openclaw/openclaw) ⭐ 395.5k - Self-hosted personal assistant that runs agents behind WhatsApp, Telegram, Slack and other chat apps; local models through its Ollama provider.
+- [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) ⭐ 289.2k - DeepSeek's plugin-based agent harness with a local web UI that edits code and runs commands; a custom model API points it at self-hosted servers. *Developer preview; its README warns of breaking changes.*
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) ⭐ 267.2k - Nous Research's self-improving agent with persistent memory, skills and messaging gateways; connects to Ollama, llama.cpp or vLLM as a custom endpoint.
+- [Browser Use](https://github.com/browser-use/browser-use) ⭐ 122.4k - Python library that lets an LLM drive a real browser; works with Ollama and OpenAI-compatible endpoints as well as hosted models.
 - [OpenManus](https://github.com/FoundationAgents/OpenManus) ⭐ 59.1k - Open Manus-style general agent with browser, code and MCP tools; ships an Ollama config example and accepts OpenAI-compatible endpoints.
-- [nanobot](https://github.com/HKUDS/nanobot) ⭐ 50.4k - Lightweight personal agent with web and terminal UIs and chat-app channels; runs on Ollama, vLLM or LM Studio servers.
-- [Cua](https://github.com/trycua/cua) ⭐ 33.2k - Sandboxes, drivers and an agent SDK for computer-use agents on macOS, Linux and Windows; runs UI-TARS and other models locally via Transformers, MLX or Ollama.
+- [nanobot](https://github.com/HKUDS/nanobot) ⭐ 50.5k - Lightweight personal agent with web and terminal UIs and chat-app channels; runs on Ollama, vLLM or LM Studio servers.
+- [Cua](https://github.com/trycua/cua) ⭐ 33.4k - Sandboxes, drivers and an agent SDK for computer-use agents on macOS, Linux and Windows; runs UI-TARS and other models locally via Transformers, MLX or Ollama.
 - [AgenticSeek](https://github.com/Fosowl/agenticSeek) ⭐ 27.7k - Local Manus-style agent for web browsing, coding and task planning; runs on Ollama, LM Studio or its own remote LLM server.
 - [Skyvern](https://github.com/Skyvern-AI/skyvern) ⭐ 23.6k - Browser workflow automation with vision LLMs and a no-code builder; supports Ollama and OpenAI-compatible endpoints through LiteLLM.
 - [Agent Zero](https://github.com/agent0ai/agent-zero) ⭐ 20k - General-purpose agent that uses a Docker Linux environment as its tool; choose a local model server or a hosted provider at setup.
 - [Eigent](https://github.com/eigent-ai/eigent) ⭐ 15.9k - Desktop multi-agent workspace built on CAMEL that automates file, browser and terminal tasks; connects to vLLM, Ollama or LM Studio.
 - [Nanobrowser](https://github.com/nanobrowser/nanobrowser) ⭐ 14.4k - Chrome extension for multi-agent web automation; connects to Ollama and LM Studio, or to llama.cpp and vLLM through its OpenAI-compatible provider.
 - [Agent S](https://github.com/simular-ai/Agent-S) ⭐ 13.1k - Simular's open computer-use agent framework; its macOS app can run fully on-device with a local Ollama model and a sandboxed Linux VM.
-- [fxbot](https://github.com/iammrduncan/fxbot) ⭐ 26 - Self-hosted assistants with memory, schedules and their own computer, used from a browser or phone app, with Ollama, LM Studio or hosted models.
+- [fxbot](https://github.com/iammrduncan/fxbot) ⭐ 27 - Self-hosted assistants with memory, schedules and their own computer, used from a browser or phone app, with Ollama, LM Studio or hosted models.
 
 **[⬆ back to top](#contents)**
 
@@ -489,7 +489,7 @@ General benchmark runners for base, chat, long-context and multimodal models.
 - [OpenCompass](https://github.com/open-compass/opencompass) ⭐ 7.7k - Evaluation platform with a large benchmark catalogue; runs models through Transformers, vLLM or LMDeploy, or against OpenAI-compatible APIs.
 - [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval) ⭐ 4.5k - Evaluation harness for multimodal models across image, video and audio benchmarks; runs local models through Transformers, vLLM or SGLang.
 - [VLMEvalKit](https://github.com/open-compass/VLMEvalKit) ⭐ 4.5k - OpenCompass toolkit that evaluates vision-language models on many image and video benchmarks with one command, for local or API models.
-- [EvalScope](https://github.com/modelscope/evalscope) ⭐ 3.7k - ModelScope's evaluation framework for benchmarks and LLM-as-judge scoring, with a stress test mode that measures OpenAI-compatible serving performance.
+- [EvalScope](https://github.com/modelscope/evalscope) ⭐ 3.8k - ModelScope's evaluation framework for benchmarks and LLM-as-judge scoring, with a stress test mode that measures OpenAI-compatible serving performance.
 - [MTEB](https://github.com/embeddings-benchmark/mteb) ⭐ 3.5k - Benchmark suite and library for embedding and reranking models across retrieval, clustering and classification tasks in many languages.
 - [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai) ⭐ 3.4k - UK AI Security Institute framework for agentic and tool-use evals in sandboxes; providers include vLLM, SGLang, Ollama, llama-cpp-python and Transformers.
 - [HELM](https://github.com/stanford-crfm/helm) ⭐ 3k - Stanford's holistic evaluation framework with reproducible scenarios and metrics beyond accuracy; runs local Hugging Face and vLLM models.
@@ -503,7 +503,7 @@ General benchmark runners for base, chat, long-context and multimodal models.
 Harnesses for code generation, tool calling, terminal and computer-use tasks.
 
 - [Berkeley Function Calling Leaderboard (BFCL)](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard) ⭐ 13.1k - Evaluation code behind BFCL for single, parallel, multi-turn and agentic tool calls; includes handlers for models served locally with vLLM or SGLang.
-- [Harbor](https://github.com/harbor-framework/harbor) ⭐ 7.5k - Framework from the Terminal-Bench team for running agent benchmarks in parallel sandboxes; evaluates Claude Code, OpenHands, Codex CLI and custom agents.
+- [Harbor](https://github.com/harbor-framework/harbor) ⭐ 7.6k - Framework from the Terminal-Bench team for running agent benchmarks in parallel sandboxes; evaluates Claude Code, OpenHands, Codex CLI and custom agents.
 - [SWE-bench](https://github.com/SWE-bench/SWE-bench) ⭐ 6.3k - Docker-based harness that checks whether patches resolve real GitHub issues; scores predictions from any model or agent, local or hosted.
 - [OSWorld](https://github.com/xlang-ai/OSWorld) ⭐ 3.3k - Benchmark of real desktop tasks in Ubuntu, Windows and macOS virtual machines for evaluating computer-use agents and GUI models.
 - [τ³-bench](https://github.com/sierra-research/tau2-bench) ⭐ 2.5k - Successor to τ-bench and τ²-bench: tool-agent-user conversations with simulated customers in airline, retail, telecom and banking domains; models plug in via LiteLLM.
@@ -517,12 +517,12 @@ Harnesses for code generation, tool calling, terminal and computer-use tasks.
 Test, trace and red-team the app you built on a local model.
 
 - [Langfuse](https://github.com/langfuse/langfuse) ⭐ 38k - Self-hostable LLM engineering platform for traces, prompt management, datasets and evaluations; instruments any model, including Ollama and vLLM.
-- [promptfoo](https://github.com/promptfoo/promptfoo) ⭐ 27.8k - CLI and library for prompt, RAG and agent test suites plus red-teaming; providers include Ollama, llama.cpp, vLLM and LocalAI.
+- [promptfoo](https://github.com/promptfoo/promptfoo) ⭐ 27.9k - CLI and library for prompt, RAG and agent test suites plus red-teaming; providers include Ollama, llama.cpp, vLLM and LocalAI.
 - [Opik](https://github.com/comet-ml/opik) ⭐ 23.5k - Self-hostable platform for tracing, evaluating and monitoring LLM apps, with LLM-as-judge metrics and integrations for Ollama and LiteLLM.
 - [DeepEval](https://github.com/confident-ai/deepeval) ⭐ 19.7k - Pytest-style framework for LLM app tests with RAG, agent and hallucination metrics; judge models can run locally through Ollama.
 - [Ragas](https://github.com/vibrantlabsai/ragas) ⭐ 16.5k - Metrics and test-set generation for RAG and agent pipelines; judge and embedding models can be local through LangChain or LiteLLM.
 - [Phoenix](https://github.com/Arize-ai/phoenix) ⭐ 12.5k - Self-hostable tracing and evaluation workbench built on OpenTelemetry; records local-model calls and scores them with LLM or code evaluators.
-- [garak](https://github.com/NVIDIA/garak) ⭐ 10.2k - NVIDIA's LLM vulnerability scanner that probes for jailbreaks, prompt injection, data leakage and toxicity; targets Ollama, Hugging Face or REST endpoints.
+- [garak](https://github.com/NVIDIA/garak) ⭐ 10.3k - NVIDIA's LLM vulnerability scanner that probes for jailbreaks, prompt injection, data leakage and toxicity; targets Ollama, Hugging Face or REST endpoints.
 
 ### Inference Performance Benchmarking
 
@@ -530,8 +530,8 @@ Throughput, latency and tokens-per-second measurement for your own server and ha
 
 - [GuideLLM](https://github.com/vllm-project/guidellm) ⭐ 1.8k - Load-testing tool for OpenAI-compatible servers that sweeps request rates and reports throughput, time to first token and inter-token latency.
 - [MLPerf Inference](https://github.com/mlcommons/inference) ⭐ 1.7k - MLCommons reference implementations and rules for the MLPerf Inference datacenter and edge benchmarks, including LLM workloads.
-- [AIPerf](https://github.com/ai-dynamo/aiperf) ⭐ 919 - NVIDIA's benchmarking CLI for generative AI serving, replacing GenAI-Perf; measures latency and throughput of any OpenAI-compatible endpoint.
-- [llama-benchy](https://github.com/eugr/llama-benchy) ⭐ 783 - llama-bench-style prompt and generation speed tests for any OpenAI-compatible server, including vLLM and SGLang, at increasing context depths.
+- [AIPerf](https://github.com/ai-dynamo/aiperf) ⭐ 923 - NVIDIA's benchmarking CLI for generative AI serving, replacing GenAI-Perf; measures latency and throughput of any OpenAI-compatible endpoint.
+- [llama-benchy](https://github.com/eugr/llama-benchy) ⭐ 782 - llama-bench-style prompt and generation speed tests for any OpenAI-compatible server, including vLLM and SGLang, at increasing context depths.
 - [ollama-benchmark](https://github.com/aidatatools/ollama-benchmark) ⭐ 397 - Python CLI that measures Ollama tokens per second across a set of models and records your system's CPU, GPU and memory details.
 - [Inference Benchmarker](https://github.com/huggingface/inference-benchmarker) ⭐ 178 - Hugging Face's load tester for OpenAI-compatible text-generation servers such as TGI and vLLM; runs throughput and latency sweeps with a terminal UI.
 - [LocalScore](https://www.localscore.ai) ⭐ 140 - Mozilla Builders benchmark that measures prompt and generation speed on your machine and publishes results to a public database of local hardware.
@@ -550,11 +550,11 @@ Libraries for building agents on your own models, getting valid JSON out of them
 
 Agent libraries with native Ollama, vLLM, llama.cpp or OpenAI-compatible model clients.
 
-- [LangChain](https://github.com/langchain-ai/langchain) ⭐ 150.1k - Agent and LLM application framework with the widest set of integrations, including Ollama, llama.cpp, vLLM and local embedding models.
-- [Mem0](https://github.com/mem0ai/mem0) ⭐ 69.6k - Memory layer that extracts and retrieves long-term facts for agents; can use Ollama for both the LLM and embeddings with a local vector store.
-- [CrewAI](https://github.com/crewAIInc/crewAI) ⭐ 61.3k - Framework for role-based multi-agent crews and event-driven flows; connects to Ollama and other local servers through LiteLLM.
+- [LangChain](https://github.com/langchain-ai/langchain) ⭐ 150.2k - Agent and LLM application framework with the widest set of integrations, including Ollama, llama.cpp, vLLM and local embedding models.
+- [Mem0](https://github.com/mem0ai/mem0) ⭐ 69.7k - Memory layer that extracts and retrieves long-term facts for agents; can use Ollama for both the LLM and embeddings with a local vector store.
+- [CrewAI](https://github.com/crewAIInc/crewAI) ⭐ 61.4k - Framework for role-based multi-agent crews and event-driven flows; connects to Ollama and other local servers through LiteLLM.
 - [LlamaIndex](https://github.com/run-llama/llama_index) ⭐ 53.1k - Framework for agents and workflows over your data; integrations for Ollama, llama.cpp, vLLM and local embedding and reranking models.
-- [LangGraph](https://github.com/langchain-ai/langgraph) ⭐ 45.5k - Graph-based runtime for stateful, long-running agents with checkpoints and human review; uses local models through LangChain's Ollama and OpenAI-compatible integrations.
+- [LangGraph](https://github.com/langchain-ai/langgraph) ⭐ 45.6k - Graph-based runtime for stateful, long-running agents with checkpoints and human review; uses local models through LangChain's Ollama and OpenAI-compatible integrations.
 - [Agno](https://github.com/agno-agi/agno) ⭐ 43.3k - Python framework and runtime for agents, teams and workflows with memory and knowledge; model classes for Ollama, LM Studio, llama.cpp and vLLM.
 - [DSPy](https://github.com/stanfordnlp/dspy) ⭐ 39.3k - Framework for programming LLM pipelines as modules and optimizing their prompts or weights; runs on local models through LiteLLM, Ollama or SGLang.
 - [AgentScope](https://github.com/agentscope-ai/agentscope) ⭐ 36.9k - Alibaba's framework for building and running observable multi-agent applications with tools and memory; supports Ollama alongside hosted providers.
@@ -563,8 +563,8 @@ Agent libraries with native Ollama, vLLM, llama.cpp or OpenAI-compatible model c
 - [Mastra](https://github.com/mastra-ai/mastra) ⭐ 29.9k - TypeScript framework for agents, workflows, memory and evals; uses local models through AI SDK providers for Ollama and OpenAI-compatible servers.
 - [Haystack](https://github.com/deepset-ai/haystack) ⭐ 27.1k - deepset's framework for pipelines and agents with explicit components; integrations for Ollama, llama.cpp, vLLM and Hugging Face local models.
 - [Letta](https://github.com/letta-ai/letta) ⭐ 25.6k - Server and SDK for stateful agents with editable long-term memory, formerly MemGPT; runs on Ollama, vLLM or LM Studio models.
-- [Agent Development Kit (ADK)](https://github.com/google/adk-python) ⭐ 22.4k - Google's code-first framework for building and deploying agents; LiteLLM model wrappers connect it to Ollama, vLLM and other local servers.
-- [PydanticAI](https://github.com/pydantic/pydantic-ai) ⭐ 21.4k - Type-safe Python agent framework with validated structured outputs and tool calls; Ollama and OpenAI-compatible providers cover local servers.
+- [Agent Development Kit (ADK)](https://github.com/google/adk-python) ⭐ 22.5k - Google's code-first framework for building and deploying agents; LiteLLM model wrappers connect it to Ollama, vLLM and other local servers.
+- [PydanticAI](https://github.com/pydantic/pydantic-ai) ⭐ 21.5k - Type-safe Python agent framework with validated structured outputs and tool calls; Ollama and OpenAI-compatible providers cover local servers.
 - [CAMEL](https://github.com/camel-ai/camel) ⭐ 18.1k - Multi-agent framework for role-playing agents, simulations and synthetic data; model platforms include Ollama, vLLM and SGLang.
 - [Qwen-Agent](https://github.com/QwenLM/Qwen-Agent) ⭐ 17.3k - Qwen team's framework for function calling, code interpreter, RAG and MCP tools; runs against Qwen models served by vLLM, Ollama or other OpenAI-compatible servers.
 - [LangChain4j](https://github.com/langchain4j/langchain4j) ⭐ 13.5k - Java library for LLM apps, agents and RAG; model integrations include Ollama, LocalAI, Jlama and OpenAI-compatible servers.
@@ -582,31 +582,31 @@ Grammars and libraries that force a model's output into JSON, a schema or a rege
 - [json_repair](https://github.com/mangiucugna/json_repair) ⭐ 5.1k - Python library that repairs malformed JSON from LLM output, such as missing quotes, brackets or trailing text, before you parse it.
 - [LM Format Enforcer](https://github.com/noamgat/lm-format-enforcer) ⭐ 2k - Token filter that enforces JSON Schema or regex output; integrates with vLLM, Transformers, llama-cpp-python and ExLlamaV2.
 - [XGrammar](https://github.com/mlc-ai/xgrammar) ⭐ 2k - Grammar-constrained decoding engine with near-zero overhead; the default structured-output backend in vLLM, SGLang, TensorRT-LLM and MLC LLM.
-- [llguidance](https://github.com/guidance-ai/llguidance) ⭐ 926 - Rust library for fast constrained decoding with Lark grammars and JSON Schema; used as a structured-output backend in llama.cpp and vLLM.
+- [llguidance](https://github.com/guidance-ai/llguidance) ⭐ 927 - Rust library for fast constrained decoding with Lark grammars and JSON Schema; used as a structured-output backend in llama.cpp and vLLM.
 - [GBNF grammars](https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md) - llama.cpp's grammar format for constraining output, with example grammars and a JSON Schema converter used by llama-server and many GGUF apps.
 
 ### MCP & Tool Servers
 
 The Model Context Protocol, clients that bring it to local models, and tool servers.
 
-- [MCP reference servers](https://github.com/modelcontextprotocol/servers) ⭐ 92.3k - Official reference MCP servers for filesystem, git, fetch, memory and more, plus an index of community servers.
+- [MCP reference servers](https://github.com/modelcontextprotocol/servers) ⭐ 92.4k - Official reference MCP servers for filesystem, git, fetch, memory and more, plus an index of community servers.
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp) ⭐ 40.3k - MCP server for browser automation through accessibility snapshots instead of screenshots, so text-only local models can browse.
-- [Serena](https://github.com/oraios/serena) ⭐ 31.8k - MCP server that gives coding agents symbol-level code search and editing through language servers; works with any MCP client.
+- [Serena](https://github.com/oraios/serena) ⭐ 31.9k - MCP server that gives coding agents symbol-level code search and editing through language servers; works with any MCP client.
 - [FastMCP](https://github.com/PrefectHQ/fastmcp) ⭐ 28.8k - Python framework for building MCP servers and clients from decorated functions, with auth, composition and proxying.
 - [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) ⭐ 25k - Official Python SDK for writing MCP servers and clients over stdio or streamable HTTP.
-- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) ⭐ 13.8k - Official TypeScript SDK for writing MCP servers and clients over stdio or streamable HTTP.
+- [MCP TypeScript SDK](https://github.com/modelcontextprotocol/typescript-sdk) ⭐ 13.9k - Official TypeScript SDK for writing MCP servers and clients over stdio or streamable HTTP.
 - [mcpo](https://github.com/open-webui/mcpo) ⭐ 4.4k - Proxy that exposes MCP servers as OpenAPI tool servers, so Open WebUI and other OpenAPI-aware clients can use them with local models.
 - [fast-agent](https://github.com/evalstate/fast-agent) ⭐ 4k - MCP-native agent framework and CLI with skills, ACP and A2A support; a generic provider targets Ollama, llama.cpp and other OpenAI-compatible servers.
 - [Docker MCP Gateway](https://github.com/docker/mcp-gateway) ⭐ 1.7k - Docker's gateway that runs MCP servers in isolated containers and exposes them to any client through one endpoint.
 - [SearXNG MCP](https://github.com/ihor-sokoliuk/mcp-searxng) ⭐ 1.4k - MCP server for web search through a self-hosted SearXNG instance, giving local agents search without third-party API keys.
-- [ollmcp](https://github.com/jonigl/mcp-client-for-ollama) ⭐ 841 - Terminal MCP client that connects Ollama models to multiple MCP servers, with tool approval, model switching and hot reload.
+- [ollmcp](https://github.com/jonigl/mcp-client-for-ollama) ⭐ 842 - Terminal MCP client that connects Ollama models to multiple MCP servers, with tool approval, model switching and hot reload.
 
 ### Visual Workflow Builders
 
 Self-hosted canvases for wiring models, tools and retrieval into workflows without writing an agent loop by hand.
 
-- [n8n](https://github.com/n8n-io/n8n) ⭐ 212.4k - Self-hostable workflow automation with AI agent nodes that call Ollama or any OpenAI-compatible endpoint, alongside 400+ app integrations. *Fair-code licence (Sustainable Use License); source-available, with limits on offering it as a service.*
-- [Dify](https://github.com/langgenius/dify) ⭐ 162.1k - Self-hosted platform for agent workflows and RAG apps on a visual canvas, with Ollama, LocalAI, Xinference and OpenAI-compatible model providers.
+- [n8n](https://github.com/n8n-io/n8n) ⭐ 212.6k - Self-hostable workflow automation with AI agent nodes that call Ollama or any OpenAI-compatible endpoint, alongside 400+ app integrations. *Fair-code licence (Sustainable Use License); source-available, with limits on offering it as a service.*
+- [Dify](https://github.com/langgenius/dify) ⭐ 162.2k - Self-hosted platform for agent workflows and RAG apps on a visual canvas, with Ollama, LocalAI, Xinference and OpenAI-compatible model providers.
 - [Langflow](https://github.com/langflow-ai/langflow) ⭐ 157k - Visual builder for agent and RAG flows with Ollama and OpenAI-compatible model components; serves each flow as an API or an MCP server.
 
 **[⬆ back to top](#contents)**
@@ -642,7 +642,7 @@ Libraries that quantize a full-precision checkpoint. Choose by the engine that w
 - [Optimum Quanto](https://github.com/huggingface/optimum-quanto) ⭐ 1.1k - Hugging Face's PyTorch quantization backend for int2, int4, int8 and float8 weights that runs on CUDA, MPS and CPU devices. *Runs on:* NVIDIA, Apple, CPU. *In maintenance mode; bug fixes only.*
 - [HQQ](https://github.com/dropbox/hqq) ⭐ 964 - Half-Quadratic Quantization, a calibration-free method that quantizes weights to 1 to 8 bits in minutes and works with torch.compile. **Strengths:** No calibration data; quick even on very large models; loads through Transformers and supports adapter training on quantized weights.
 - [SINQ](https://github.com/huawei-csl/SINQ) ⭐ 639 - Huawei's calibration-free Sinkhorn-normalized quantization for 2 to 8 bit weights, available in Transformers through SinqConfig.
-- [QTIP](https://github.com/Cornell-RelaxML/qtip) ⭐ 205 - Reference code for trellis-coded weight quantization from the QuIP# authors; ExLlamaV3's EXL3 format is a streamlined variant of it. *Research code; the earlier QuIP# repository is no longer developed.*
+- [QTIP](https://github.com/Cornell-RelaxML/qtip) ⭐ 206 - Reference code for trellis-coded weight quantization from the QuIP# authors; ExLlamaV3's EXL3 format is a streamlined variant of it. *Research code; the earlier QuIP# repository is no longer developed.*
 - [AMD Quark](https://quark.docs.amd.com/latest/) ⭐ 193 - AMD's quantization toolkit for PyTorch and ONNX models, covering INT4/INT8, FP8 and OCP MX formats for Instinct GPUs and Ryzen AI NPUs. *Runs on:* AMD, NPU.
 
 ### GGUF & Format Tooling
@@ -665,7 +665,7 @@ Converters, specs and libraries for the files engines actually load.
 
 Short, authoritative references for choosing a quant type or format.
 
-- [GGUF Quantization Docs (unofficial)](https://github.com/iuliaturc/gguf-docs) ⭐ 529 - Community explainers of legacy quants, K-quants, I-quants, importance matrices and GGUF file naming, sourced from llama.cpp code and pull requests.
+- [GGUF Quantization Docs (unofficial)](https://github.com/iuliaturc/gguf-docs) ⭐ 530 - Community explainers of legacy quants, K-quants, I-quants, importance matrices and GGUF file naming, sourced from llama.cpp code and pull requests.
 - [GGUF on the Hugging Face Hub](https://huggingface.co/docs/hub/gguf) - Hugging Face's GGUF reference, with a table of each quant type's block structure and bits per weight, and the Hub's GGUF file viewer.
 - [k-quants pull request](https://github.com/ggml-org/llama.cpp/pull/1684) - The original llama.cpp pull request that introduced Q2_K to Q6_K and the _S, _M and _L mixes, with the author's size and perplexity tables.
 - [Selecting a quantization method](https://huggingface.co/docs/transformers/quantization/selecting) - Transformers guide that maps goals and hardware to quantization methods, with a table of bit widths, devices, saving and fine-tuning support.
@@ -682,14 +682,14 @@ Software for adapting open models on your own GPUs: supervised fine-tuning and a
 
 SFT, LoRA/QLoRA and preference tuning. Most run on one consumer GPU; check the hardware list for AMD and Apple.
 
-- [Unsloth](https://github.com/unslothai/unsloth) ⭐ 80.4k - Fine-tuning and RL library with custom Triton kernels that cut VRAM use, plus a local web UI and desktop app for training and export. **Strengths:** Low-VRAM LoRA, QLoRA, full fine-tuning and GRPO on one GPU, with multi-GPU support; exports GGUF and other formats; notebooks for most new open models. *Runs on:* NVIDIA, AMD, Intel.
+- [Unsloth](https://github.com/unslothai/unsloth) ⭐ 80.5k - Fine-tuning and RL library with custom Triton kernels that cut VRAM use, plus a local web UI and desktop app for training and export. **Strengths:** Low-VRAM LoRA, QLoRA, full fine-tuning and GRPO on one GPU, with multi-GPU support; exports GGUF and other formats; notebooks for most new open models. *Runs on:* NVIDIA, AMD, Intel.
 - [LlamaFactory](https://llamafactory.readthedocs.io/en/latest/) ⭐ 76.3k - Fine-tuning framework for 100+ LLMs and VLMs with a CLI and the LLaMA Board web UI, covering SFT, DPO, PPO and QLoRA. **Strengths:** No-code GUI; QLoRA over AQLM, AWQ, GPTQ, bitsandbytes and HQQ weights; Unsloth, Liger Kernel and KTransformers integrations; Megatron backend. *Runs on:* NVIDIA, AMD, NPU.
 - [PEFT](https://huggingface.co/docs/peft) ⭐ 21.9k - Hugging Face library of parameter-efficient adapters, including LoRA, DoRA, IA3 and prompt tuning, that plug into Transformers and Diffusers models. *Runs on:* NVIDIA, AMD, Intel, Apple, CPU.
 - [TRL](https://huggingface.co/docs/trl) ⭐ 19.9k - Hugging Face's post-training library with trainers for SFT, DPO, GRPO, reward modelling and other preference and RL methods. **Strengths:** The reference trainers many other tools wrap; vLLM-backed generation and async GRPO; works with PEFT, Accelerate and DeepSpeed. *Runs on:* NVIDIA, AMD, Intel.
 - [ms-swift](https://swift.readthedocs.io/en/latest/) ⭐ 16.2k - ModelScope's framework for pre-training, SFT, DPO and GRPO of 600+ text and 400+ multimodal models, with a CLI and web UI. **Strengths:** Megatron tensor, pipeline and expert parallelism for MoE models; broad multimodal coverage; runs on Ascend NPUs. *Runs on:* NVIDIA, AMD, NPU.
 - [LitGPT](https://github.com/Lightning-AI/litgpt) ⭐ 13.8k - Lightning AI's from-scratch implementations of 20+ LLMs with recipes to pretrain, fine-tune with LoRA or QLoRA, and serve them. **Strengths:** Readable single-file model code; FSDP from one GPU to many; TPU support. *Runs on:* NVIDIA, TPU.
 - [Axolotl](https://docs.axolotl.ai) ⭐ 12.8k - YAML-configured fine-tuning framework for LoRA, QLoRA, full fine-tuning, DPO and GRPO across Hugging Face models. **Strengths:** Multi-GPU and multi-node with FSDP2, DeepSpeed, context and expert parallelism; QAT; MoE expert quantization; reproducible configs. *Runs on:* NVIDIA, AMD.
-- [Soup](https://trysoup.dev) ⭐ 10.9k - CLI and web UI that runs SFT, DPO and other post-training from a single YAML file, with layer streaming for GPUs with little VRAM. *Runs on:* NVIDIA, Apple. *Layer streaming is in beta and limited to SFT on some model families.*
+- [Soup](https://trysoup.dev) ⭐ 11k - CLI and web UI that runs SFT, DPO and other post-training from a single YAML file, with layer streaming for GPUs with little VRAM. *Runs on:* NVIDIA, Apple. *Layer streaming is in beta and limited to SFT on some model families.*
 - [Oumi](https://oumi.ai/docs) ⭐ 9.4k - End-to-end platform for SFT, DPO and GRPO training, evaluation, data synthesis and inference, from a laptop to cloud clusters. **Strengths:** One config format across training, evals and LLM judges; launches jobs on AWS, GCP, Azure, Lambda and Slurm; tool-use agent training.
 - [Liger Kernel](https://github.com/linkedin/Liger-Kernel) ⭐ 6.7k - Triton kernels for RMSNorm, RoPE, SwiGLU, cross-entropy and post-training losses that reduce training memory, usable from Transformers, TRL and Axolotl. *Runs on:* NVIDIA, AMD.
 - [Transformer Lab](https://lab.cloud) ⭐ 5.2k - Open-source app for training, fine-tuning, evaluating and converting models on a local machine or on Slurm and SkyPilot clusters. **Strengths:** MLX trainers on Apple silicon and CUDA or ROCm trainers elsewhere; converts between Hugging Face, GGUF and MLX formats. *Runs on:* Apple, NVIDIA, AMD.
@@ -717,7 +717,7 @@ Reinforcement learning with verifiable rewards, agent training and the environme
 
 Small, readable codebases that pretrain real models end to end.
 
-- [MiniMind](https://github.com/jingyaogong/minimind) ⭐ 72.6k - Project that trains a 64M-parameter LLM from scratch in about two hours on one consumer GPU, covering pretraining, SFT, LoRA, DPO and GRPO. *Runs on:* NVIDIA.
+- [MiniMind](https://github.com/jingyaogong/minimind) ⭐ 73.6k - Project that trains a 64M-parameter LLM from scratch in about two hours on one consumer GPU, covering pretraining, SFT, LoRA, DPO and GRPO. *Runs on:* NVIDIA.
 - [nanochat](https://github.com/karpathy/nanochat) ⭐ 61k - Andrej Karpathy's minimal pipeline that trains a small ChatGPT-style model, from tokenizer through pretraining, fine-tuning, evaluation and chat UI, on one GPU node. *Runs on:* NVIDIA.
 - [modded-nanogpt](https://github.com/KellerJordan/modded-nanogpt) ⭐ 6.1k - The NanoGPT speedrun, a record log of the fastest training of a GPT-2-small-level model and a source of tricks such as the Muon optimizer. *Runs on:* NVIDIA.
 - [torchtitan](https://github.com/pytorch/torchtitan) ⭐ 6k - PyTorch-native platform for pretraining and post-training with composable FSDP2, tensor, pipeline, context and expert parallelism and float8 training. *Runs on:* NVIDIA, AMD.
@@ -726,7 +726,7 @@ Small, readable codebases that pretrain real models end to end.
 
 Building, cleaning and generating training sets, most of them able to use a local model as the generator.
 
-- [Easy Dataset](https://github.com/ConardLi/easy-dataset) ⭐ 15.1k - Desktop and web app that splits documents into chunks and generates question-answer fine-tuning datasets with Ollama or API models.
+- [Easy Dataset](https://github.com/ConardLi/easy-dataset) ⭐ 15.2k - Desktop and web app that splits documents into chunks and generates question-answer fine-tuning datasets with Ollama or API models.
 - [DataFlow](https://github.com/OpenDCAI/DataFlow) ⭐ 8.7k - Data preparation system with LLM-driven operators and pipelines for cleaning, generating and evaluating training data, runnable on a local vLLM.
 - [Data-Juicer](https://github.com/datajuicer/data-juicer) ⭐ 7.3k - Data processing system with 200+ operators for cleaning, filtering and synthesizing text, image, audio and video data for foundation models.
 - [Kiln](https://kiln.tech) ⭐ 5.3k - Local-first desktop app for building task datasets, synthetic data, evals and RAG with Ollama or API models; its fine-tunes run on hosted providers.
@@ -755,17 +755,17 @@ Tools for answering from your own documents and the web on your own hardware: RA
 
 Applications and libraries that index your documents and answer questions with a local model.
 
-- [RAGFlow](https://github.com/infiniflow/ragflow) ⭐ 94.9k - Docker-deployed RAG engine with layout-aware document parsing, template chunking, cited answers and agent workflows; works with Ollama and other local model servers.
+- [RAGFlow](https://github.com/infiniflow/ragflow) ⭐ 95k - Docker-deployed RAG engine with layout-aware document parsing, template chunking, cited answers and agent workflows; works with Ollama and other local model servers.
 - [PrivateGPT](https://github.com/zylon-ai/private-gpt) ⭐ 57.7k - Zylon's open-source API layer over a local OpenAI-compatible server (Ollama, llama.cpp, vLLM) that adds document RAG, tools, MCP and text-to-SQL.
-- [Open Notebook](https://github.com/lfnovo/open-notebook) ⭐ 42.3k - Self-hosted NotebookLM alternative for research notes, sources and podcast generation; runs with Ollama, LM Studio or many hosted providers.
-- [LightRAG](https://github.com/HKUDS/LightRAG) ⭐ 40.9k - RAG framework that builds an entity-relation graph alongside vector indexes for local and global queries; supports Ollama and fully offline deployment.
+- [Open Notebook](https://github.com/lfnovo/open-notebook) ⭐ 42.4k - Self-hosted NotebookLM alternative for research notes, sources and podcast generation; runs with Ollama, LM Studio or many hosted providers.
+- [LightRAG](https://github.com/HKUDS/LightRAG) ⭐ 41k - RAG framework that builds an entity-relation graph alongside vector indexes for local and global queries; supports Ollama and fully offline deployment.
 - [PageIndex](https://github.com/VectifyAI/PageIndex) ⭐ 40.8k - Vectorless RAG that builds a table-of-contents tree for long PDFs and lets the model reason to the right pages; local mode uses LiteLLM models.
-- [Tencent WeKnora](https://github.com/Tencent/WeKnora) ⭐ 38.4k - Document knowledge platform combining hybrid-search RAG with citations, a tool-using agent and a wiki over the same knowledge bases; supports Ollama offline.
+- [Tencent WeKnora](https://github.com/Tencent/WeKnora) ⭐ 38.5k - Document knowledge platform combining hybrid-search RAG with citations, a tool-using agent and a wiki over the same knowledge bases; supports Ollama offline.
 - [Khoj](https://github.com/khoj-ai/khoj) ⭐ 38.3k - Self-hostable assistant that searches your notes, documents and the web and answers with local or online models; has desktop, Obsidian and Emacs clients.
 - [GraphRAG](https://github.com/microsoft/graphrag) ⭐ 36.8k - Microsoft's indexing pipeline that extracts an entity graph and community summaries from text for global questions; calls models through LiteLLM.
 - [Onyx](https://github.com/onyx-dot-app/onyx) ⭐ 33.6k - Self-hosted team chat and search over company sources such as Drive, Slack and Confluence, with connectors and agents; supports Ollama, vLLM and LiteLLM.
 - [Kotaemon](https://github.com/Cinnamon/kotaemon) ⭐ 25.9k - Document chat web app with hybrid retrieval, in-page citations, GraphRAG options and multimodal parsing; works with Ollama and other OpenAI-compatible servers.
-- [txtai](https://github.com/neuml/txtai) ⭐ 13.7k - Python framework built around an embeddings database of sparse, dense and graph indexes, with RAG pipelines and agents on local or LiteLLM-routed models.
+- [txtai](https://github.com/neuml/txtai) ⭐ 13.8k - Python framework built around an embeddings database of sparse, dense and graph indexes, with RAG pipelines and agents on local or LiteLLM-routed models.
 
 ### Local AI Search & Deep Research
 
@@ -807,9 +807,9 @@ Servers, libraries and open models for turning text into vectors and re-scoring 
 
 Converters that turn PDFs, Office files, scans and other formats into Markdown or JSON for indexing.
 
-- [MarkItDown](https://github.com/microsoft/markitdown) ⭐ 198.9k - Microsoft's lightweight Python converter from PDF, Office, HTML, images and audio files to Markdown for LLM input, without layout models.
-- [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) ⭐ 93.4k - Baidu's OCR and document-parsing toolkit with PP-OCR, the PP-StructureV3 pipeline and the 0.9B PaddleOCR-VL model, producing Markdown or JSON.
-- [MinerU](https://github.com/opendatalab/MinerU) ⭐ 84.5k - Converts PDFs, images and Office documents to Markdown or JSON with layout, formula and table models, running on CPU, GPU or Apple MPS.
+- [MarkItDown](https://github.com/microsoft/markitdown) ⭐ 199.1k - Microsoft's lightweight Python converter from PDF, Office, HTML, images and audio files to Markdown for LLM input, without layout models.
+- [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) ⭐ 93.5k - Baidu's OCR and document-parsing toolkit with PP-OCR, the PP-StructureV3 pipeline and the 0.9B PaddleOCR-VL model, producing Markdown or JSON.
+- [MinerU](https://github.com/opendatalab/MinerU) ⭐ 84.6k - Converts PDFs, images and Office documents to Markdown or JSON with layout, formula and table models, running on CPU, GPU or Apple MPS.
 - [Docling](https://github.com/docling-project/docling) ⭐ 71.2k - Parses PDF, Office, HTML, audio and image files into Markdown or JSON with local layout, table and OCR models, or the GraniteDocling VLM.
 - [Marker](https://github.com/datalab-to/marker) ⭐ 41.1k - Converts PDF, EPUB and Office files to Markdown, JSON or HTML with local OCR and layout models, with optional LLM post-processing. *Code is Apache-2.0; model weights are free only for research, personal use and companies under $5M revenue.*
 - [OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf) ⭐ 30.4k - Java-based PDF parser with Python and Node wrappers that outputs Markdown, JSON with bounding boxes and HTML, with an optional AI mode for hard pages.
@@ -824,18 +824,18 @@ Speech recognition, speech synthesis, realtime voice agents, and music and audio
 
 ### Speech-to-Text
 
-- [Whisper](https://github.com/openai/whisper) ⭐ 113.7k - OpenAI's multilingual speech recognition and translation models, from tiny to large-v3-turbo, with reference PyTorch code that most local STT tools build on. *Runs on:* NVIDIA, CPU.
-- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) ⭐ 55.6k - C/C++ Whisper inference with quantized ggml models, a streaming example and an HTTP server, from Raspberry Pi to GPU. **Strengths:** No Python, small quantized models, and CPU, Metal, CUDA, Vulkan and Core ML backends; the usual choice for embedding STT. *Runs on:* NVIDIA, AMD, Intel, Apple, CPU, Vulkan, Mobile.
-- [Handy](https://github.com/cjpais/Handy) ⭐ 40.7k - Cross-platform desktop dictation app that types what you say into any text field, using local Whisper or Parakeet models. *Runs on:* NVIDIA, AMD, Apple, CPU.
-- [Meetily](https://github.com/Zackriya-Solutions/meetily) ⭐ 33.1k - Desktop meeting note taker that transcribes on device with Whisper or Parakeet and summarizes with Ollama or another OpenAI-compatible endpoint.
+- [Whisper](https://github.com/openai/whisper) ⭐ 113.8k - OpenAI's multilingual speech recognition and translation models, from tiny to large-v3-turbo, with reference PyTorch code that most local STT tools build on. *Runs on:* NVIDIA, CPU.
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) ⭐ 55.7k - C/C++ Whisper inference with quantized ggml models, a streaming example and an HTTP server, from Raspberry Pi to GPU. **Strengths:** No Python, small quantized models, and CPU, Metal, CUDA, Vulkan and Core ML backends; the usual choice for embedding STT. *Runs on:* NVIDIA, AMD, Intel, Apple, CPU, Vulkan, Mobile.
+- [Handy](https://github.com/cjpais/Handy) ⭐ 40.9k - Cross-platform desktop dictation app that types what you say into any text field, using local Whisper or Parakeet models. *Runs on:* NVIDIA, AMD, Apple, CPU.
+- [Meetily](https://github.com/Zackriya-Solutions/meetily) ⭐ 33.2k - Desktop meeting note taker that transcribes on device with Whisper or Parakeet and summarizes with Ollama or another OpenAI-compatible endpoint.
 - [faster-whisper](https://github.com/SYSTRAN/faster-whisper) ⭐ 27.1k - Whisper reimplementation on CTranslate2 that runs up to four times faster than openai/whisper with less memory, including INT8 on CPU. *Runs on:* NVIDIA, CPU.
-- [WhisperX](https://github.com/m-bain/whisperX) ⭐ 26.2k - Batched faster-whisper transcription with wav2vec2 word-level timestamps and pyannote speaker diarization. *Runs on:* NVIDIA, CPU.
+- [WhisperX](https://github.com/m-bain/whisperX) ⭐ 26.3k - Batched faster-whisper transcription with wav2vec2 word-level timestamps and pyannote speaker diarization. *Runs on:* NVIDIA, CPU.
 - [FunASR](https://github.com/modelscope/FunASR) ⭐ 21.2k - Alibaba's ASR toolkit with Paraformer and SenseVoice models, streaming, VAD, punctuation and diarization, strongest on Chinese, with an OpenAI-compatible server. *Runs on:* NVIDIA, CPU.
 - [NVIDIA NeMo Speech](https://github.com/NVIDIA-NeMo/Speech) ⭐ 18.8k - NVIDIA's speech toolkit and home of the Parakeet, Canary and Nemotron Transcribe ASR models and Magpie TTS, for training and inference. *Runs on:* NVIDIA. *Formerly NVIDIA/NeMo; split into a speech-only repository in 2026.*
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) ⭐ 16.3k - Offline ASR, TTS, diarization, VAD and keyword spotting on ONNX Runtime, with a dozen language bindings and builds for Android, iOS, embedded boards and WebAssembly. *Runs on:* CPU, NVIDIA, Mobile, Browser, NPU.
 - [Vosk](https://github.com/alphacep/vosk-api) ⭐ 15.3k - Offline speech recognition with small Kaldi-based models for 20+ languages, running on Raspberry Pi, Android, iOS and servers. *Runs on:* CPU, Mobile.
 - [Moonshine](https://github.com/moonshine-ai/moonshine) ⭐ 11.6k - Small streaming speech recognition models with MIT-licensed weights for real-time voice apps on CPUs, phones, Raspberry Pi and the web. *Runs on:* CPU, Mobile, Browser.
-- [pyannote.audio](https://github.com/pyannote/pyannote-audio) ⭐ 10.8k - PyTorch toolkit for speaker diarization, voice activity and overlapped-speech detection; the diarization stage behind WhisperX and many transcription apps. *Runs on:* NVIDIA, CPU.
+- [pyannote.audio](https://github.com/pyannote/pyannote-audio) ⭐ 10.9k - PyTorch toolkit for speaker diarization, voice activity and overlapped-speech detection; the diarization stage behind WhisperX and many transcription apps. *Runs on:* NVIDIA, CPU.
 - [RealtimeSTT](https://github.com/KoljaB/RealtimeSTT) ⭐ 10.3k - Python library for low-latency microphone transcription with voice activity detection, wake words and faster-whisper, for building voice interfaces. *Runs on:* NVIDIA, CPU.
 - [audio.cpp](https://github.com/0xShug0/audio.cpp) ⭐ 4.5k - C++ inference engine on ggml for audio models, covering speech-to-text, TTS, voice activity detection, voice conversion and music generation.
 - [WhisperLive](https://github.com/collabora/WhisperLive) ⭐ 4.4k - Near-real-time transcription server and clients over WebSockets, with faster-whisper, TensorRT and OpenVINO backends. *Runs on:* NVIDIA, Intel, CPU.
@@ -846,25 +846,25 @@ Speech recognition, speech synthesis, realtime voice agents, and music and audio
 ### Text-to-Speech
 
 - [GPT-SoVITS](https://github.com/bilibili/GPT-SoVITS) ⭐ 64.3k - Few-shot voice cloning TTS with a WebUI that fine-tunes on about a minute of audio, for Chinese, English, Japanese, Korean and Cantonese. *Runs on:* NVIDIA, CPU, Apple.
-- [Voicebox](https://github.com/jamiepine/voicebox) ⭐ 61.5k - Local desktop voice studio for cloning and TTS with Qwen3-TTS, Chatterbox and Kokoro, plus dictation and an MCP server for agents. *Runs on:* NVIDIA, Apple, CPU.
+- [Voicebox](https://github.com/jamiepine/voicebox) ⭐ 61.6k - Local desktop voice studio for cloning and TTS with Qwen3-TTS, Chatterbox and Kokoro, plus dictation and an MCP server for agents. *Runs on:* NVIDIA, Apple, CPU.
 - [VibeVoice](https://github.com/microsoft/VibeVoice) ⭐ 57.6k - Microsoft's voice models, including a 0.5B streaming TTS, long-form ASR with speaker labels in 50+ languages, and a CPU BitNet ASR build. *Runs on:* NVIDIA, CPU. *The long-form TTS code was withdrawn in September 2025 after misuse.*
-- [VoxCPM](https://github.com/OpenBMB/VoxCPM) ⭐ 43.1k - OpenBMB's tokenizer-free TTS; VoxCPM2 is a 2B Apache-2.0 model with 30 languages, voice design and cloning at 48 kHz. *Runs on:* NVIDIA, Apple, CPU.
+- [VoxCPM](https://github.com/OpenBMB/VoxCPM) ⭐ 43.3k - OpenBMB's tokenizer-free TTS; VoxCPM2 is a 2B Apache-2.0 model with 30 languages, voice design and cloning at 48 kHz. *Runs on:* NVIDIA, Apple, CPU.
 - [Fish Speech](https://github.com/fishaudio/fish-speech) ⭐ 33.9k - Fish Audio's multilingual TTS and voice cloning models, from the 4B S2-Pro to the 35B-A3B Drama 3, with SGLang-Omni serving. *Runs on:* NVIDIA. *Weights are under community and research licenses that limit commercial use.*
-- [Chatterbox](https://github.com/resemble-ai/chatterbox) ⭐ 28.2k - MIT-licensed TTS family with zero-shot cloning, including a 0.5B multilingual model and a 350M English Turbo model with paralinguistic tags. *Runs on:* NVIDIA, Apple, CPU. *Resemble AI stopped development in November 2026; the repository stays up as an archive.*
-- [IndexTTS](https://github.com/index-tts/index-tts) ⭐ 25.3k - Bilibili's zero-shot TTS with emotion control and speaking-duration control, aimed at dubbing in Chinese, English and other languages. *Runs on:* NVIDIA. *Released under the bilibili Model Use License.*
+- [Chatterbox](https://github.com/resemble-ai/chatterbox) ⭐ 28.3k - MIT-licensed TTS family with zero-shot cloning, including a 0.5B multilingual model and a 350M English Turbo model with paralinguistic tags. *Runs on:* NVIDIA, Apple, CPU. *Resemble AI stopped development in November 2026; the repository stays up as an archive.*
+- [IndexTTS](https://github.com/index-tts/index-tts) ⭐ 25.4k - Bilibili's zero-shot TTS with emotion control and speaking-duration control, aimed at dubbing in Chinese, English and other languages. *Runs on:* NVIDIA. *Released under the bilibili Model Use License.*
 - [CosyVoice](https://github.com/QwenAudio/CosyVoice) ⭐ 24.6k - Alibaba's multilingual zero-shot TTS with streaming and instruction control; Fun-CosyVoice 3 is 0.5B and covers 9 languages and many Chinese dialects. *Runs on:* NVIDIA.
 - [ebook2audiobook](https://github.com/DrewThomasson/ebook2audiobook) ⭐ 20.7k - Converts e-books to audiobooks with a choice of local TTS engines such as XTTSv2, Piper and Chatterbox, including voice cloning.
 - [Dia](https://github.com/nari-labs/dia) ⭐ 19.4k - Nari Labs' 1.6B English dialogue TTS that generates multi-speaker conversations with nonverbal sounds in one pass; needs a CUDA GPU. *Runs on:* NVIDIA. *The streaming successor lives in nari-labs/dia2.*
-- [OmniVoice](https://github.com/k2-fsa/OmniVoice) ⭐ 17.5k - Zero-shot voice-cloning TTS covering 600+ languages from the k2-fsa (Kaldi) team, small enough for 4 GB GPUs. *Runs on:* NVIDIA, Intel, Apple, CPU.
+- [OmniVoice](https://github.com/k2-fsa/OmniVoice) ⭐ 17.6k - Zero-shot voice-cloning TTS covering 600+ languages from the k2-fsa (Kaldi) team, small enough for 4 GB GPUs. *Runs on:* NVIDIA, Intel, Apple, CPU.
 - [Kitten TTS](https://github.com/KittenML/KittenTTS) ⭐ 17.1k - Tiny TTS models from a 4 MB Pico to a 1.7B ternary model with cloning, built for CPUs, phones and edge devices. *Runs on:* CPU, Mobile.
 - [F5-TTS](https://github.com/SWivid/F5-TTS) ⭐ 15.7k - Flow-matching TTS with zero-shot voice cloning from a short reference clip, with a Gradio app, CLI and fine-tuning scripts. *Runs on:* NVIDIA, Apple. *Code is MIT; the pre-trained weights are CC-BY-NC.*
+- [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) ⭐ 14.8k - Alibaba's 0.6B and 1.7B TTS models for 10 languages with 3-second voice cloning, voice design from text descriptions and streaming output. *Runs on:* NVIDIA.
 - [CSM](https://github.com/SesameAILabs/csm) ⭐ 14.8k - Sesame's 1B conversational speech model that generates speech from text and prior audio context, built on Llama 3.2 1B; mostly English. *Runs on:* NVIDIA. *No updates since May 2025.*
-- [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) ⭐ 14.7k - Alibaba's 0.6B and 1.7B TTS models for 10 languages with 3-second voice cloning, voice design from text descriptions and streaming output. *Runs on:* NVIDIA.
-- [Kokoro](https://github.com/hexgrad/kokoro) ⭐ 10.4k - 82M-parameter Apache-2.0 TTS model with dozens of voices in several languages, fast enough for CPU use; ONNX and server ports exist. *Runs on:* CPU, NVIDIA, Apple.
-- [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) ⭐ 10.4k - Kyutai's 100M-parameter TTS with voice cloning that runs faster than real time on two CPU cores. *Runs on:* CPU.
+- [Kokoro](https://github.com/hexgrad/kokoro) ⭐ 10.5k - 82M-parameter Apache-2.0 TTS model with dozens of voices in several languages, fast enough for CPU use; ONNX and server ports exist. *Runs on:* CPU, NVIDIA, Apple.
+- [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) ⭐ 10.5k - Kyutai's 100M-parameter TTS with voice cloning that runs faster than real time on two CPU cores. *Runs on:* CPU.
 - [Higgs Audio](https://github.com/boson-ai/higgs-audio) ⭐ 8.4k - Boson AI's audio foundation models for expressive conversational TTS and zero-shot cloning in 100+ languages, including a 4B v3 TTS model. *Runs on:* NVIDIA. *The v3 weights are research and non-commercial only.*
-- [MLX-Audio](https://github.com/Neywa-Labs/mlx-audio) ⭐ 8.3k - TTS, STT and speech-to-speech library on Apple MLX that runs Kokoro, Qwen3-TTS, Dia, Whisper, Parakeet, Voxtral and others. *Runs on:* Apple.
-- [Piper](https://github.com/OHF-Voice/piper1-gpl) ⭐ 6.4k - Fast local neural TTS with many small voices in dozens of languages, light enough for a Raspberry Pi; the local TTS used by Home Assistant. *Runs on:* CPU. *Moved from the archived rhasspy/piper and relicensed under GPL-3.0.*
+- [MLX-Audio](https://github.com/Neywa-Labs/mlx-audio) ⭐ 8.4k - TTS, STT and speech-to-speech library on Apple MLX that runs Kokoro, Qwen3-TTS, Dia, Whisper, Parakeet, Voxtral and others. *Runs on:* Apple.
+- [Piper](https://github.com/OHF-Voice/piper1-gpl) ⭐ 6.5k - Fast local neural TTS with many small voices in dozens of languages, light enough for a Raspberry Pi; the local TTS used by Home Assistant. *Runs on:* CPU. *Moved from the archived rhasspy/piper and relicensed under GPL-3.0.*
 - [Orpheus TTS](https://github.com/canopyai/Orpheus-TTS) ⭐ 6.4k - Speech LLM on a Llama 3B backbone with emotion tags and zero-shot voice cloning, streamed through vLLM. *Runs on:* NVIDIA.
 - [Coqui TTS (Idiap fork)](https://github.com/idiap/coqui-ai-TTS) ⭐ 2.4k - Maintained continuation of Coqui TTS, the toolkit behind XTTS-v2 multilingual voice cloning and dozens of older TTS architectures. *Runs on:* NVIDIA, CPU. *The original coqui-ai/TTS has been unmaintained since 2024.*
 
@@ -879,11 +879,11 @@ Speech recognition, speech synthesis, realtime voice agents, and music and audio
 - [Silero VAD](https://github.com/snakers4/silero-vad) ⭐ 10.8k - Voice activity detector of about 2 MB that handles a 30 ms chunk in under 1 ms on one CPU thread; common in STT pipelines. *Runs on:* CPU.
 - [openWakeWord](https://github.com/dscripka/openWakeWord) ⭐ 3k - Wake word detection with pre-trained models and a recipe for training custom wake words entirely from synthetic speech. *Runs on:* CPU.
 - [Unmute](https://github.com/kyutai-labs/unmute) ⭐ 1.6k - Wraps any text LLM with Kyutai's streaming STT and TTS for low-latency voice chat; the default local setup needs a 16 GB CUDA GPU. *Runs on:* NVIDIA.
-- [Home Assistant Voice (Wyoming)](https://www.home-assistant.io/voice_control/) ⭐ 422 - Protocol Home Assistant uses to plug local wake word, STT and TTS services such as faster-whisper, Piper and openWakeWord into its voice assistant. *Runs on:* CPU, NVIDIA.
+- [Home Assistant Voice (Wyoming)](https://www.home-assistant.io/voice_control/) ⭐ 423 - Protocol Home Assistant uses to plug local wake word, STT and TTS services such as faster-whisper, Piper and openWakeWord into its voice assistant. *Runs on:* CPU, NVIDIA.
 
 ### Music & Audio Generation
 
-- [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) ⭐ 27.4k - Desktop GUI for separating vocals and instruments with MDX-Net, Demucs and VR Architecture models on CPU or GPU. *Runs on:* NVIDIA, Apple, CPU.
+- [Ultimate Vocal Remover](https://github.com/Anjok07/ultimatevocalremovergui) ⭐ 27.5k - Desktop GUI for separating vocals and instruments with MDX-Net, Demucs and VR Architecture models on CPU or GPU. *Runs on:* NVIDIA, Apple, CPU.
 - [AudioCraft](https://github.com/facebookresearch/audiocraft) ⭐ 24k - Meta's library for MusicGen, AudioGen and EnCodec, covering text-to-music, melody-conditioned music and sound effects. *Runs on:* NVIDIA.
 - [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5) ⭐ 15.3k - Music generation with lyrics in 50+ languages, covers, repainting and LoRA training; the 2B turbo model runs on GPUs with 6 GB or less. *Runs on:* NVIDIA, AMD, Intel, Apple, CPU. *Supersedes the original ace-step/ACE-Step.*
 - [YuE](https://github.com/multimodal-art-projection/YuE) ⭐ 13.8k - Lyrics-to-song models; YuE2 generates full songs with vocals at 48 kHz stereo and needs a 24 GB NVIDIA GPU. *Runs on:* NVIDIA. *YuE2 weights need a commercial license for company use; the original YuE is on the YuE-v1 branch.*
@@ -901,7 +901,7 @@ Apps, engines, trainers and open-weight models for generating and editing images
 ### UIs & Apps
 
 - [Stable Diffusion web UI (AUTOMATIC1111)](https://github.com/AUTOMATIC1111/stable-diffusion-webui) ⭐ 165.4k - Gradio web UI for Stable Diffusion 1.x and SDXL with txt2img, img2img, inpainting and a large extension ecosystem. *Runs on:* NVIDIA, AMD, Intel, Apple, CPU. *No commits on the main branch since July 2024; newer model families need Forge, SD.Next or ComfyUI.*
-- [ComfyUI](https://www.comfy.org) ⭐ 149.1k - Node-graph UI, API and backend for image, video, audio and 3D diffusion models, usually the first tool to support new open models. *Runs on:* NVIDIA, AMD, Intel, Apple, CPU.
+- [ComfyUI](https://www.comfy.org) ⭐ 149.4k - Node-graph UI, API and backend for image, video, audio and 3D diffusion models, usually the first tool to support new open models. *Runs on:* NVIDIA, AMD, Intel, Apple, CPU.
 - [Fooocus](https://github.com/lllyasviel/Fooocus) ⭐ 54k - Prompt-first SDXL generator with style presets and few settings, built to be usable without tuning samplers or pipelines. *Runs on:* NVIDIA, AMD, Apple. *In limited long-term support with bug fixes only; SDXL models only.*
 - [InvokeAI](https://github.com/invoke-ai/InvokeAI) ⭐ 29.2k - Image generation studio with a layered canvas, node workflows and a model manager for SD, SDXL, FLUX and newer models. *Runs on:* NVIDIA, AMD, Apple.
 - [Stable Diffusion WebUI Forge](https://github.com/lllyasviel/stable-diffusion-webui-forge) ⭐ 13.2k - A1111-compatible web UI rebuilt for lower VRAM use and faster loading, with FLUX and GGUF model support. *Runs on:* NVIDIA, AMD, Apple. *Updates slowed after mid-2025; community forks such as Forge Neo and reForge carry it forward.*
@@ -910,7 +910,7 @@ Apps, engines, trainers and open-weight models for generating and editing images
 - [Stability Matrix](https://github.com/LykosAI/StabilityMatrix) ⭐ 9.1k - Desktop package manager that installs and updates ComfyUI, Forge, SD.Next and other UIs with one shared model library. *Runs on:* NVIDIA, AMD, Apple.
 - [SD.Next](https://github.com/vladmandic/sdnext) ⭐ 7.4k - All-in-one web UI for image and video generation that supports many model families and backends, including ROCm, ZLUDA, OpenVINO and Apple. *Runs on:* NVIDIA, AMD, Intel, Apple, CPU.
 - [SwarmUI](https://github.com/mcmonkeyprojects/SwarmUI) ⭐ 4.8k - Web UI with a simple generate tab on top of a ComfyUI backend, full node access, and job distribution across several GPUs. *Runs on:* NVIDIA, AMD, Apple.
-- [Draw Things](https://drawthings.ai) ⭐ 624 `closed source` - Free macOS and iOS app that runs SD, FLUX, Wan, Qwen-Image and other models locally through its own Metal implementations. *Runs on:* Apple, Mobile. *The app is closed source; the repo publishes its model, sampler, trainer and gRPC server code.*
+- [Draw Things](https://drawthings.ai) ⭐ 625 `closed source` - Free macOS and iOS app that runs SD, FLUX, Wan, Qwen-Image and other models locally through its own Metal implementations. *Runs on:* Apple, Mobile. *The app is closed source; the repo publishes its model, sampler, trainer and gRPC server code.*
 
 ### Engines, Libraries & Trainers
 
@@ -933,11 +933,11 @@ Apps, engines, trainers and open-weight models for generating and editing images
 
 Official repositories of open-weight video models; most also run in ComfyUI or Diffusers.
 
-- [Wan 2.2](https://github.com/Wan-Video/Wan2.2) ⭐ 19k - Alibaba's Apache-2.0 video models, from a 5B text/image-to-video model for 24 GB cards to 14B MoE models with animation and speech-to-video. *Runs on:* NVIDIA.
+- [Wan 2.2](https://github.com/Wan-Video/Wan2.2) ⭐ 19.1k - Alibaba's Apache-2.0 video models, from a 5B text/image-to-video model for 24 GB cards to 14B MoE models with animation and speech-to-video. *Runs on:* NVIDIA.
 - [FramePack](https://github.com/lllyasviel/FramePack) ⭐ 17.4k - Next-frame-section video diffusion that makes minute-long image-to-video clips with a 13B model on GPUs with 6 GB of VRAM. *Runs on:* NVIDIA.
 - [CogVideoX](https://github.com/zai-org/CogVideo) ⭐ 13.2k - Zhipu's CogVideoX text- and image-to-video models; the 5B version runs in Diffusers from about 10 GB of VRAM, or 7 GB with INT8. *Runs on:* NVIDIA.
-- [MiniMax H3](https://github.com/MiniMax-AI/MiniMax-H3) ⭐ 12.3k - Open-weight 33B omni-modal model that makes up to 15-second clips with stereo audio from text, image, video and audio inputs. *Runs on:* NVIDIA. *MiniMax H3 Community License; read its terms before use.*
-- [LTX-2](https://github.com/Lightricks/LTX-2) ⭐ 10.4k - Inference and LoRA training package for Lightricks' LTX-2.x models, which generate video with synchronized audio, with FP8 and offload options. *Runs on:* NVIDIA. *Earlier LTX-Video 0.9 models live in Lightricks/LTX-Video.*
+- [MiniMax H3](https://github.com/MiniMax-AI/MiniMax-H3) ⭐ 12.4k - Open-weight 33B omni-modal model that makes up to 15-second clips with stereo audio from text, image, video and audio inputs. *Runs on:* NVIDIA. *MiniMax H3 Community License; read its terms before use.*
+- [LTX-2](https://github.com/Lightricks/LTX-2) ⭐ 10.5k - Inference and LoRA training package for Lightricks' LTX-2.x models, which generate video with synchronized audio, with FP8 and offload options. *Runs on:* NVIDIA. *Earlier LTX-Video 0.9 models live in Lightricks/LTX-Video.*
 - [LongCat-Video](https://github.com/meituan-longcat/LongCat-Video) ⭐ 9.8k - Meituan's 13.6B model for text-to-video, image-to-video and video continuation, aimed at minutes-long output. *Runs on:* NVIDIA.
 - [InfiniteTalk](https://github.com/MeiGen-AI/InfiniteTalk) ⭐ 8.5k - Audio-driven model that dubs a video or animates a still image into a talking, gesturing person at any length, with a low-VRAM mode. *Runs on:* NVIDIA.
 - [SkyReels V2](https://github.com/SkyworkAI/SkyReels-V2) ⭐ 7.9k - Diffusion-forcing video models at 1.3B and 14B for unbounded-length generation; the 1.3B needs about 15 GB of VRAM at 540p. *Runs on:* NVIDIA.
@@ -960,8 +960,8 @@ Official repositories of open-weight image generation and editing models.
 - [FLUX.2](https://github.com/black-forest-labs/flux2) ⭐ 2.9k - Inference code for FLUX.2, the 32B [dev] model and the 4B and 9B [klein] models for generation and multi-reference editing. *Runs on:* NVIDIA. *Only the 4B [klein] models are Apache-2.0; the others use a non-commercial license.*
 - [HiDream-I1](https://github.com/HiDream-ai/HiDream-I1) ⭐ 2.5k - MIT-licensed 17B text-to-image model that uses Llama 3.1 8B among its text encoders. *Runs on:* NVIDIA.
 - [Qwen-Image 2.1](https://github.com/QwenLM/Qwen-Image-2.1) ⭐ 2.3k - Unified text-to-image and editing model with a 7B visual generator and an 8-step Turbo checkpoint. *Runs on:* NVIDIA. *Qwen Research License; not for commercial use.*
-- [FLUX 3 Image Klein](https://github.com/black-forest-labs/flux-3-image-klein) ⭐ 211 - Black Forest Labs' 5.6B open-weight model for generation and editing with up to ten references, up to 4K; int8 files fit 8 GB GPUs. *Runs on:* NVIDIA. *Released October 2026 under the FLUX Kommunity License.*
-- [Chroma](https://huggingface.co/lodestones/Chroma1-HD) ❤️ 466 - Apache-2.0 8.9B community model pruned from FLUX.1 [schnell] and heavily retrained, released as an open base for fine-tuning. *Runs on:* NVIDIA.
+- [FLUX 3 Image Klein](https://github.com/black-forest-labs/flux-3-image-klein) ⭐ 213 - Black Forest Labs' 5.6B open-weight model for generation and editing with up to ten references, up to 4K; int8 files fit 8 GB GPUs. *Runs on:* NVIDIA. *Released October 2026 under the FLUX Kommunity License.*
+- [Chroma](https://huggingface.co/lodestones/Chroma1-HD) ❤️ 474 - Apache-2.0 8.9B community model pruned from FLUX.1 [schnell] and heavily retrained, released as an open base for fine-tuning. *Runs on:* NVIDIA.
 
 ### 3D Generation
 
@@ -980,7 +980,7 @@ Vision-language, omni and OCR models you can run yourself, the tooling that serv
 ### Runtimes & Tooling
 
 - [vLLM-Omni](https://github.com/vllm-project/vllm-omni) ⭐ 8k - vLLM extension for serving omni-modality models that take and produce text, audio, images and video, with an OpenAI-compatible API. *Runs on:* NVIDIA, NPU.
-- [MLX-VLM](https://github.com/Neywa-Labs/mlx-vlm) ⭐ 5.9k - Inference, fine-tuning and quantized conversion of vision-language and omni models on Apple silicon with MLX, plus a local server. *Runs on:* Apple.
+- [MLX-VLM](https://github.com/Neywa-Labs/mlx-vlm) ⭐ 6k - Inference, fine-tuning and quantized conversion of vision-language and omni models on Apple silicon with MLX, plus a local server. *Runs on:* Apple.
 - [SGLang-Omni](https://github.com/sgl-project/sglang-omni) ⭐ 2k - SGLang's runtime for omni and speech models, which serves encoders, language model, talker and vocoder as coordinated stages. *Runs on:* NVIDIA.
 - [llama.cpp multimodal (libmtmd)](https://github.com/ggml-org/llama.cpp/blob/master/docs/multimodal.md) - Guide to running vision and audio models in llama-server and llama-mtmd-cli with GGUF weights plus a separate mmproj projector file. *Runs on:* NVIDIA, AMD, Intel, Apple, CPU, Vulkan.
 
@@ -998,7 +998,7 @@ Official repositories of open-weight models that see, hear or both.
 - [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) ⭐ 4.1k - 30B-A3B MoE model that takes text, images, audio and video and answers in text or streaming speech. *Runs on:* NVIDIA.
 - [GLM-V](https://github.com/zai-org/GLM-V) ⭐ 2.4k - Zhipu's GLM-4.xV vision-language reasoning models, including the 9B GLM-4.6V-Flash and GLM-4.1V-9B-Thinking for local use, with GGUF builds. *Runs on:* NVIDIA, Apple, CPU.
 - [Florence-2](https://huggingface.co/microsoft/Florence-2-large) ❤️ 1.9k - Microsoft's MIT-licensed 0.23B and 0.77B vision models that caption, run OCR, detect and ground objects from task prompts; common in ComfyUI pipelines. *Runs on:* NVIDIA, CPU, Apple.
-- [SmolVLM](https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct) ❤️ 343 - Hugging Face's 256M to 2.2B vision-language models for images and video, small enough for laptops, phones and the browser. *Runs on:* CPU, Apple, NVIDIA, Mobile, Browser.
+- [SmolVLM](https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct) ❤️ 344 - Hugging Face's 256M to 2.2B vision-language models for images and video, small enough for laptops, phones and the browser. *Runs on:* CPU, Apple, NVIDIA, Mobile, Browser.
 
 ### OCR & Document VLMs
 
@@ -1008,16 +1008,16 @@ Models that read pages and images into text, Markdown or structured output. Full
 - [Surya](https://github.com/datalab-to/surya) ⭐ 21.6k - OCR, layout analysis, reading order and table recognition toolkit for 90+ languages; the OCR engine underneath Marker. *Runs on:* NVIDIA, CPU, Apple.
 - [olmOCR](https://github.com/allenai/olmocr) ⭐ 19.9k - Allen AI's toolkit and 7B VLM for turning PDFs and page images into clean Markdown at scale, served through vLLM on a GPU. *Runs on:* NVIDIA.
 - [Chandra](https://github.com/datalab-to/chandra) ⭐ 12.8k - Datalab's OCR model that converts documents to Markdown, HTML or JSON, handling tables, forms, handwriting and layout in 90+ languages. *Runs on:* NVIDIA. *Commercial self-hosting requires a license from Datalab.*
-- [dots.ocr](https://github.com/studio-dots-ai/dots.ocr) ⭐ 9.2k - Document parser built on a 1.7B LLM that outputs layout, text, tables and formulas in one pass across many languages. *Runs on:* NVIDIA.
+- [dots.ocr](https://github.com/studio-dots-ai/dots.ocr) ⭐ 9.3k - Document parser built on a 1.7B LLM that outputs layout, text, tables and formulas in one pass across many languages. *Runs on:* NVIDIA.
 - [GLM-OCR](https://github.com/zai-org/GLM-OCR) ⭐ 7.6k - Zhipu's 0.9B MIT-licensed document OCR model with vLLM, SGLang, Ollama and MLX deployment paths. *Runs on:* NVIDIA, Apple, CPU.
 - [HunyuanOCR](https://github.com/Tencent-Hunyuan/HunyuanOCR) ⭐ 2.1k - Tencent's 1B end-to-end OCR VLM for text spotting, document parsing, extraction and photo translation, with llama.cpp deployment for laptops. *Runs on:* NVIDIA, CPU, Apple.
-- [PaddleOCR-VL](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) ❤️ 603 - Baidu's 0.9B Apache-2.0 document-parsing VLM for text, tables, formulas, charts and seals in 100+ languages, with GGUF builds; runs inside PaddleOCR. *Runs on:* NVIDIA, CPU.
+- [PaddleOCR-VL](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.6) ❤️ 604 - Baidu's 0.9B Apache-2.0 document-parsing VLM for text, tables, formulas, charts and seals in 100+ languages, with GGUF builds; runs inside PaddleOCR. *Runs on:* NVIDIA, CPU.
 - [Nanonets-OCR2](https://huggingface.co/nanonets/Nanonets-OCR2-3B) ❤️ 518 - Image-to-Markdown OCR models that tag tables, equations, signatures, checkboxes and watermarks for downstream LLM use. *Runs on:* NVIDIA.
 
 ### Segmentation & Detection
 
-- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) ⭐ 63.8k - Python package and CLI for YOLO detection, segmentation and pose models, including open-vocabulary YOLO-World and YOLOE, with ONNX, TensorRT and Core ML export. *Runs on:* NVIDIA, CPU, Apple, Intel, Mobile, NPU. *AGPL-3.0; commercial use without releasing source needs an Ultralytics license.*
-- [OmniParser](https://github.com/microsoft/OmniParser) ⭐ 25.6k - Screen-parsing model that detects interactable UI elements in a screenshot and captions them, giving GUI agents structured input.
+- [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) ⭐ 63.9k - Python package and CLI for YOLO detection, segmentation and pose models, including open-vocabulary YOLO-World and YOLOE, with ONNX, TensorRT and Core ML export. *Runs on:* NVIDIA, CPU, Apple, Intel, Mobile, NPU. *AGPL-3.0; commercial use without releasing source needs an Ultralytics license.*
+- [OmniParser](https://github.com/microsoft/OmniParser) ⭐ 25.7k - Screen-parsing model that detects interactable UI elements in a screenshot and captions them, giving GUI agents structured input.
 - [SAM 2](https://github.com/facebookresearch/sam2) ⭐ 20.3k - Meta's Segment Anything Model 2 for promptable segmentation and tracking of objects in images and video from clicks or boxes. *Runs on:* NVIDIA, Apple, CPU.
 - [SAM 3](https://github.com/facebookresearch/sam3) ⭐ 12.4k - Meta's segmentation model that finds, segments and tracks every instance of a concept given as a short text phrase or example image. *Runs on:* NVIDIA.
 - [RF-DETR](https://github.com/roboflow/rf-detr) ⭐ 10.2k - Roboflow's Apache-2.0 real-time transformer detector and segmenter that fine-tunes on custom datasets and exports to ONNX and TensorRT. *Runs on:* NVIDIA, CPU.
@@ -1032,21 +1032,21 @@ Tools that sit in front of or around inference servers: they swap models in and 
 ### Model Swapping & Local Proxies
 
 - [Claude Code Router](https://github.com/musistudio/claude-code-router) ⭐ 38.4k - Local gateway that points Claude Code, Codex, OpenCode and other coding agents at providers you choose, including local servers, with routing and fallbacks.
-- [llama-swap](https://llama-swap.ai) ⭐ 6.3k - Go proxy that starts and stops OpenAI- or Anthropic-compatible servers such as llama.cpp and vLLM on demand, hot-swapping models per request.
+- [llama-swap](https://llama-swap.ai) ⭐ 6.4k - Go proxy that starts and stops OpenAI- or Anthropic-compatible servers such as llama.cpp and vLLM on demand, hot-swapping models per request.
 - [Harbor](https://github.com/av/harbor) ⭐ 3.3k - CLI and companion app that brings up a local stack of backends, frontends and services, such as Ollama, vLLM and Open WebUI, in one command.
 - [Gollama](https://github.com/sammcj/gollama) ⭐ 1.9k - Terminal UI for listing, inspecting, copying, unloading and deleting Ollama models, with sorting and filtering. *Maintenance slowed in December 2025.*
 - [Paddler](https://paddler.intentee.com) ⭐ 1.7k - Load balancer and serving platform with a built-in llama.cpp engine, dynamic model swapping, request buffering and a web admin panel.
-- [Olla](https://github.com/thushan/olla) ⭐ 345 - Proxy and load balancer that routes requests across Ollama, LM Studio, llama.cpp, vLLM, SGLang and Lemonade endpoints with health checks and failover.
+- [Olla](https://github.com/thushan/olla) ⭐ 346 - Proxy and load balancer that routes requests across Ollama, LM Studio, llama.cpp, vLLM, SGLang and Lemonade endpoints with health checks and failover.
 
 ### API Gateways & Routers
 
-- [LiteLLM](https://docs.litellm.ai/docs/) ⭐ 64.1k - Proxy server and Python SDK that put 100+ model APIs, local and hosted, behind one OpenAI-format endpoint with keys, budgets and fallbacks.
+- [LiteLLM](https://docs.litellm.ai/docs/) ⭐ 64.2k - Proxy server and Python SDK that put 100+ model APIs, local and hosted, behind one OpenAI-format endpoint with keys, budgets and fallbacks.
 - [Portkey Gateway](https://github.com/Portkey-AI/gateway) ⭐ 13.5k - Open-source AI gateway that routes requests to hosted and self-hosted models with retries, fallbacks, load balancing and guardrails.
 - [Bifrost](https://github.com/maximhq/bifrost) ⭐ 10.1k - Go AI gateway that serves 20+ providers, Ollama included, behind one OpenAI-compatible API with failover, load balancing and semantic caching.
 - [Plano](https://planoai.dev) ⭐ 7.1k - Proxy and data plane for agent apps that routes requests by model name, alias or a small routing model, and traces them. *Formerly Arch Gateway.*
 - [vLLM Semantic Router](https://vllm-sr.ai) ⭐ 6.6k - Routing layer that selects or combines models for each request by classifying it and applying policy across local, private and cloud backends.
 - [Agent Router](https://theagentrouter.ai) ⭐ 2.5k - Envoy-based control plane for LLM and agent traffic with provider routing, token-based rate limits and Kubernetes Gateway API integration. *Formerly Envoy AI Gateway.*
-- [Shepherd Model Gateway](https://github.com/smg-project/smg) ⭐ 751 - Rust gateway that does cache-aware routing across vLLM, SGLang, TensorRT-LLM and MLX workers, with OpenAI and Anthropic APIs.
+- [Shepherd Model Gateway](https://github.com/smg-project/smg) ⭐ 753 - Rust gateway that does cache-aware routing across vLLM, SGLang, TensorRT-LLM and MLX workers, with OpenAI and Anthropic APIs.
 
 ### Cluster & GPU Managers
 
@@ -1058,7 +1058,7 @@ Tools that sit in front of or around inference servers: they swap models in and 
 - [dstack](https://dstack.ai/docs) ⭐ 2.3k - Orchestrates GPU dev environments, training jobs and model services across on-prem fleets, Kubernetes and clouds without needing Slurm.
 - [KAI Scheduler](https://github.com/kai-scheduler/KAI-Scheduler) ⭐ 1.7k - Kubernetes scheduler for AI workloads, open-sourced from NVIDIA Run:ai, with GPU sharing, gang scheduling, queues and fair-share quotas.
 - [KubeAI](https://www.kubeai.org) ⭐ 1.3k - Kubernetes operator that runs vLLM, Ollama, FasterWhisper and Infinity behind an OpenAI-compatible API, with scale-from-zero and prefix-aware load balancing.
-- [Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/) ⭐ 808 - Kubernetes SIG project that adds model-aware routing to Gateway API, sending requests to self-hosted model server pools by KV-cache and queue load.
+- [Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/) ⭐ 809 - Kubernetes SIG project that adds model-aware routing to Gateway API, sending requests to self-hosted model server pools by KV-cache and queue load.
 - [OME](https://github.com/ome-projects/ome) ⭐ 529 - Kubernetes operator that treats models as resources, picks a runtime such as SGLang for each, and bin-packs GPU deployments including prefill-decode splits.
 
 ### Model Hubs & Downloads
@@ -1078,7 +1078,7 @@ Running one model across several machines or devices, from home clusters of Macs
 
 Split one model across computers you already own, over Ethernet, Wi-Fi or Thunderbolt. More devices add memory; they rarely add speed for a single chat.
 
-- [exo](https://github.com/exo-explore/exo) ⭐ 48.6k - Joins Macs on the same network into one cluster that splits a model across them, with RDMA over Thunderbolt 5 on macOS 26.2+. **Strengths:** Automatic discovery and topology-aware tensor or pipeline split; MLX backend; OpenAI, Claude Messages and Ollama APIs; menu-bar app. Linux nodes run on CPU only. *Runs on:* Apple, CPU.
+- [exo](https://github.com/exo-explore/exo) ⭐ 48.7k - Joins Macs on the same network into one cluster that splits a model across them, with RDMA over Thunderbolt 5 on macOS 26.2+. **Strengths:** Automatic discovery and topology-aware tensor or pipeline split; MLX backend; OpenAI, Claude Messages and Ollama APIs; menu-bar app. Linux nodes run on CPU only. *Runs on:* Apple, CPU.
 - [Petals](https://petals.dev/) ⭐ 10.7k - Runs large models collaboratively over the internet, BitTorrent-style, with each participant serving some layers and clients chaining them. *Runs on:* NVIDIA. *No commits since September 2024; listed as the reference design for public swarm inference.*
 - [Cake](https://github.com/evilsocket/cake) ⭐ 3.1k - Rust inference server that runs models on one machine or shards transformer blocks across phones, Macs and PCs on a local network. **Strengths:** Zero-config mDNS clustering; CUDA, Metal, Vulkan and CPU backends on Linux, macOS, Windows, iOS and Android; text, image and speech models. *Runs on:* NVIDIA, Apple, Vulkan, CPU, Mobile. *Its author marks it as experimental.*
 - [Distributed Llama](https://github.com/b4rtaz/distributed-llama) ⭐ 3.1k - Tensor-parallel LLM inference across home devices over Ethernet, from Raspberry Pis to desktops, with one root node and worker nodes. **Strengths:** CPU-first (ARM NEON, x86 AVX2) with Vulkan support; splits RAM use across nodes; node count must be a power of two and no more than the model's KV heads. *Runs on:* CPU, Vulkan.
@@ -1097,7 +1097,7 @@ Cluster-scale serving on top of vLLM, SGLang or TensorRT-LLM: disaggregated pref
 - [AIBrix](https://github.com/vllm-project/aibrix) ⭐ 5.2k - Kubernetes control plane for LLM inference from the vLLM project that routes requests by live engine state and scales on inference metrics. **Strengths:** vLLM, SGLang and TensorRT-LLM behind one gateway; LoRA adapter packing; multi-node and prefill/decode deployments; distributed KV cache; mixed GPU types.
 - [xDiT](https://github.com/xdit-project/xDiT) ⭐ 2.8k - Parallel inference engine for diffusion transformers that splits image and video generation across GPUs with sequence, patch and CFG parallelism. *Runs on:* NVIDIA.
 - [vLLM Production Stack](https://docs.vllm.ai/projects/production-stack) ⭐ 2.7k - vLLM's reference Kubernetes deployment, with a request router, Helm charts and LMCache integration, for scaling from one vLLM instance to many. **Strengths:** Prefix-aware and session routing; KV cache sharing through LMCache; built-in monitoring; the same OpenAI API at every scale.
-- [LeaderWorkerSet](https://github.com/kubernetes-sigs/lws) ⭐ 914 - Kubernetes API that deploys a group of pods as one unit, the usual building block for multi-host vLLM and SGLang replicas. **Strengths:** Leader/worker topology per replica with group-wide restarts and rolling updates; DisaggregatedSet for separate prefill and decode pools.
+- [LeaderWorkerSet](https://github.com/kubernetes-sigs/lws) ⭐ 916 - Kubernetes API that deploys a group of pods as one unit, the usual building block for multi-host vLLM and SGLang replicas. **Strengths:** Leader/worker topology per replica with group-wide restarts and rolling updates; DisaggregatedSet for separate prefill and decode pools.
 
 ### KV-Cache & Transfer Layers
 
@@ -1116,7 +1116,7 @@ Runtimes, platform APIs and apps for running models on phones, in the browser, o
 ### On-Device Runtimes & SDKs
 
 - [ncnn](https://github.com/Tencent/ncnn) ⭐ 24.1k - Tencent's dependency-free neural network inference framework for mobile and embedded CPUs and Vulkan GPUs, with pnnx for converting PyTorch and ONNX models. **Strengths:** Tiny footprint; builds for Android, iOS, HarmonyOS, Raspberry Pi and WebAssembly; widely used for on-device vision models. *Runs on:* Mobile, CPU, Vulkan.
-- [MNN](https://github.com/alibaba/MNN) ⭐ 16.6k - Alibaba's lightweight inference engine for phones and embedded devices, with MNN-LLM for on-device language, vision and diffusion models and the MNN Chat app. **Strengths:** Fast ARM CPU paths plus OpenCL, Vulkan and Metal backends on Android and iOS; used across Alibaba's apps. *Runs on:* Mobile, CPU, Vulkan, Apple.
+- [MNN](https://github.com/alibaba/MNN) ⭐ 16.7k - Alibaba's lightweight inference engine for phones and embedded devices, with MNN-LLM for on-device language, vision and diffusion models and the MNN Chat app. **Strengths:** Fast ARM CPU paths plus OpenCL, Vulkan and Metal backends on Android and iOS; used across Alibaba's apps. *Runs on:* Mobile, CPU, Vulkan, Apple.
 - [RunAnywhere](https://www.runanywhere.ai) ⭐ 10.4k - On-device SDKs for Swift, Kotlin, React Native, Flutter, web and desktop that route LLM, speech, vision and RAG calls to a local engine. **Strengths:** One API over llama.cpp, MLX, Core ML, ONNX and Qualcomm NPU runtimes, picked per device. *Runs on:* Mobile, Apple, NPU, CPU, Browser. *Source-available; companies above a revenue or funding threshold need a commercial license.*
 - [LiteRT-LM](https://ai.google.dev/edge/litert-lm) ⭐ 7k - Google's LLM runtime on LiteRT that runs .litertlm models such as Gemma on CPU, GPU and NPU across Android, iOS, web, desktop and Linux boards. **Strengths:** Google's supported path for Gemma on phones, replacing the MediaPipe LLM Inference API; Kotlin, Swift, C++ and web bindings. *Runs on:* Mobile, NPU, CPU, Browser.
 - [WhisperKit (Argmax OSS)](https://github.com/argmaxinc/argmax-oss-swift) ⭐ 6.5k - Swift packages for on-device speech on Apple hardware, with WhisperKit for transcription, SpeakerKit for diarization and TTSKit for speech synthesis. *Runs on:* Apple, Mobile, NPU.
@@ -1128,7 +1128,7 @@ Runtimes, platform APIs and apps for running models on phones, in the browser, o
 - [mllm](https://ubiquitouslearning.github.io/mllm/) ⭐ 1.6k - Multimodal LLM inference engine for phones and edge devices, with ARM CPU kernels, a Qualcomm QNN NPU backend and Jetson serving. **Strengths:** Research-grade NPU offload on Snapdragon phones; also Ascend NPU and Jetson Orin paths. *Runs on:* Mobile, NPU, CPU, NVIDIA.
 - [swift-transformers](https://github.com/huggingface/swift-transformers) ⭐ 1.4k - Hugging Face's Swift package with tokenizers, Hub downloads and Core ML text generation for running models inside Apple apps. **Strengths:** Fills the tokenizer and Hub gap for Core ML and MLX apps on iOS and macOS. *Runs on:* Apple, Mobile.
 - [llama.rn](https://github.com/mybigday/llama.rn) ⭐ 1.1k - React Native binding for llama.cpp that runs GGUF models in iOS and Android apps, with Metal and experimental Hexagon NPU acceleration. **Strengths:** The llama.cpp binding behind several mobile chat apps, including PocketPal AI. *Runs on:* Mobile, Apple, NPU, CPU.
-- [MLX Swift LM](https://github.com/ml-explore/mlx-swift-lm) ⭐ 885 - Apple's Swift package for running LLMs and VLMs with MLX on iPhone, iPad and Mac. **Strengths:** Native MLX speed on Apple GPUs; loads MLX models straight from Hugging Face. *Runs on:* Apple, Mobile.
+- [MLX Swift LM](https://github.com/ml-explore/mlx-swift-lm) ⭐ 884 - Apple's Swift package for running LLMs and VLMs with MLX on iPhone, iPad and Mac. **Strengths:** Native MLX speed on Apple GPUs; loads MLX models straight from Hugging Face. *Runs on:* Apple, Mobile.
 
 ### Platform Model APIs
 
@@ -1145,8 +1145,8 @@ Models that ship with the operating system or browser and are exposed to apps th
 - [Coral NPU](https://github.com/google-coral/coralnpu) ⭐ 2.7k - Google's open-source RISC-V NPU core for always-on, low-power edge AI, published as RTL with a simulator for running compiled programs. *Runs on:* NPU.
 - [RKLLM](https://github.com/airockchip/rknn-llm) ⭐ 1.8k - Rockchip's toolkit and C runtime for converting, quantizing and running LLMs on the NPU of RK3588, RK3576 and related chips. *Runs on:* NPU.
 - [Qualcomm AI Hub Models](https://aihub.qualcomm.com) ⭐ 1.3k - Qualcomm's catalog of models optimized for Snapdragon NPUs, with export scripts, on-device profiling and precompiled LLM bundles. *Runs on:* NPU, Mobile.
-- [Ryzen AI Software](https://ryzenai.docs.amd.com) ⭐ 902 - AMD's tools, runtime libraries and examples for running ONNX models and LLMs on Ryzen AI NPUs and integrated GPUs. *Runs on:* AMD, NPU.
-- [TensorRT Edge-LLM](https://github.com/NVIDIA/TensorRT-Edge-LLM) ⭐ 647 - NVIDIA's C++ runtime for LLMs, VLMs and speech models on Jetson, DRIVE and DGX Spark, built from ONNX exports and TensorRT engines. **Strengths:** NVFP4 quants, MTP and speculative decoding, and multimodal models, tuned for Jetson Thor. *Runs on:* NVIDIA.
+- [Ryzen AI Software](https://ryzenai.docs.amd.com) ⭐ 900 - AMD's tools, runtime libraries and examples for running ONNX models and LLMs on Ryzen AI NPUs and integrated GPUs. *Runs on:* AMD, NPU.
+- [TensorRT Edge-LLM](https://github.com/NVIDIA/TensorRT-Edge-LLM) ⭐ 650 - NVIDIA's C++ runtime for LLMs, VLMs and speech models on Jetson, DRIVE and DGX Spark, built from ONNX exports and TensorRT engines. **Strengths:** NVFP4 quants, MTP and speculative decoding, and multimodal models, tuned for Jetson Thor. *Runs on:* NVIDIA.
 - [Hailo Apps](https://github.com/hailo-ai/hailo-apps) ⭐ 542 - Hailo's ready-to-run applications for Raspberry Pi and other hosts, including LLM, VLM and speech apps for the Hailo-10H accelerator. *Runs on:* NPU.
 
 ### Browser
@@ -1163,8 +1163,8 @@ Models that ship with the operating system or browser and are exposed to apps th
 - [ChatterUI](https://github.com/Vali-98/ChatterUI) ⭐ 3k - Mobile app that runs GGUF models on the phone with llama.cpp or connects to remote APIs, with character cards and fine control over prompts. *Runs on:* Mobile.
 - [Maid](https://github.com/Mobile-Artificial-Intelligence/maid) ⭐ 2.8k - Flutter app for Android and desktop that runs GGUF models with llama.cpp or connects to Ollama and hosted APIs. *Runs on:* Mobile, CPU.
 - [LLMFarm](https://github.com/guinmoon/LLMFarm) ⭐ 2.1k - iOS and macOS app for running GGUF models offline with llama.cpp, with per-model sampling settings and Shortcuts support. *Runs on:* Apple, Mobile.
-- [SmolChat](https://github.com/shubham0204/SmolChat-Android) ⭐ 924 - Android app that runs GGUF small language models on the device with llama.cpp, with per-chat system prompts and settings. *Runs on:* Mobile.
-- [OlliteRT](https://github.com/NightMean/OlliteRT) ⭐ 658 - Android app that turns a phone into an OpenAI-compatible LLM server on the local network, running LiteRT-LM models on GPU or CPU. *Runs on:* Mobile.
+- [SmolChat](https://github.com/shubham0204/SmolChat-Android) ⭐ 926 - Android app that runs GGUF small language models on the device with llama.cpp, with per-chat system prompts and settings. *Runs on:* Mobile.
+- [OlliteRT](https://github.com/NightMean/OlliteRT) ⭐ 660 - Android app that turns a phone into an OpenAI-compatible LLM server on the local network, running LiteRT-LM models on GPU or CPU. *Runs on:* Mobile.
 - [Locally AI](https://locallyai.app) `closed source` - iPhone, iPad and Mac app that runs open models offline with MLX. *Runs on:* Apple, Mobile.
 - [Private LLM](https://privatellm.app) `closed source` - Paid iOS and macOS app that runs quantized open models offline, with Siri and Shortcuts integration. *Runs on:* Apple, Mobile.
 
@@ -1205,15 +1205,15 @@ Crowd-sourced llama-bench results; compare rows only when the model, quant and b
 - [amdgpu_top](https://github.com/Umio-Yasuno/amdgpu_top) ⭐ 1.8k - AMD GPU monitor showing usage, VRAM, power, clocks and per-process stats, with TUI, GUI and JSON output. *Runs on:* AMD.
 - [mactop](https://github.com/metaspartan/mactop) ⭐ 1.7k - Terminal monitor for Apple Silicon showing CPU and GPU usage, power draw, memory and thermals. *Runs on:* Apple.
 - [NVIDIA GPU Exporter](https://github.com/utkuozdemir/nvidia_gpu_exporter) ⭐ 1.6k - Prometheus exporter that reads nvidia-smi or NVML, a light option for consumer GPUs in a Grafana homelab. *Runs on:* NVIDIA.
-- [Zeus](https://github.com/ml-energy/zeus) ⭐ 391 - Library and CLI that measures GPU and CPU energy per inference or training step and can tune power limits. *Runs on:* NVIDIA, AMD, Apple.
-- [all-smi](https://github.com/lablup/all-smi) ⭐ 353 - One CLI for NVIDIA, AMD, Intel, Apple Silicon and other accelerators, with cluster views of remote nodes over HTTP or SSH. *Runs on:* NVIDIA, AMD, Intel, Apple.
+- [Zeus](https://github.com/ml-energy/zeus) ⭐ 392 - Library and CLI that measures GPU and CPU energy per inference or training step and can tune power limits. *Runs on:* NVIDIA, AMD, Apple.
+- [all-smi](https://github.com/lablup/all-smi) ⭐ 354 - One CLI for NVIDIA, AMD, Intel, Apple Silicon and other accelerators, with cluster views of remote nodes over HTTP or SSH. *Runs on:* NVIDIA, AMD, Intel, Apple.
 - [AMD SMI](https://rocm.docs.amd.com/projects/amdsmi/en/latest/) - AMD's official CLI and library for monitoring and configuring Instinct and Radeon GPUs, replacing rocm-smi. *Runs on:* AMD.
 
 ### Power, Clocks & Stress Testing
 
 - [LACT](https://github.com/ilya-zlobintsev/LACT) ⭐ 6k - Linux GUI and daemon to set power limits, clocks, voltage offsets and fan curves on AMD, NVIDIA and Intel GPUs. *Runs on:* AMD, NVIDIA, Intel.
 - [gpu-burn](https://github.com/wilicc/gpu-burn) ⭐ 2.4k - Multi-GPU CUDA stress test for checking used cards, risers and power delivery before a rig goes into service. *Runs on:* NVIDIA.
-- [nvidia-pstated](https://github.com/sasha0552/nvidia-pstated) ⭐ 174 - Daemon that moves idle NVIDIA GPUs into low performance states, commonly used to cut idle power on Tesla P40 and P100 rigs. *Runs on:* NVIDIA.
+- [nvidia-pstated](https://github.com/sasha0552/nvidia-pstated) ⭐ 175 - Daemon that moves idle NVIDIA GPUs into low performance states, commonly used to cut idle power on Tesla P40 and P100 rigs. *Runs on:* NVIDIA.
 
 **[⬆ back to top](#contents)**
 
@@ -1257,10 +1257,10 @@ The official repository or Hugging Face organization of each family. Licenses va
 - [LongCat](https://github.com/meituan-longcat/LongCat-Flash-Chat) ⭐ 1.4k - Meituan's MIT-licensed LongCat-Flash MoE models, 560B with dynamically varying active parameters, followed by LongCat-2.5.
 - [Seed-OSS](https://github.com/ByteDance-Seed/seed-oss) ⭐ 891 - ByteDance Seed's 36B dense model with a 512K context and a controllable thinking budget, under Apache-2.0.
 - [Hy (Hunyuan)](https://github.com/Tencent-Hunyuan/Hy3) ⭐ 676 - Tencent's Hy3, a 295B-A21B reasoning and agent MoE under Apache-2.0; the Hy4 preview and Hy4-flash followed in late 2026.
-- [Falcon](https://github.com/tiiuae/Falcon-H1) ⭐ 129 - TII's Falcon-H1 and H1R hybrid attention-Mamba models from 90M to 34B, released under the Falcon LLM license.
+- [Falcon](https://github.com/tiiuae/Falcon-H1) ⭐ 128 - TII's Falcon-H1 and H1R hybrid attention-Mamba models from 90M to 34B, released under the Falcon LLM license.
 - [Granite](https://github.com/ibm-granite/granite-4.1-language-models) ⭐ 106 - IBM's Apache-2.0 Granite 4 models, hybrid Mamba-transformer designs from 350M to about 32B aimed at tool use and RAG.
-- [Inkling](https://huggingface.co/thinkingmachines) ❤️ 6.6k - Thinking Machines Lab's Apache-2.0 multimodal MoE models, from the 26B-A3.4B Inkling 2 Mini to the 952B Inkling.
-- [DeepSeek-V4](https://huggingface.co/deepseek-ai) ❤️ 5.7k - DeepSeek's 2026 MoE generation under MIT, a 291B Flash and a 1.6T Pro, with V4.1-Flash adding vision; weights are published on Hugging Face.
+- [Inkling](https://huggingface.co/thinkingmachines) ❤️ 6.9k - Thinking Machines Lab's Apache-2.0 multimodal MoE models, from the 26B-A3.4B Inkling 2 Mini to the 952B Inkling.
+- [DeepSeek-V4](https://huggingface.co/deepseek-ai) ❤️ 5.8k - DeepSeek's 2026 MoE generation under MIT, a 291B Flash and a 1.6T Pro, with V4.1-Flash adding vision; weights are published on Hugging Face.
 - [Muse (Meta)](https://huggingface.co/meta-models) ❤️ 2.2k - Meta's 2026 models, the Apache-2.0 Muse Glimmer 30B agent model sized for one 24 GB GPU and the 816B-A42B Muse Spark Open.
 - [Mistral](https://docs.mistral.ai/models) ❤️ 1.7k - Mistral's open weights, including Apache-2.0 Ministral 3 and the 119B-A6.5B Mistral Small 4, Devstral coders, and the custom-licensed Large 4. *The official mistral-inference repo was archived in 2026; weights and docs live on Hugging Face and docs.mistral.ai.*
 - [Flint](https://huggingface.co/RecursiveSI) ❤️ 1.5k - Recursive's Apache-2.0 coding model, a 40B MoE with about 2.5B active parameters built to run on a single workstation.
@@ -1308,7 +1308,7 @@ Sites that rank models by quality, speed or price, useful for choosing which ope
 ### Writing, Style & Reliability
 
 - [Vectara Hallucination Leaderboard](https://github.com/vectara/hallucination-leaderboard) ⭐ 3.3k - Hallucination rate when summarizing short documents, scored with Vectara's open HHEM detector and updated as models ship.
-- [LLM Creative Story-Writing Benchmark](https://github.com/lechmazur/writing) ⭐ 481 - Ranks models on short stories that must include ten required elements, graded by a panel of model judges.
+- [LLM Creative Story-Writing Benchmark](https://github.com/lechmazur/writing) ⭐ 483 - Ranks models on short stories that must include ten required elements, graded by a panel of model judges.
 - [UGI Leaderboard](https://huggingface.co/spaces/DontPlanToEnd/UGI-Leaderboard) ❤️ 2.2k - Scores models, many of them community fine-tunes, on willingness to answer sensitive questions, uncensored knowledge and writing.
 - [EQ-Bench](https://eqbench.com/) - Judge-scored leaderboards for emotional intelligence, creative and long-form writing, repetitive phrasing, and judging ability.
 
@@ -1381,12 +1381,12 @@ Other maintained curated lists that overlap with this one or go deeper on a sing
 
 ### Local AI
 
-- [awesome-selfhosted GenAI](https://awesome-selfhosted.net/tags/generative-artificial-intelligence-genai.html) ⭐ 341.4k - The generative AI section of the main self-hosting list, covering free software you can run on your own server.
+- [awesome-selfhosted GenAI](https://awesome-selfhosted.net/tags/generative-artificial-intelligence-genai.html) ⭐ 342k - The generative AI section of the main self-hosting list, covering free software you can run on your own server.
 - [Awesome Local LLM (rafska)](https://github.com/rafska/awesome-local-llm) ⭐ 3.1k - Platforms, engines, interfaces, models and practices for running LLMs locally, grouped by task.
 - [Awesome Whisper](https://github.com/sindresorhus/awesome-whisper) ⭐ 2.4k - Apps, ports, wrappers and tools built around OpenAI's Whisper speech recognition models.
-- [Awesome Local LLMs (vince-lam)](https://github.com/vince-lam/awesome-local-llms) ⭐ 820 - Daily-refreshed index of open-source LLM, agent and local inference repos, ranked by recent star growth on llmrepos.com.
+- [Awesome Local LLMs (vince-lam)](https://github.com/vince-lam/awesome-local-llms) ⭐ 821 - Daily-refreshed index of open-source LLM, agent and local inference repos, ranked by recent star growth on llmrepos.com.
 - [Awesome Ollama](https://github.com/EndoTheDev/Awesome-Ollama) ⭐ 503 - Web and desktop UIs, coding agents, libraries and tools that work with Ollama.
-- [Awesome Local AI (msb-msb)](https://github.com/msb-msb/awesome-local-ai) ⭐ 338 - Guides, tools, hardware advice and communities for running LLMs, image generation and agents on consumer hardware.
+- [Awesome Local AI (msb-msb)](https://github.com/msb-msb/awesome-local-ai) ⭐ 337 - Guides, tools, hardware advice and communities for running LLMs, image generation and agents on consumer hardware.
 
 ### Research & Efficiency
 
@@ -1401,9 +1401,9 @@ Other maintained curated lists that overlap with this one or go deeper on a sing
 
 ### General
 
-- [Awesome](https://github.com/sindresorhus/awesome) ⭐ 544.5k - The original index of awesome lists across every topic, maintained by Sindre Sorhus.
-- [Awesome LLM Apps](https://github.com/Shubhamsaboo/awesome-llm-apps) ⭐ 146.1k - Runnable example apps for RAG, agents and multi-agent teams, many of them with local model options.
-- [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) ⭐ 98.6k - Large directory of Model Context Protocol servers for giving local or hosted models access to tools and data.
+- [Awesome](https://github.com/sindresorhus/awesome) ⭐ 545.4k - The original index of awesome lists across every topic, maintained by Sindre Sorhus.
+- [Awesome LLM Apps](https://github.com/Shubhamsaboo/awesome-llm-apps) ⭐ 146.4k - Runnable example apps for RAG, agents and multi-agent teams, many of them with local model options.
+- [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) ⭐ 98.7k - Large directory of Model Context Protocol servers for giving local or hosted models access to tools and data.
 - [Awesome AI Agents](https://github.com/e2b-dev/awesome-ai-agents) ⭐ 31.1k - Catalog of open-source and commercial autonomous agents and agent frameworks, sorted by use case.
 - [Awesome-LLM](https://github.com/Hannibal046/Awesome-LLM) ⭐ 27.5k - Broad list of LLM milestone papers, open models, training and inference frameworks, and courses.
 - [Awesome Generative AI](https://github.com/steven2358/awesome-generative-ai) ⭐ 12.9k - Wide-ranging list of generative AI projects and services for text, code, images, video and audio.
