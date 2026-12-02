@@ -28,6 +28,11 @@ sections:
       - name: TechPowerUp GPU Database
         url: https://www.techpowerup.com/gpu-specs/
         description: Specification lookup for consumer and datacenter GPUs, including memory size, bus width and bandwidth that bound decode speed.
+      - name: RunsOnMy
+        url: https://runsonmy.com/
+        description: Website that shows which open GGUF models fit a given GPU or Mac, by quant and context, with llama.cpp offload estimates.
+        hardware: [nvidia, amd, intel, apple]
+        note: Fit and speed figures are estimates from published formulas, not measured benchmarks.
   - title: Benchmark Tables
     description: Crowd-sourced llama-bench results; compare rows only when the model, quant and build match.
     items:
