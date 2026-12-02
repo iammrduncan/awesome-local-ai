@@ -254,6 +254,14 @@ sections:
           Runs 27B-class models on a card that costs about $100 used; each recipe ships its measured
           decode and prefill speeds; one command pulls, verifies and serves an OpenAI-compatible API.
         hardware: [nvidia]
+      - name: Inkwell
+        repo: ash-eriga/inkwell
+        description: Rust and CUDA engine for Inkling-2 MoE models in EXL3 and GGUF, with an OpenAI-compatible server and terminal chat.
+        strengths: >-
+          INT8 dp4a kernels tuned for Pascal (GTX 1060 6 GB, Tesla P100); Tensor Core paths on Turing and newer;
+          quantized KV cache fits 64K context in 6 GB.
+        hardware: [nvidia]
+        note: Serves only Inkling-2 models; Linux x86_64 with CUDA 12.
 
   - title: Vendor Runtimes
     description: Runtimes maintained by hardware and platform vendors for their own devices.
