@@ -4,6 +4,8 @@
 
 > A curated list for running AI on your own hardware: inference engines and what each is best at, recipes for specific models and machines, the tools and harnesses around them, and the research behind it.
 
+Join us on [Discord!](https://discord.gg/3Qs2uejUf9)
+
 
 **738** projects and guides · **458** [papers](papers/README.md) · **59** [learning resources](papers/learning.md) · numbers refreshed **2026-11-29**
 
