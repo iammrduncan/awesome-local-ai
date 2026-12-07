@@ -4,7 +4,7 @@
 
 > Books, courses, lectures, handbooks and write-ups for learning how models and inference engines work.
 
-[⬅ Back to the list](../README.md) · [Papers](README.md) · **59** resources · numbers refreshed **2026-11-30**
+[⬅ Back to the list](../README.md) · [Papers](README.md) · **59** resources · numbers refreshed **2026-12-07**
 
 Each section is ordered by GitHub stars (⭐) where the resource lives on GitHub; the rest follow alphabetically.
 
@@ -26,7 +26,7 @@ Each section is ordered by GitHub stars (⭐) where the resource lives on GitHub
 
 Visual and spoken introductions to how a transformer turns tokens into text, before you read engine code or papers.
 
-- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) ⭐ 9.2k `docs` - Interactive in-browser visualization of GPT-2 running live, showing embeddings, attention and sampling for your own prompt. By Polo Club of Data Science, Georgia Tech.
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) ⭐ 9.3k `docs` - Interactive in-browser visualization of GPT-2 running live, showing embeddings, attention and sampling for your own prompt. By Polo Club of Data Science, Georgia Tech.
 - [LLM Visualization](https://bbycroft.net/llm) ⭐ 5.6k `docs` - Interactive 3D walk through every matrix multiply in small GPT models, step by step through one forward pass. By Brendan Bycroft.
 - [3Blue1Brown Neural Networks](https://www.3blue1brown.com/topics/neural-networks) `video` - Animated series from backpropagation to how GPT-style transformers use attention and MLP layers to store facts. By Grant Sanderson.
 - [A Hacker's Guide to Language Models](https://www.youtube.com/watch?v=jkrNMKz9pWU) `video` - Code-first talk on how language models work and how to run, prompt and fine-tune open models on your own GPU. By Jeremy Howard.
@@ -39,13 +39,13 @@ Visual and spoken introductions to how a transformer turns tokens into text, bef
 
 Free or open-source books, from deep learning foundations to building, scaling and serving LLMs.
 
-- [Build a Large Language Model (From Scratch)](https://github.com/rasbt/LLMs-from-scratch) ⭐ 109.3k `book` - Book and notebooks that implement a GPT-style model in PyTorch, then pretrain, fine-tune and load open weights into it. By Sebastian Raschka.
-- [Hands-On Large Language Models](https://github.com/HandsOnLLM/Hands-On-Large-Language-Models) ⭐ 30.5k `book` - Illustrated book with notebooks covering tokens, embeddings, transformers, retrieval, fine-tuning and running models. By Jay Alammar and Maarten Grootendorst.
-- [Dive into Deep Learning](https://d2l.ai/) ⭐ 30.1k `book` - Interactive deep learning textbook where every chapter runs as code, from linear models through attention and transformers. By Aston Zhang, Zachary C. Lipton, Mu Li and Alexander J. Smola. *The repository changes rarely; the book remains a standard free reference.*
+- [Build a Large Language Model (From Scratch)](https://github.com/rasbt/LLMs-from-scratch) ⭐ 109.7k `book` - Book and notebooks that implement a GPT-style model in PyTorch, then pretrain, fine-tune and load open weights into it. By Sebastian Raschka.
+- [Hands-On Large Language Models](https://github.com/HandsOnLLM/Hands-On-Large-Language-Models) ⭐ 30.6k `book` - Illustrated book with notebooks covering tokens, embeddings, transformers, retrieval, fine-tuning and running models. By Jay Alammar and Maarten Grootendorst.
+- [Dive into Deep Learning](https://d2l.ai/) ⭐ 30.2k `book` - Interactive deep learning textbook where every chapter runs as code, from linear models through attention and transformers. By Aston Zhang, Zachary C. Lipton, Mu Li and Alexander J. Smola. *The repository changes rarely; the book remains a standard free reference.*
 - [Machine Learning Engineering Open Book](https://github.com/stas00/ml-engineering) ⭐ 19.8k `book` - Practical notes on GPUs, networking, storage, debugging, training and inference for people who run large models on real hardware. By Stas Bekman.
 - [Understanding Deep Learning](https://udlbook.github.io/udlbook/) ⭐ 10.2k `book` - Free textbook with clear figures and notebooks on deep learning theory, transformers, diffusion models and training behavior. By Simon J.D. Prince.
-- [Build a Reasoning Model (From Scratch)](https://github.com/rasbt/reasoning-from-scratch) ⭐ 6.1k `book` - Follow-up book and code that add inference-time scaling and reinforcement learning for reasoning to a small pretrained LLM. By Sebastian Raschka.
-- [How to Scale Your Model](https://jax-ml.github.io/scaling-book/) ⭐ 1.5k `book` - Roofline-based guide to how transformers use accelerator compute, memory and bandwidth, with chapters on training and inference arithmetic. By Google DeepMind.
+- [Build a Reasoning Model (From Scratch)](https://github.com/rasbt/reasoning-from-scratch) ⭐ 6.2k `book` - Follow-up book and code that add inference-time scaling and reinforcement learning for reasoning to a small pretrained LLM. By Sebastian Raschka.
+- [How to Scale Your Model](https://jax-ml.github.io/scaling-book/) ⭐ 1.6k `book` - Roofline-based guide to how transformers use accelerator compute, memory and bandwidth, with chapters on training and inference arithmetic. By Google DeepMind.
 - [The Ultra-Scale Playbook](https://huggingface.co/spaces/nanotron/ultrascale-playbook) ❤️ 4.2k `book` - Long-form guide to data, tensor, pipeline and context parallelism for training LLMs on GPU clusters, backed by thousands of benchmark runs. By Hugging Face.
 - [The Smol Training Playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook) ❤️ 3.4k `book` - Account of training the SmolLM3 small model, covering architecture choices, data mixtures, ablations, post-training and infrastructure. By Hugging Face.
 
@@ -55,9 +55,9 @@ Free or open-source books, from deep learning foundations to building, scaling a
 
 University courses and lecture series with public materials, from building a model to the systems that make it fast.
 
-- [LLM Course](https://github.com/mlabonne/llm-course) ⭐ 85.4k `course` - Curated roadmap with notebooks across LLM fundamentals, fine-tuning, quantization, merging, evaluation and deployment. By Maxime Labonne.
-- [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) ⭐ 26.1k `course` - Video course that builds backpropagation, a tokenizer and a GPT from an empty file, with notebooks for each lecture. By Andrej Karpathy. *Finished lecture series; the repository changes rarely.*
-- [GPU MODE Lectures](https://github.com/gpu-mode/lectures) ⭐ 7.1k `lecture` - Recorded talks with slides and code on CUDA, Triton, profiling, quantized kernels, attention kernels and inference engines. By GPU MODE community.
+- [LLM Course](https://github.com/mlabonne/llm-course) ⭐ 85.6k `course` - Curated roadmap with notebooks across LLM fundamentals, fine-tuning, quantization, merging, evaluation and deployment. By Maxime Labonne.
+- [Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html) ⭐ 26.2k `course` - Video course that builds backpropagation, a tokenizer and a GPT from an empty file, with notebooks for each lecture. By Andrej Karpathy. *Finished lecture series; the repository changes rarely.*
+- [GPU MODE Lectures](https://github.com/gpu-mode/lectures) ⭐ 7.2k `lecture` - Recorded talks with slides and code on CUDA, Triton, profiling, quantized kernels, attention kernels and inference engines. By GPU MODE community.
 - [a smol course](https://huggingface.co/learn/smol-course) ⭐ 6.8k `course` - Practical course on fine-tuning, aligning and evaluating small language models that fit on consumer hardware. By Hugging Face.
 - [Hugging Face LLM Course](https://huggingface.co/learn/llm-course) ⭐ 4.4k `course` - Free course on transformers, tokenizers, datasets and fine-tuning with the Hugging Face libraries, plus chapters on reasoning models. By Hugging Face.
 - [CMU 10-414/714: Deep Learning Systems](https://dlsyscourse.org/) `course` - Course where you build a deep learning framework with autodiff and GPU kernels, explaining what PyTorch and inference engines do underneath. By Tianqi Chen and Zico Kolter.
@@ -71,7 +71,7 @@ University courses and lecture series with public materials, from building a mod
 
 Write-ups on where inference time and memory go, and how engines such as vLLM and llama.cpp are built around those limits.
 
-- [LLM Inference Handbook](https://handbook.modular.com/) ⭐ 502 `docs` - Practical handbook on inference metrics, batching, caching, parallelism, quantization and operating LLM serving in production. By BentoML (now Modular)
+- [LLM Inference Handbook](https://handbook.modular.com/) ⭐ 511 `docs` - Practical handbook on inference metrics, batching, caching, parallelism, quantization and operating LLM serving in production. By BentoML (now Modular)
 - [Defeating Nondeterminism in LLM Inference](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) `blog` - Shows that batch-size-dependent kernels, not GPU concurrency, make LLM outputs vary at temperature zero, and how batch-invariant kernels fix it. By Horace He, Thinking Machines Lab.
 - [Inside vLLM: Anatomy of a High-Throughput LLM Inference System](https://www.aleksagordic.com/blog/vllm) `blog` - Code-level tour of the vLLM engine, covering the scheduler, paged attention, prefix caching, speculative decoding and disaggregated serving. By Aleksa Gordić.
 - [Introduction to ggml](https://huggingface.co/blog/introduction-to-ggml) `blog` - Explains ggml's contexts, tensors, compute graphs and backends with a small example, the base for reading llama.cpp code. By Xuan Son Nguyen.
@@ -102,11 +102,11 @@ Material for writing and reading the kernels that inference engines run.
 
 Small, readable implementations written to be studied: training loops, tokenizers, inference engines and serving systems.
 
-- [nanoGPT](https://github.com/karpathy/nanoGPT) ⭐ 65.2k `repo` - Short PyTorch code for training and fine-tuning GPT-2 sized models, long the standard starting point for training experiments. By Andrej Karpathy. *Deprecated by its author in favor of nanochat; still the simplest GPT-2 training reference.*
+- [nanoGPT](https://github.com/karpathy/nanoGPT) ⭐ 65.4k `repo` - Short PyTorch code for training and fine-tuning GPT-2 sized models, long the standard starting point for training experiments. By Andrej Karpathy. *Deprecated by its author in favor of nanochat; still the simplest GPT-2 training reference.*
 - [llm.c](https://github.com/karpathy/llm.c) ⭐ 31.6k `repo` - GPT-2 training in plain C and CUDA without PyTorch, showing every kernel a training step needs. By Andrej Karpathy. *Little activity since mid-2025; still the reference for training a GPT in plain C and CUDA.*
-- [RAG Techniques](https://github.com/NirDiamant/RAG_Techniques) ⭐ 30.6k `repo` - Notebooks that implement and explain more than thirty RAG techniques, from chunking and reranking to graph and agentic retrieval. By Nir Diamant.
+- [RAG Techniques](https://github.com/NirDiamant/RAG_Techniques) ⭐ 30.7k `repo` - Notebooks that implement and explain more than thirty RAG techniques, from chunking and reranking to graph and agentic retrieval. By Nir Diamant.
 - [llama2.c](https://github.com/karpathy/llama2.c) ⭐ 20.5k `repo` - Llama 2 inference in one C file, small enough to read in an evening and run on a CPU. By Andrej Karpathy. *Unmaintained since 2024; kept as the reference minimal inference implementation.*
-- [Nano-vLLM](https://github.com/GeeeekExplorer/nano-vllm) ⭐ 16.6k `repo` - vLLM-style inference engine in about 1,200 lines of Python with prefix caching, tensor parallelism and CUDA graphs. By Xingkai Yu.
+- [Nano-vLLM](https://github.com/GeeeekExplorer/nano-vllm) ⭐ 16.7k `repo` - vLLM-style inference engine in about 1,200 lines of Python with prefix caching, tensor parallelism and CUDA graphs. By Xingkai Yu.
 - [minbpe](https://github.com/karpathy/minbpe) ⭐ 11.1k `repo` - Minimal byte-level BPE tokenizer code matching the GPT-4 tokenizer, written alongside a lecture on tokenization. By Andrej Karpathy. *Finished teaching code; the repository changes rarely.*
 - [The Annotated Transformer](https://nlp.seas.harvard.edu/annotated-transformer/) ⭐ 7.6k `blog` - The original transformer paper reimplemented line by line in PyTorch, with the paper text interleaved with code. By Harvard NLP. *Not updated since 2024; still the classic annotated implementation.*
 - [tiny-llm](https://skyzh.github.io/tiny-llm/) ⭐ 5.8k `course` - Four-week course building a small vLLM-style serving system for Qwen3 on Apple Silicon with MLX, implementing kernels in Python, C++ or Metal. By Alex Chi Z.
@@ -132,7 +132,7 @@ Illustrated guides to the model designs, quantization formats and evaluation hab
 
 ### Evaluation
 
-- [The LLM Evaluation Guidebook](https://huggingface.co/spaces/OpenEvals/evaluation-guidebook) ❤️ 379 `docs` - Practical advice from the Open LLM Leaderboard team on choosing benchmarks, prompt formats, metrics, LLM judges and avoiding contamination. By Clémentine Fourrier, Hugging Face.
+- [The LLM Evaluation Guidebook](https://huggingface.co/spaces/OpenEvals/evaluation-guidebook) ❤️ 383 `docs` - Practical advice from the Open LLM Leaderboard team on choosing benchmarks, prompt formats, metrics, LLM judges and avoiding contamination. By Clémentine Fourrier, Hugging Face.
 - [Your AI Product Needs Evals](https://hamel.dev/blog/posts/evals/) `blog` - Case study on building task-specific evals with unit tests, human review and LLM judges, instead of relying on public benchmark scores. By Hamel Husain.
 
 ### Blogs to Follow
