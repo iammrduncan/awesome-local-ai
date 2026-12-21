@@ -324,6 +324,7 @@ One-command runners and desktop apps that bundle an inference engine with model 
 | [Atomic Chat](https://atomic.chat) | ⭐ 4.2k | Desktop app that runs GGUF and MLX models through bundled llama.cpp and MLX engines and exposes them on a local OpenAI-compatible server. | Ships recent decoding features early, such as MTP, EAGLE-3 and TurboQuant KV cache; can use Foundry Local or GenieX on Snapdragon. | NVIDIA, Apple, CPU, Vulkan |
 | [LM Studio](https://lmstudio.ai) `closed source` | — | Free desktop app for finding, downloading and running GGUF and MLX models, with a chat UI, the `lms` CLI and an OpenAI-compatible server. | Model browser with hardware-fit hints; llama.cpp and MLX engines; headless llmster daemon for servers; parallel requests. | NVIDIA, AMD, Apple, CPU, Vulkan |
 | [Msty Studio](https://msty.ai) `closed source` | — | Freemium desktop AI workspace that installs and manages Ollama, llama.cpp or MLX services and mixes local and hosted models. | Side-by-side split chats across models; knowledge stacks for RAG; manages the local engine for you. | NVIDIA, AMD, Apple, CPU |
+| [ReMynd](https://remyndai.com) | - | Local photographic memory for your Mac and your AI agents. | - | - |
 
 ### Apple Silicon
 
