@@ -33,6 +33,13 @@ sections:
         description: Website that shows which open GGUF models fit a given GPU or Mac, by quant and context, with llama.cpp offload estimates.
         hardware: [nvidia, amd, intel, apple]
         note: Fit and speed figures are estimates from published formulas, not measured benchmarks.
+      - name: CanIRunLocal
+        url: https://canirunlocal.si
+        repo: solid2digging/canirunlocal-data
+        description: Shows which open LLMs fit a chosen GPU or Mac, at which quant, with setup commands for Ollama, llama.cpp, LM Studio, MLX and vLLM.
+        hardware: [nvidia, amd, intel, apple]
+        closed: true
+        note: Fit and speed figures are estimates from memory bandwidth, not measured benchmarks; the model, runtime and hardware data is open under CC BY 4.0.
   - title: Benchmark Tables
     description: Crowd-sourced llama-bench results; compare rows only when the model, quant and build match.
     items:
