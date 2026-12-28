@@ -33,6 +33,11 @@ sections:
         description: Website that shows which open GGUF models fit a given GPU or Mac, by quant and context, with llama.cpp offload estimates.
         hardware: [nvidia, amd, intel, apple]
         note: Fit and speed figures are estimates from published formulas, not measured benchmarks.
+      - name: gear.casa Local AI GPUs
+        url: https://gear.casa/gpu/local-ai
+        description: Website that lists used graphics cards by memory size, with typical eBay asking price, price per GB, memory bandwidth and board power.
+        hardware: [nvidia, amd, intel]
+        note: US asking prices, not sold prices; the site earns a commission from its eBay links.
   - title: Benchmark Tables
     description: Crowd-sourced llama-bench results; compare rows only when the model, quant and build match.
     items:
