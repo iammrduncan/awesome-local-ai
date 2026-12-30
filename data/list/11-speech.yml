@@ -73,6 +73,11 @@ sections:
         repo: cjpais/Handy
         description: Cross-platform desktop dictation app that types what you say into any text field, using local Whisper or Parakeet models.
         hardware: [nvidia, amd, apple, cpu]
+      - name: VoxtMini
+        repo: hehehai/VoxtMini
+        url: https://actnow.dev/voxtmini
+        description: Mac dictation app that types speech at the cursor in English, Chinese and Japanese, using local Qwen3-ASR or Whisper models, with voice translation and rewriting.
+        hardware: [apple]
       - name: Meetily
         repo: Zackriya-Solutions/meetily
         description: Desktop meeting note taker that transcribes on device with Whisper or Parakeet and summarizes with Ollama or another OpenAI-compatible endpoint.
